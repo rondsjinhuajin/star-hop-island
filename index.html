@@ -11,9 +11,9 @@ p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular
 .game-row canvas,.expanded main .game-row canvas{width:100%;min-width:0}
 .expanded main .game-row{width:var(--fit)}
 .expanded main:has(#hotel-menu:not([hidden])){--fit:min(100%,calc((100dvh - 175px) * 1.77778))}
-.level-rail{position:absolute;right:0;top:0;bottom:0;width:42px;overflow:auto;display:flex;flex-direction:column;gap:4px;padding:3px;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y;background:#272344;border-radius:9px}
+.level-rail{position:absolute;right:0;top:0;bottom:0;width:42px;display:flex;flex-direction:column;gap:4px;padding:3px;touch-action:pan-y;background:#272344;border-radius:9px}#rail-first{flex:none}#rail-scroll{position:relative;display:flex;flex-direction:column;gap:4px;min-height:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;touch-action:pan-y}
 .level-rail button{padding:4px 0;min-height:30px;flex:none;font-size:14px;background:#383255;color:#fff3da;touch-action:pan-y}
-.level-rail button[aria-current="true"]{background:#ffdc84;color:#251b39}
+#rail-first button{width:100%;border:1px solid #ca9e66}.level-rail button[aria-current="true"]{background:#ffdc84;color:#251b39}
 @media(max-width:420px){.game-row{padding-right:38px}.level-rail{width:36px}.level-rail button{min-height:27px}}
 #study-book:not([hidden]){position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:14px;background:#211934d8}
 #study-book article{max-height:calc(100dvh - 28px);overflow:auto;width:min(420px,100%);background:#fff1d5;color:#452c4b;border:3px solid #d6a96f;border-radius:17px;padding:18px 21px;box-shadow:0 10px 42px #110c22aa}
@@ -21,10 +21,10 @@ p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular
 #food-menu:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}#food-menu button,#food-menu select{min-height:40px;font-size:14px}#food-menu label:not([hidden]){display:inline-flex;gap:4px;align-items:center;font-size:14px}#food-menu select{background:#3d3056;color:#fff2d5;border:1px solid #e1b985;border-radius:9px;padding:4px;touch-action:manipulation}.expanded main:has(#food-menu:not([hidden])){--fit:min(100%,calc((100dvh - 160px) * 1.77778))}
 </style>
 <main><header><div><small>离线跳台小游戏</small><h1>⭐ 星星跳跳岛</h1></div><div class="tools"><strong id="hud"></strong><label class="level-pick">选关 <select id="level-select" aria-label="选关"></select></label><button id="fullscreen" aria-pressed="false">全屏</button></div></header>
-<div class="game-row"><canvas id="game" width="800" height="450" aria-label="星星跳跳岛游戏画面"></canvas><aside id="level-rail" class="level-rail" aria-label="直接选关"></aside></div>
+<div class="game-row"><canvas id="game" width="800" height="450" aria-label="星星跳跳岛游戏画面"></canvas><aside id="level-rail" class="level-rail" aria-label="直接选关"><div id="rail-first"></div><div id="rail-scroll" aria-label="其他关卡"></div></aside></div>
 <nav aria-label="游戏按钮"><div><button id="left" aria-label="向左">←</button><button id="right" aria-label="向右">→</button></div><div><button id="cabin" hidden>进小屋</button><button id="wardrobe" hidden aria-expanded="false">衣柜</button><button id="chest" hidden>开宝箱</button><button id="camel" hidden>骑骆驼</button><button id="picnic" hidden>吃点心</button><button id="extra" hidden>互动</button><button id="default-look" type="button">穿西装</button><button id="hotel-dive" hidden>向下飞 ↓</button><button id="jump">跳跃 ↑</button><button id="reset">重玩</button></div></nav>
 <div id="fashion-menu" hidden><button id="dress-up">上楼</button><button id="dress-down">下楼</button><label id="dress-outfit-label">衣服 <select id="dress-picker" aria-label="演出服"></select></label><label id="dress-shoe-label">鞋子 <select id="shoe-picker" aria-label="演出鞋"></select></label><button id="dress-bed" aria-pressed="false">躺床上</button><button id="dress-sing" hidden>唱歌</button></div>
-<div id="hotel-menu" hidden><button id="hotel-up">上楼</button><button id="hotel-down">下楼</button><button id="hotel-furn">坐沙发</button><button id="hotel-lip">口红</button><button id="hotel-eye">眼影</button><button id="hotel-base">粉底</button><label id="hotel-outfit-label">衣服 <select id="hotel-outfit" aria-label="酒店衣服"></select></label><label id="hotel-wig-label">假发 <select id="hotel-wig" aria-label="酒店假发"></select></label><button id="hotel-wordbook" hidden>英语小书</button><button id="hotel-storybook" hidden>云朵故事</button></div>
+<div id="hotel-menu" hidden><button id="hotel-up">上楼</button><button id="hotel-down">下楼</button><button id="hotel-furn">坐沙发</button><button id="hotel-lip">口红</button><button id="hotel-eye">眼影</button><button id="hotel-base">粉底</button><label id="hotel-outfit-label">衣服 <select id="hotel-outfit" aria-label="酒店衣服"></select></label><label id="hotel-wig-label">假发 <select id="hotel-wig" aria-label="酒店假发"></select></label><button id="hotel-wordbook" hidden>英语小书</button><button id="hotel-storybook" hidden>云朵故事</button><label id="hotel-partner-label" hidden>选搭档 <select id="hotel-partner" aria-label="红毯搭档"></select></label><label id="hotel-treat-label" hidden>零食柜 <select id="hotel-treat" aria-label="拿七楼零食"></select></label><button id="hotel-treat-eat" hidden>吃零食</button></div>
 <div id="food-menu" hidden><button id="food-eat" hidden>吃饭</button><button id="food-carry" hidden>抱起店员</button><label id="food-ask-label" hidden>问店员 <select id="food-ask" aria-label="找零食"></select></label></div>
 <section id="study-book"  role="dialog" aria-labelledby="study-title" hidden><article><small id="study-book-name"></small><h2 id="study-title"></h2><p id="study-body"></p><div><button id="study-prev">上一页</button><button id="study-next">下一页</button><button id="study-close">合上书</button></div></article></section>
 <p>直接点画面旁的关卡号码就能开始。手机：按住小人左边或右边走，点小人或上方跳；边走边上划可以跳过坑。电脑：← → 移动，空格跳，R 重玩。看到黄色感叹号，记得跳过尖刺！遇到门、人物或道具时，靠近后点它，电脑也可以按 E 互动。</p></main>
@@ -32,11 +32,11 @@ p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular
 'use strict';
 const canvas=document.getElementById('game'), g=canvas.getContext('2d'), hud=document.getElementById('hud');
 const levels=[
- {name:'城堡大门',castle:true,sky:'#81badf',far:'#93a7bb',land:'#c7c8d1',ground:[[0,415],[495,385],[970,580]],blocks:[[80,301,42],[135,328,110],[310,278,110],[565,315,110],[710,258,100],[1040,320,110],[1200,268,110]],coins:[[170,296],[215,296],[345,246],[390,246],[545,366],[610,283],[770,226],[1005,366],[1080,288],[1238,236],[1283,236],[1380,365]],flag:1460,traps:[[1352,28]],slide:[648,315,735,400],stairs:[[505,383,12],[517,366,12],[529,349,12],[541,332,12],[553,315,12]]},
- {name:'星光塔楼',sky:'#333660',far:'#5c6088',land:'#b4afd0',ground:[[0,365],[460,325],[885,308],[1290,400]],blocks:[[118,325,100],[265,265,100],[520,323,100],[675,263,100],[950,318,110],[1100,260,100],[1330,326,110],[1480,260,100]],coins:[[150,293],[200,293],[300,233],[345,233],[500,366],[552,291],[710,231],[760,231],[920,365],[989,286],[1135,228],[1180,228],[1345,366],[1370,294],[1525,228],[1595,365]],flag:1620,traps:[[582,42]],slide:[1040,318,1127,400],stairs:[[890,384,12],[902,368,12],[914,351,12],[926,334,12],[938,318,12]]},
+ {name:'家里的桌椅大跳跃',living:true,sky:'#f3c5ae',land:'#deb08b',ground:[[0,1710]],blocks:[[80,301,42],[222,352,54],[350,334,96],[522,354,54],[606,316,94],[757,349,56],[927,357,60],[1028,312,101],[1190,346,56],[1350,332,94],[1510,354,50]],coins:[[135,363],[248,319],[395,300],[548,322],[646,282],[786,318],[953,325],[1080,272],[1218,316],[1395,300],[1535,323],[1605,363]],flag:1648},
+ {name:'高铁模型站',train:true,sky:'#a4d1df',land:'#97adbe',ground:[[0,5760]],blocks:Array.from({length:5},(_,j)=>[[142,349,90],[292,322,98],[409,349,82]].map(([x,y,w])=>[x+j*1140,y,w])).flat(),coins:Array.from({length:5},(_,j)=>[[124,365],[176,317],[323,289],[450,317],[520,365],[632,369],[751,297],[920,363],[1048,367]].map(([x,y])=>[x+j*1140,y])).flat(),flag:5675},
  {name:'飘雪山谷',snow:true,sky:'#8fbce0',far:'#b1ccde',land:'#effcff',ground:[[0,430],[515,430],[1030,420]],blocks:[[145,328,102],[305,276,100],[610,315,120],[815,321,86],[1110,328,95],[1280,310,92]],coins:[[180,293],[217,293],[338,240],[385,240],[575,360],[642,278],[692,278],[840,282],[873,282],[1075,365],[1145,290],[1182,290],[1312,273],[1350,273],[1380,365]],flag:1404,slide:[698,315,785,400],stairs:[[545,383,13],[558,366,13],[571,349,13],[584,332,13],[597,315,13]],cabin:1230},
  {name:'金色沙漠',desert:true,sky:'#fabc83',far:'#dc9d60',land:'#ffdd8f',ground:[[0,475],[560,440],[1090,450]],blocks:[[120,332,120],[312,276,104],[658,315,122],[929,328,61],[1160,326,101],[1340,282,105]],coins:[[155,295],[204,295],[345,239],[390,239],[585,363],[688,278],[733,278],[955,292],[1120,363],[1205,293],[1238,293],[1380,248],[1430,249],[1456,367]],flag:1495,river:[475,560],picnic:586,camel:[1150,1290],traps:[[1370,28]],slide:[751,315,842,400],stairs:[[593,383,13],[606,366,13],[619,349,13],[632,332,13],[645,315,13]]},
- {name:'欢乐教室',classroom:true,sky:'#e4b386',far:'#bf8074',land:'#d29968',ground:[[0,1580]],blocks:[[170,332,135],[381,314,135],[631,325,142],[880,303,130],[1210,329,130]],coins:[[105,358],[223,290],[460,274],[550,359],[692,285],[920,263],[970,263],[1100,358],[1254,289],[1450,357]],flag:1510,teacher:1045,chairs:[335,575,808,1134],schoolItems:[['书',228,332],['铅笔',440,314],['橡皮',693,325]]},
+ {name:'欢乐教室',classroom:true,sky:'#e4b386',far:'#bf8074',land:'#d29968',ground:[[0,1580]],blocks:[[170,332,135],[381,314,135],[631,325,142],[880,303,130],[1210,329,130]],coins:[[105,358],[223,290],[460,274],[550,359],[692,285],[920,263],[970,263],[1100,358],[1254,289],[1450,357]],flag:1510,teacher:1045,slide:[1322,329,1438,400],stairs:[[1161,386,13],[1174,372,13],[1187,358,13],[1200,344,13],[1213,329,13]],chairs:[335,575,808,1134],schoolItems:[['书',228,332],['铅笔',440,314],['橡皮',693,325]]},
  {name:'星光演唱会',stage:true,sky:'#3b2b61',far:'#302450',land:'#f5c689',ground:[[0,1530]],blocks:[[175,330,120],[376,345,124],[500,310,480],[1126,330,142]],coins:[[90,361],[221,293],[413,306],[535,274],[710,267],[825,269],[950,270],[1042,363],[1187,297],[1375,360]],flag:1466,crowd:1063,instruments:[['麦克风',626,310],['吉他',843,310]]},
  {name:'春日河畔',spring:true,sky:'#aaddf4',far:'#b4dba3',land:'#91cb76',ground:[[0,735],[850,180],[1140,550]],blocks:[[340,338,108],[512,319,100],[883,333,93],[1235,323,108],[1400,290,99]],coins:[[80,362],[115,362],[155,362],[209,359],[312,358],[366,305],[403,305],[480,361],[540,286],[576,286],[655,360],[705,360],[891,301],[915,301],[950,300],[1005,360],[1165,360],[1197,360],[1258,289],[1290,289],[1433,253],[1471,253],[1530,355],[1588,355]],flag:1620,rivers:[[735,850],[1030,1140]],swing:245,bread:589,boxes:[[477,'coins'],[684,'flower'],[1372,'coins']],rings:[710,791,991,1086]},
  {name:'雪顶舞会',roof:true,sky:'#7086b7',far:'#9aadc9',land:'#e4effb',ground:[[0,480],[574,338],[1005,650]],blocks:[[134,335,104],[250,316,135],[413,300,90],[547,300,108],[695,285,95],[828,326,85],[1090,325,189],[1390,324,105]],coins:[[90,362],[176,299],[282,276],[350,277],[461,263],[587,263],[632,263],[735,250],[862,289],[1048,363],[1132,285],[1195,286],[1264,286],[1366,358],[1452,286],[1540,362]],flag:1586,slide:[1251,325,1344,400],stairs:[[1025,385,13],[1038,370,13],[1051,355,13],[1064,340,13],[1077,325,13]],disco:1180},
@@ -52,10 +52,11 @@ levels.push(
  {name:'星星自助饭店',food:'buffet',ground:[[0,1730]],blocks:[[80,301,42],[385,329,82],[1460,330,88]],coins:[[122,363],[280,362],[424,295],[638,364],[827,365],[1010,355],[1194,356],[1457,357],[1508,292],[1590,357]],flag:1630},
  {name:'彩虹零食店',food:'snack',ground:[[0,1930]],blocks:[[80,301,42],[1410,333,80],[1680,326,83]],coins:[[144,361],[279,360],[474,359],[689,359],[873,358],[1080,362],[1280,362],[1444,296],[1580,363],[1712,290],[1810,359]],flag:1845}
 );
-const underCastle={kind:'stone',ink:'#ead7ef',accent:'#dbabdf',name:'城堡暗道',under:true,sky:'#28233f',land:'#ad89a9',ground:[[0,220],[292,273],[644,372]],blocks:[[135,324,77],[322,334,85],[470,317,76],[675,327,90],[793,296,85]],coins:[[184,289],[339,297],[478,280],[537,280],[711,290],[847,261]],flag:953};
+levels.push({name:'雪花双广场',plaza:true,ground:[[0,2240]],blocks:[[80,301,42],[1383,335,88],[1590,307,80],[1822,335,116],[2000,296,86]],coins:[[123,362],[267,365],[489,363],[730,368],[990,363],[1067,360],[1225,360],[1418,309],[1622,276],[1745,363],[1852,293],[2033,266],[2114,362]],sky:'#a0bfd8',land:'#eaeafa',flag:2180});
+const underCastle={kind:'stone',ink:'#ead7ef',accent:'#dbabdf',name:'客厅地下储物间',under:true,sky:'#28233f',land:'#ad89a9',ground:[[0,220],[292,273],[644,372]],blocks:[[135,324,77],[322,334,85],[470,317,76],[675,327,90],[793,296,85]],coins:[[184,289],[339,297],[478,280],[537,280],[711,290],[847,261]],flag:953};
 const hallSpecs=[
  null,
- ['钟摆塔库','pendulum','#252644','#9d90be','#efbd70',318,415,690,'看准空隙，绕开摆钟。'],
+ ['候车厅地下钟房','pendulum','#252644','#9d90be','#efbd70',318,415,690,'看准空隙，绕开摆钟。'],
  ['雪晶冰窟','ice','#23465b','#9ed8ef','#e2fbff',247,397,698,'冰面容易打滑，提前跳。'],
  ['埋在沙下的神殿','wind','#5b3b32','#d7a063','#fae098',345,419,707,'顶着沙风走，别被吹回去。'],
  ['教室的书本密室','books','#4c332e','#bd826b','#ffdc9f',280,390,683,'跳过高高的书堆。'],
@@ -79,9 +80,10 @@ halls[12]={name:'巨人脚下的地下迷宫',kind:'crystal',sky:'#26254c',land:
 halls[13]={name:'酒店地下藏宝廊',kind:'crystal',sky:'#48334e',land:'#b0867a',accent:'#ffdc86',under:true,ground:[[0,980]],blocks:[[186,342,80],[353,328,100],[533,311,84],[731,333,72]],key:[574,280],flag:929,coins:[[220,306],[395,293],[550,274],[770,300]],instruction:'跳上灯光照着的石台，找到金钥匙。'};
 halls[14]={name:'饭店地下储藏室',kind:'crystal',sky:'#52394a',land:'#bc938c',accent:'#ffcf91',under:true,ground:[[0,977]],blocks:[[179,343,80],[352,328,98],[543,311,86],[732,333,74]],key:[583,279],flag:925,coins:[[213,311],[390,292],[556,272],[763,298]],instruction:'沿着餐盘灯跳上石台，找到金钥匙。'};
 halls[15]={name:'零食店地下藏货廊',kind:'crystal',sky:'#3d365c',land:'#a695c5',accent:'#eab2e5',under:true,ground:[[0,995]],blocks:[[193,343,82],[358,326,95],[554,312,92],[750,334,86]],key:[598,280],flag:943,coins:[[230,311],[395,290],[566,273],[780,297]],instruction:'沿着彩色箱子往前，找到金钥匙。'};
+halls[16]={name:'雪广场地下暖房',kind:'crystal',sky:'#435275',land:'#a6aac5',accent:'#ebdfac',under:true,ground:[[0,1000]],blocks:[[170,341,80],[364,328,103],[532,313,82],[747,333,91]],key:[578,282],flag:947,coins:[[210,310],[410,294],[563,276],[781,300]],instruction:'走过小暖灯，跳上平台找到钥匙。'};
 const mazeLayouts=[
- [345,1,'★'],[254,2,'☾'],[251,0,'❄'],[250,2,'☀'],[306,1,'✎'],[256,0,'♪'],[303,1,'✿'],
- [350,2,'◇'],[263,0,'⚡'],[292,1,'⚑'],[298,2,'✚'],[141,0,'◈'],[320,1,'✦'],[407,2,'♛'],[557,1,'✿'],[736,0,'◆']
+ [479,1,'★'],[254,2,'☾'],[251,0,'❄'],[250,2,'☀'],[306,1,'✎'],[256,0,'♪'],[303,1,'✿'],
+ [350,2,'◇'],[263,0,'⚡'],[292,1,'⚑'],[298,2,'✚'],[141,0,'◈'],[320,1,'✦'],[407,2,'♛'],[557,1,'✿'],[736,0,'◆'],[1055,2,'❅']
 ];
 const mazeBackX=42, mazeForks=[232,400,578];
 function makeFoyer(base){
@@ -126,7 +128,7 @@ function mazeAction(x=null,y=null){
    return true;
  }
  if(!L.under){
-   castleReturn={level:L,coins,returnX:d.x-13,returnY:d.y,key:null,successX:Math.min(d.x+73,L.ground.find(([a,w])=>d.x>=a&&d.x<a+w).reduce((a,b)=>a+b)-30)};
+   castleReturn={level:L,coins,returnX:d.x-13,returnY:d.y,key:null,successX:Math.min(d.x+(L.living?20:73),L.ground.find(([a,w])=>d.x>=a&&d.x<a+w).reduce((a,b)=>a+b)-30)};
    mazePlace(makeFoyer(halls[i]),83);
  }else{
    const key=d.j,saved=mazeVisits.get(key);
@@ -204,7 +206,7 @@ function castleStep(oldX,oldTop){
  }
  if(L.castle)for(const a of castlePets){
   a.x+=a.v;if(a.x<a.a||a.x>a.b){a.x=Math.max(a.a,Math.min(a.b,a.x));a.v*=-1;}
-  if(Math.abs(cx-a.x)<22&&foot>381&&p.y<399&&Math.abs(cx-a.x)<=Math.abs(oldX+p.w/2-a.x)+.01){
+  if(Math.abs(p.x-oldX)>.1&&Math.abs(cx-a.x)<22&&foot>381&&p.y<399&&Math.abs(cx-a.x)<=Math.abs(oldX+p.w/2-a.x)+.01){
    p.x=Math.max(0,a.x-p.w/2+(oldX+p.w/2<a.x?-23:23));
    if(castleTicks===0)castleSay(a.kind==='cat'?'小猫挡住路啦，跳过去！':'小狗挡住路啦，跳过去！');
   }
@@ -218,7 +220,7 @@ const ignorePointer=e=>nativeTouch&&e.pointerType==='touch';
 function clearControls(){held.clear();touches.clear();}
 const touchHas=key=>Array.from(touches.values()).some(t=>t.key===key|| (key==='Space' && t.swipe>0));let homeX=610,homeY=371,homeTX=610,homeTY=371;
 let i=0,total=0,run=0, L,p, coins,cam=0,win=false,jpressed=false,flash=0,inside=false, wardrobeOpen=false, chestClaimed=false, camelX=0, camelDir=1, mounted=false,picnicEaten=false,eatFlash=0,housePose='stand',cookieEaten=false,cocoaDrunk=false,outfit=loadOutfit(),houseMessage='',chestTime=0,rollStart=0;
-function start(index){levelSelect.value=String(index+1);inside=false;wardrobeOpen=false;mounted=false;picnicEaten=false;eatFlash=0;camelDir=1;i=index;L=levels[i];cityCheckpoint=null;castleStart();schoolStart();fireStart();stageStart();dressStart();springStart();roofStart();laserStart();raceStart();giantStart();hotelStart();foodStart();bounceTicks=0;camelX=L.camel?L.camel[0]+28:0;p={x:38,y:400-heroHeight(),w:27,h:heroHeight(),vy:0,ground:true};run=0;cam=0;win=false;flash=0;jpressed=true;coins=L.coins.map(([x,y])=>({x,y,on:true}));syncRail();}
+function start(index){levelSelect.value=String(index+1);inside=false;wardrobeOpen=false;mounted=false;picnicEaten=false;eatFlash=0;camelDir=1;i=index;L=levels[i];cityCheckpoint=null;castleStart();schoolStart();fireStart();stageStart();dressStart();springStart();roofStart();laserStart();raceStart();giantStart();hotelStart();foodStart();railTrainStart();plazaStart();bounceTicks=0;camelX=L.camel?L.camel[0]+28:0;p={x:38,y:400-heroHeight(),w:27,h:heroHeight(),vy:0,ground:true};run=0;cam=0;win=false;flash=0;jpressed=true;coins=L.coins.map(([x,y])=>({x,y,on:true}));syncRail();}
 function reset(index=i){chestClaimed=false;cookieEaten=false;cocoaDrunk=false;chestTime=0;total=0;held.clear();touches.clear();start(index);}
 const jumpDown=()=>['Space','ArrowUp','KeyW'].some(k=>(held.has(k)||touchHas(k)));
 const rightDown=()=>held.has('ArrowRight')||held.has('KeyD')||touchHas('ArrowRight');
@@ -245,9 +247,10 @@ defaultLookButton.onclick=()=>{
  if(inside){housePose='stand';houseMessage='换上西装啦！';}
  updateLookButton();defaultLookButton.blur();
 };
+function effectiveHeroOutfit(){return outfit??(levels[i].giant?'winter':null);}
 function updateLookButton(){
- const dress=Boolean(levels[i].stage);defaultLookButton.disabled=false;defaultLookButton.setAttribute('aria-pressed',String(!outfit));
- defaultLookButton.textContent=outfit?(dress?'穿演出裙':'穿西装'):(dress?'已穿演出裙':'已穿西装');
+ const dress=Boolean(levels[i].stage),winter=Boolean(levels[i].giant);defaultLookButton.disabled=false;defaultLookButton.setAttribute('aria-pressed',String(!outfit));
+ defaultLookButton.textContent=(outfit?'':'已')+(dress?'穿演出裙':winter?'穿冬装':'穿西装');
 }
 function toggleWardrobe(){if(inside){wardrobeOpen=!wardrobeOpen;houseMessage=wardrobeOpen?'点衣柜里的四套衣服，马上换装！':'';}}
 function houseDo(kind){if(!inside)return;switch(kind){case 'bed':housePose=housePose==='sleep'?'stand':'sleep';houseMessage=housePose==='sleep'?'晚安，马里奥！再点床就起床。':'睡醒啦！';break;case 'chair':housePose='sit';houseMessage='坐一会儿吧！';break;case 'rug':housePose='roll';rollStart=performance.now();houseMessage='在软软的地毯上打个滚！';break;case 'cookie':housePose='sit';if(!cookieEaten){cookieEaten=true;houseMessage='咔嚓！饼干吃完啦。';}break;case 'cocoa':housePose='sit';if(!cocoaDrunk){cocoaDrunk=true;houseMessage='咕噜咕噜，喝完热可可啦！';}break;case 'winter':case 'classic':case 'green':case 'party':chooseOutfit(kind);break;}}
@@ -262,18 +265,23 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)clearContro
 const touchPoint=e=>{const b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*canvas.width/b.width,(e.clientY-b.top)*canvas.height/b.height];};
 function homeWalkTo(x,y){housePose='stand';houseMessage='';homeTY=Math.max(345,Math.min(417,y));const pad=Math.max(24,80-(homeTY-345)*.68);homeTX=Math.max(pad,Math.min(800-pad,x));}
 function homeStep(){if(housePose!=='stand')return;const dx=homeTX-homeX,dy=homeTY-homeY,d=Math.hypot(dx,dy);if(d>1.5){const speed=Math.min(d,4.5);homeX+=dx/d*speed;homeY+=dy/d*speed;}else{homeX=homeTX;homeY=homeTY;}}
-function cabinTap(x,y){if(foodTap(x,y))return true;if(hotelTap(x,y))return true;if(dressTap(x,y))return true;if(mazeAction(x+cam,y))return true;if(fireTap(x,y)||roofTap(x,y)||springTap(x,y)||classTap(x,y)||stageTap(x,y)||crowdTap(x,y))return true;if(inside){if(x>=585&&x<=655&&y>=236&&y<=365)toggleCabin();else if(x>=675&&x<=743&&y>=300&&y<=369)openChest();else if(x>=65&&x<=200&&y>=269&&y<=361)houseDo('bed');else if(x>=205&&x<=233&&y>=295&&y<=356)houseDo('chair');else if(x>=246&&x<=270&&y>=272&&y<=306)houseDo('cocoa');else if(x>270&&x<=292&&y>=272&&y<=306)houseDo('cookie');else if(x>=473&&x<=564&&y>=200&&y<=364){if(!wardrobeOpen||y<231)toggleWardrobe();else houseDo(y<300?(x<521?'winter':'classic'):(x<521?'green':'party'));}else if(x>=243&&x<=547&&y>=370&&y<=408)houseDo('rug');else if(y>=335)homeWalkTo(x,y);return true;}if(nearCabin()&&Math.abs(x+cam-L.cabin)<30&&y>=337){toggleCabin();return true;}if(nearPicnic()&&!picnicEaten&&Math.abs(x+cam-L.picnic)<33&&y>=361){eatPicnic();return true;}if((nearCamel()||mounted)&&Math.abs(x+cam-camelX)<32&&y>=345){toggleCamel();return true;}return false;}
+function cabinTap(x,y){if(plazaTap(x,y))return true;if(foodTap(x,y))return true;if(hotelTap(x,y))return true;if(dressTap(x,y))return true;if(mazeAction(x+cam,y))return true;if(fireTap(x,y)||roofTap(x,y)||springTap(x,y)||classTap(x,y)||stageTap(x,y)||crowdTap(x,y))return true;if(inside){if(x>=585&&x<=655&&y>=236&&y<=365)toggleCabin();else if(x>=675&&x<=743&&y>=300&&y<=369)openChest();else if(x>=65&&x<=200&&y>=269&&y<=361)houseDo('bed');else if(x>=205&&x<=233&&y>=295&&y<=356)houseDo('chair');else if(x>=246&&x<=270&&y>=272&&y<=306)houseDo('cocoa');else if(x>270&&x<=292&&y>=272&&y<=306)houseDo('cookie');else if(x>=473&&x<=564&&y>=200&&y<=364){if(!wardrobeOpen||y<231)toggleWardrobe();else houseDo(y<300?(x<521?'winter':'classic'):(x<521?'green':'party'));}else if(x>=243&&x<=547&&y>=370&&y<=408)houseDo('rug');else if(y>=335)homeWalkTo(x,y);return true;}if(nearCabin()&&Math.abs(x+cam-L.cabin)<30&&y>=337){toggleCabin();return true;}if(nearPicnic()&&!picnicEaten&&Math.abs(x+cam-L.picnic)<33&&y>=361){eatPicnic();return true;}if((nearCamel()||mounted)&&Math.abs(x+cam-camelX)<32&&y>=345){toggleCamel();return true;}return false;}
 canvas.addEventListener('pointerdown',e=>{if(ignorePointer(e)||e.button!==0||win)return;e.preventDefault();const [x,y]=touchPoint(e);if(cabinTap(x,y))return;const dx=x-(p.x+p.w/2-cam);const key=y<p.y-22||Math.abs(dx)<31?'Space':dx<0?'ArrowLeft':'ArrowRight';touches.set(e.pointerId,{key,base:y,swipe:0,fired:false,ended:false});canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(ignorePointer(e))return;const t=touches.get(e.pointerId);if(!t||t.ended||t.key==='Space')return;const [,y]=touchPoint(e);if(y>t.base-8){t.base=y;t.fired=false;}if(!t.fired&&y<t.base-28){t.swipe=4;t.fired=true;}});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(ignorePointer(e))return;const t=touches.get(e.pointerId);if(!t)return;if(ev==='pointerup'&&(t.key==='Space'||t.swipe>0)){t.key='Space';t.swipe=0;t.ended=true;}else if(!t.ended)touches.delete(e.pointerId);});
 const playArea=document.querySelector('main');
 for(const type of ['contextmenu','selectstart','dragstart'])playArea.addEventListener(type,e=>e.preventDefault(),{capture:true});
 if(nativeTouch){
+ function pruneFingers(e){
+   if(!e.touches)return;
+   const active=new Set(Array.from(e.touches,f=>'finger:'+f.identifier));
+   for(const [id,t] of touches)if(typeof id==='string'&&id.startsWith('finger:')&&!active.has(id)&&!t.ended)touches.delete(id);
+ }
  const controlKeys={left:'ArrowLeft',right:'ArrowRight',jump:'Space','hotel-dive':'ArrowDown'};
  for(const id of ['game','left','right','jump','hotel-dive']){
    const el=document.getElementById(id);
    el.addEventListener('touchstart',e=>{
-     if(e.cancelable)e.preventDefault();if(win)return;
+     pruneFingers(e);if(e.cancelable)e.preventDefault();if(win)return;
      for(const f of e.changedTouches){
        const [x,y]=touchPoint(f);if(id==='game'&&cabinTap(x,y))continue;if(inside)continue;const dx=x-(p.x+p.w/2-cam);
        const key=controlKeys[id]??(y<p.y-22||Math.abs(dx)<31?'Space':dx<0?'ArrowLeft':'ArrowRight');
@@ -282,6 +290,7 @@ if(nativeTouch){
    },{passive:false});
  }
  document.addEventListener('touchmove',e=>{
+   pruneFingers(e);
    for(const f of e.changedTouches){const t=touches.get('finger:'+f.identifier);if(!t||t.ended)continue;
      if(e.cancelable)e.preventDefault();if(t.key==='Space')continue;const [,y]=touchPoint(f);
      if(y>t.base-8){t.base=y;t.fired=false;}if(!t.fired&&y<t.base-28){t.swipe=4;t.fired=true;}
@@ -289,8 +298,9 @@ if(nativeTouch){
  },{passive:false,capture:true});
  for(const type of ['touchend','touchcancel'])window.addEventListener(type,e=>{
    const active=new Set(Array.from(e.touches??[],f=>'finger:'+f.identifier));
+   const finished=new Set(Array.from(e.changedTouches??[],f=>'finger:'+f.identifier));
    for(const [id,t] of touches){
-     if(typeof id!=='string'||!id.startsWith('finger:')||active.has(id)||t.ended)continue;
+     if(typeof id!=='string'||!id.startsWith('finger:')||active.has(id)&&!finished.has(id)||t.ended)continue;
      if(type==='touchend'&&(t.key==='Space'||t.swipe>0)){t.key='Space';t.swipe=0;t.ended=true;}
      else touches.delete(id);
    }
@@ -302,6 +312,7 @@ for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>
  if(type==='pointerup'&&(t.key==='Space'||t.swipe>0)){t.key='Space';t.swipe=0;t.ended=true;}
  else touches.delete(e.pointerId);
 });
+window.addEventListener('pointermove',e=>{if(!ignorePointer(e)&&e.buttons===0){const t=touches.get(e.pointerId);if(t&&!t.ended)touches.delete(e.pointerId);}},true);
 canvas.addEventListener('contextmenu',e=>{e.preventDefault();clearControls();});
 for(const [id,key] of [['left','ArrowLeft'],['right','ArrowRight'],['jump','Space'],['hotel-dive','ArrowDown']]){
  const b=document.getElementById(id);
@@ -309,7 +320,7 @@ for(const [id,key] of [['left','ArrowLeft'],['right','ArrowRight'],['jump','Spac
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{const t=touches.get(e.pointerId);if(!t)return;if(ev==='pointerup'&&key==='Space')t.ended=true;else if(!t.ended)touches.delete(e.pointerId);});
 }document.getElementById('jump').addEventListener('click',e=>{if(e.detail===0)touches.set('keyboard-jump',{key:'Space',swipe:0,ended:true});});document.getElementById('reset').onclick=()=>reset();
 function step(){
- if(hotelRoom){hotelRoomStep();return;}if(hotelRideStep())return;if(dressInside){dressStep();return;}if(outsideSlideStep())return;if(inside){homeStep();return;}if(win||bounceStep()||springStep()||roofStep()||raceCountdown())return; const cx=p.x+p.w/2,river=L.river??L.rivers?.find(([a,b])=>cx>=a-12&&cx<b+12);
+ if(plazaStep())return;if(railRecover())return;if(hotelRoom){hotelRoomStep();return;}if(hotelRideStep())return;if(dressInside){dressStep();return;}if(outsideSlideStep())return;if(inside){homeStep();return;}if(win||bounceStep()||springStep()||roofStep()||raceCountdown())return; const cx=p.x+p.w/2,river=L.river??L.rivers?.find(([a,b])=>cx>=a-12&&cx<b+12);
  const swimming=Boolean(river&&cx>=river[0]&&cx<river[1]&&p.y+p.h>=403);
  const j=jumpDown(),jumpNow=j&&!jpressed;
  if(jumpNow&&(p.ground||swimming)){p.vy=swimming?-7.8:-12.7;p.ground=false;if(mounted)mounted=false;}jpressed=j;
@@ -324,6 +335,8 @@ function step(){
  const heightAt=(x)=>ramp[1]+(ramp[3]-ramp[1])*(x-ramp[0])/(ramp[2]-ramp[0]);
  const wasGrounded=p.ground, oldTop=p.y, prev=p.y+p.h, riding=onRamp(oldCenter)&&p.ground&&Math.abs(prev-heightAt(oldCenter))<1;
  p.x=Math.max(0,Math.min(L.flag+55,p.x+(mounted?6.6:swimming?(floatOn?4.3:3.6):riding&&dir>0?7:L.fire&&fireDriving?7.2:L.race&&raceSlow>0?2.15:4.7)*dir+shift));if(mounted)camelX=p.x+p.w/2;
+ if(L.living)livingSides(oldCenter-p.w/2);
+ if(L.train&&!railPassed)p.x=Math.min(p.x,railStation*railSpan+railGate-p.w-2);
  const nextCenter=p.x+p.w/2;p.vy+=0.6;p.y+=p.vy;p.ground=false;
  let rampY=null;if(p.vy>=0&&onRamp(nextCenter)){
    const y=heightAt(nextCenter),entry=oldCenter<ramp[0]&&prev>=ramp[1]-.25&&prev<=ramp[1]+1;
@@ -336,12 +349,12 @@ function step(){
  if(river&&nextCenter>=river[0]&&nextCenter<river[1]&&p.y+p.h>=415&&p.vy>=0){p.y=415-p.h;p.vy=0;p.ground=true;}else if(swimming&&((nextCenter>=river[1]&&nextCenter<river[1]+12)||(nextCenter<river[0]&&nextCenter>river[0]-12))&&p.vy>=0){p.y=400-p.h;p.vy=0;p.ground=true;}
  if(mounted){p.y=348-p.h;p.vy=0;p.ground=true;}
  if(L.city&&p.ground){const spot=L.ground.findIndex(([x,w],j)=>p.x+p.w/2>=x&&p.x+p.w/2<x+w&&p.y+p.h<=L.roofY[j]+1);if(spot>0&&(!cityCheckpoint||spot>cityCheckpoint[2]))cityCheckpoint=[L.ground[spot][0]+24,L.roofY[spot],spot];}
- castleStep(oldCenter-p.w/2,oldTop);fireStep();schoolStep(dir,jumpNow);foodStep(dir,jumpNow);laserStep();raceUpdate();giantStep();
+ castleStep(oldCenter-p.w/2,oldTop);fireStep();schoolStep(dir,jumpNow);foodStep(dir,jumpNow);railTrainTick(oldCenter,prev);laserStep();raceUpdate();giantStep();
  if(p.y>520||(L.traps??[]).some(([tx,tw])=>p.x+p.w-5>tx&&p.x+5<tx+tw&&p.y+p.h>393&&p.y<400)){mounted=false;const back=L.giant?[giant.checkpoint,400]:L.city&&cityCheckpoint?cityCheckpoint:[38,400];p.x=back[0];p.y=back[1]-p.h;p.vy=0;p.ground=true;cam=Math.max(0,p.x-310);flash=100;}
  for(const c of coins)if(c.on&&(c.age??28)>=28&&Math.abs(p.x+13-c.x)<(c.chestX===undefined?26:15)&&Math.abs(p.y+18-c.y)<27){c.on=false;run++;}
  cam=Math.max(0,Math.min(L.ground.at(-1).reduce((a,b)=>a+b)-800,p.x-310));
  if(L.under&&Math.abs(p.x+13-L.flag)<27&&p.y>230&&p.y<404){if(L.kind==='deadend'){const x=mazeForks[castleReturn.key]-13;mazeReturn(x);castleSay('绕回三岔口啦！换一条路试试。');}else if(L.kind==='foyer'){}else if(castleKey)exitUnder();else if(castleTicks===0)castleSay('门锁着，回去找桌台上的金钥匙。');}
- else if(!L.under&&Math.abs(p.x+13-L.flag)<27&&p.y>230&&p.y<404&&(!L.fire||fireBadge)&&(!L.laser||trophyWon)&&(!L.race||racePlace>0)){total+=run;if(i+1<levels.length&&!L.race&&!L.fire)start(i+1);else {run=0;win=true;}}
+ else if(!L.under&&Math.abs(p.x+13-L.flag)<27&&p.y>230&&p.y<404&&(!L.fire||fireBadge)&&(!L.laser||trophyWon)&&(!L.train||railPassed)&&(!L.race||racePlace>0)){total+=run;if(i+1<levels.length&&!L.race&&!L.fire)start(i+1);else {run=0;win=true;}}
  if(flash>0)flash--;if(eatFlash>0)eatFlash--;
 }
 function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h);}
@@ -779,6 +792,7 @@ function draw(t){
    dressControls();extraButton.hidden=false;extraButton.textContent='回演唱会';dressDraw(t);
    hud.textContent='第 '+(i+1)+' / '+levels.length+' 关 · '+dressFloor+' 楼 '+dressRooms[dressFloor-1]+'　🪙 '+(total+run);return;
  }
+ if(L.plaza){const o=plazaOptions()[0];if(o){extraButton.hidden=false;extraButton.textContent=o[2];}}
  if(L.food){
    const activeFood=foodActions()[0];if(activeFood){extraButton.hidden=false;extraButton.textContent=activeFood.label;}
  }
@@ -794,10 +808,10 @@ function draw(t){
  if(hotelRide==='cloud'||hotelNearest()){extraButton.hidden=false;extraButton.textContent=hotelRide==='cloud'?'降落':hotelNearest().label;}
  if(nearSlide()){extraButton.hidden=false;extraButton.textContent='上楼滑滑梯';}
  if(inside){cabinInterior(t);hud.textContent='第 '+(i+1)+' / '+levels.length+' 关 · '+L.name+'　🪙 '+(total+run);return;}
- if(L.food)foodSky();else if(L.hotel)hotelSky(t);else if(L.giant)giantSky(t);else if(L.race)raceArt(t);else if(L.laser)laserArt(t);else if(L.roof)roofArt(t);else if(L.spring)springArt(t);else if(L.snow)snowBg(t);else if(L.desert)desertBg(t);else if(L.classroom)roomArt(t);else if(L.stage)concertArt(t);else if(L.under)cavernArt();else if(L.fire)fireArt();else if(L.city)cityArt(t);else drawCastle(t);
+ if(L.plaza)plazaSky(t);else if(L.train)railStationSky();else if(L.living)livingSky();else if(L.food)foodSky();else if(L.hotel)hotelSky(t);else if(L.giant)giantSky(t);else if(L.race)raceArt(t);else if(L.laser)laserArt(t);else if(L.roof)roofArt(t);else if(L.spring)springArt(t);else if(L.snow)snowBg(t);else if(L.desert)desertBg(t);else if(L.classroom)roomArt(t);else if(L.stage)concertArt(t);else if(L.under)cavernArt();else if(L.fire)fireArt();else if(L.city)cityArt(t);else drawCastle(t);
  g.save();g.translate(-Math.round(cam),0);
- for(const [j,[x,w]] of L.ground.entries()){if(L.city){cityRoof(x,w,L.roofY[j],j);continue;}if(L.race){rect(x,400,w,50,'#c78478');rect(x,400,w,6,'#e1a087');for(let j=x+10;j<x+w;j+=42)rect(j,424,20,2,'#ffe0bf');continue;}if(L.laser){rect(x,400,w,50,'#39496e');rect(x,400,w,6,'#8dade0');for(let j=x+16;j<x+w;j+=36)rect(j,422,9,2,'#6884ae');continue;}if(L.roof){rect(x,400,w,50,'#8c6c81');rect(x,400,w,10,'#eff8ff');for(let j=x+13;j<x+w-5;j+=45){rect(j,419,20,17,'#72607f');rect(j+2,421,6,12,'#ca97a1');}continue;}if(L.spring){rect(x,400,w,50,'#aa8766');rect(x,400,w,11,'#8bc773');for(let j=x+15;j<x+w-5;j+=38)springFlower(j,391,j%3?'#fff3ba':'#ef91ad');continue;}if(L.classroom||L.stage){rect(x,400,w,50,L.stage?'#6b4578':'#9a675e');rect(x,400,w,7,L.stage?'#c897dd':'#e0b28b');for(let j=x;j<x+w;j+=45)rect(j,413,2,38,L.stage?'#56386d':'#ae7663');continue;}if(L.desert){rect(x,400,w,50,'#d39b5e');rect(x,400,w,11,'#ffe39b');rect(x,421,w,3,'#edb878');for(let k=x+12;k<x+w-10;k+=33)oval(k,412+k%9,4,1.5,'#f6c478');continue;}if(L.snow){rect(x,400,w,50,'#7799be');rect(x,400,w,14,'#f4fbff');for(let k=x+12;k<x+w-10;k+=27){oval(k,407+(k%3),5,2,'#cce9ff');if(k%2===0){rect(k,393,1,7,'#f6fdff');rect(k-3,396,7,1,'#f6fdff');}}continue;}rect(x,400,w,50,i?'#645c7d':'#697083');rect(x,400,w,10,L.land);for(let row=0;row<2;row++){const yy=415+row*17;rect(x,yy,w,2,i?'#4d4765':'#4e566a');for(let s=x+12+row*16;s<x+w-2;s+=34)rect(s,yy,2,17,i?'#4d4765':'#4e566a');}}
- for(const [x,y,w] of L.blocks){if(L.city){rect(x,y,w,10,'#627a93');rect(x,y,w,3,'#eac985');continue;}if(L.laser){rect(x,y,w,15,'#4c6c9c');rect(x,y,w,4,'#a3c4e2');continue;}if(L.roof){panelArt(x,y,w);continue;}if(L.spring){rect(x,y,w,13,'#c88e76');rect(x,y,w,4,'#9dd586');continue;}if(L.classroom||L.stage){const c=L.stage?'#9366ac':'#b27c64';rect(x,y,w,13,c);rect(x,y,w,4,L.stage?'#d7a8e8':'#e4b287');if(L.classroom){rect(x+9,y+13,6,400-y-13,'#8a5b57');rect(x+w-15,y+13,6,400-y-13,'#8a5b57');}else for(let s=x+15;s<x+w-8;s+=29)oval(s,y+9,3,3,'#ffd1eb');continue;}if(L.desert){rect(x,y,w,15,'#bc8460');rect(x,y,w,5,'#ffd98d');for(let s=x+17;s<x+w-7;s+=24)rect(s,y+5,2,10,'#9d6c50');continue;}if(L.snow){rect(x,y,w,14,'#9cbbdc');rect(x,y,w,5,'#fbfdff');continue;}rect(x,y,w,15,i?'#756788':'#717d92');rect(x,y,w,5,L.land);for(let s=x+20;s<x+w-10;s+=25)rect(s,y+6,2,8,i?'#554966':'#525f73');}
+ for(const [j,[x,w]] of L.ground.entries()){if(L.city){cityRoof(x,w,L.roofY[j],j);continue;}if(L.plaza){rect(x,400,w,50,'#96accc');rect(x,400,w,12,'#f1f7ff');for(let u=x;u<x+w;u+=47)oval(u+10,415,12,3,'#b9cce3');continue;}if(L.train){rect(x,400,w,50,'#637889');rect(x,400,w,7,'#c4d3cf');for(let u=x;u<x+w;u+=38)rect(u,411,2,39,'#7c94a4');continue;}if(L.living){rect(x,400,w,50,'#aa736f');rect(x,400,w,7,'#e5ac83');for(let j=x;j<x+w;j+=35){rect(j,407,2,43,'#936269');rect(j+7,419,12,1,'#cd9580');}continue;}if(L.race){rect(x,400,w,50,'#c78478');rect(x,400,w,6,'#e1a087');for(let j=x+10;j<x+w;j+=42)rect(j,424,20,2,'#ffe0bf');continue;}if(L.laser){rect(x,400,w,50,'#39496e');rect(x,400,w,6,'#8dade0');for(let j=x+16;j<x+w;j+=36)rect(j,422,9,2,'#6884ae');continue;}if(L.roof){rect(x,400,w,50,'#8c6c81');rect(x,400,w,10,'#eff8ff');for(let j=x+13;j<x+w-5;j+=45){rect(j,419,20,17,'#72607f');rect(j+2,421,6,12,'#ca97a1');}continue;}if(L.spring){rect(x,400,w,50,'#aa8766');rect(x,400,w,11,'#8bc773');for(let j=x+15;j<x+w-5;j+=38)springFlower(j,391,j%3?'#fff3ba':'#ef91ad');continue;}if(L.classroom||L.stage){rect(x,400,w,50,L.stage?'#6b4578':'#9a675e');rect(x,400,w,7,L.stage?'#c897dd':'#e0b28b');for(let j=x;j<x+w;j+=45)rect(j,413,2,38,L.stage?'#56386d':'#ae7663');continue;}if(L.desert){rect(x,400,w,50,'#d39b5e');rect(x,400,w,11,'#ffe39b');rect(x,421,w,3,'#edb878');for(let k=x+12;k<x+w-10;k+=33)oval(k,412+k%9,4,1.5,'#f6c478');continue;}if(L.snow){rect(x,400,w,50,'#7799be');rect(x,400,w,14,'#f4fbff');for(let k=x+12;k<x+w-10;k+=27){oval(k,407+(k%3),5,2,'#cce9ff');if(k%2===0){rect(k,393,1,7,'#f6fdff');rect(k-3,396,7,1,'#f6fdff');}}continue;}rect(x,400,w,50,i?'#645c7d':'#697083');rect(x,400,w,10,L.land);for(let row=0;row<2;row++){const yy=415+row*17;rect(x,yy,w,2,i?'#4d4765':'#4e566a');for(let s=x+12+row*16;s<x+w-2;s+=34)rect(s,yy,2,17,i?'#4d4765':'#4e566a');}}
+ for(const [x,y,w] of L.blocks){if(L.train){if(x!==80)railBench(x,y,w);continue;}if(L.living){if(x!==80)livingFurniture(x,y,w);continue;}if(L.city){rect(x,y,w,10,'#627a93');rect(x,y,w,3,'#eac985');continue;}if(L.laser){rect(x,y,w,15,'#4c6c9c');rect(x,y,w,4,'#a3c4e2');continue;}if(L.roof){panelArt(x,y,w);continue;}if(L.spring){rect(x,y,w,13,'#c88e76');rect(x,y,w,4,'#9dd586');continue;}if(L.classroom||L.stage){const c=L.stage?'#9366ac':'#b27c64';rect(x,y,w,13,c);rect(x,y,w,4,L.stage?'#d7a8e8':'#e4b287');if(L.classroom){rect(x+9,y+13,6,400-y-13,'#8a5b57');rect(x+w-15,y+13,6,400-y-13,'#8a5b57');}else for(let s=x+15;s<x+w-8;s+=29)oval(s,y+9,3,3,'#ffd1eb');continue;}if(L.desert){rect(x,y,w,15,'#bc8460');rect(x,y,w,5,'#ffd98d');for(let s=x+17;s<x+w-7;s+=24)rect(s,y+5,2,10,'#9d6c50');continue;}if(L.snow){rect(x,y,w,14,'#9cbbdc');rect(x,y,w,5,'#fbfdff');continue;}rect(x,y,w,15,i?'#756788':'#717d92');rect(x,y,w,5,L.land);for(let s=x+20;s<x+w-10;s+=25)rect(s,y+6,2,8,i?'#554966':'#525f73');}
  for(const [sx,sy,sw] of L.stairs??[]){rect(sx,sy,sw,400-sy,'#8b7994');rect(sx,sy,sw,4,'#e7ca99');for(let yy=sy+13;yy<400;yy+=15)rect(sx,yy,sw,2,'#645872');}
  for(const [rl,rr] of L.rivers??(L.river?[L.river]:[])){rect(rl,405,rr-rl,45,'#4a9dbd');rect(rl,405,rr-rl,4,'#b5e7e6');for(let n=0;n<17;n++){const ux=rl+((n*31+t*.022)%(rr-rl-12));rect(ux,413+n%4*7,8,2,'#7fc8d4');}}
  if(L.picnic){const px=L.picnic;
@@ -807,7 +821,7 @@ function draw(t){
  }
  if(L.camel)camelArt(camelX,t);
  if(L.desert){for(const [x,ht] of [[92,40],[220,54],[400,37],[576,40],[870,48],[1150,44],[1430,37]])cactus(x,399,ht);}
- if(L.slide){const [sx,sy,ex,ey]=L.slide;g.lineCap='round';for(const [width,color] of [[17,L.desert?'#995a37':i?'#254779':'#66375d'],[11,L.desert?'#efad5a':i?'#70aff2':'#f48aa7'],[3,L.desert?'#ffe3a1':i?'#c1f2ff':'#ffd5a1']]){g.beginPath();g.strokeStyle=color;g.lineWidth=width;g.moveTo(sx,sy+6);g.lineTo(ex,ey+3);g.stroke();}g.lineCap='butt';rect(sx-15,sy-8,17,3,'#ffe2a8');}
+ if(L.slide){const [sx,sy,ex,ey]=L.slide;g.lineCap='round';for(const [width,color] of [[17,L.classroom?'#42776c':L.desert?'#995a37':i?'#254779':'#66375d'],[11,L.classroom?'#75cfb2':L.desert?'#efad5a':i?'#70aff2':'#f48aa7'],[3,L.classroom?'#d4f5ce':L.desert?'#ffe3a1':i?'#c1f2ff':'#ffd5a1']]){g.beginPath();g.strokeStyle=color;g.lineWidth=width;g.moveTo(sx,sy+6);g.lineTo(ex,ey+3);g.stroke();}g.lineCap='butt';rect(sx-15,sy-8,17,3,'#ffe2a8');}
  for(const c of coins)if(c.on){
    const a=(c.age??28)/28,x=c.chestX===undefined?c.x:c.chestX+(c.x-c.chestX)*a;
    const y=c.y+Math.sin(t/190+c.x)*3-50*Math.sin(a*Math.PI);
@@ -819,17 +833,21 @@ function draw(t){
  for(let sx=tx;sx<tx+tw;sx+=14){g.beginPath();g.moveTo(sx,397);g.lineTo(sx+7,383);g.lineTo(sx+14,397);g.fill();}
  rect(tx+tw/2-2,361,4,14,'#ffd574');rect(tx+tw/2-2,378,4,4,'#ffd574');
  }
+ if(L.plaza)plazaArt(t);
+ if(L.train)railStationArt(t);
  if(L.food)foodArt(t);
  if(L.hotel)hotelExterior(t);
  if(L.giant)giantProps(t);
  if(L.cabin)cabinArt(L.cabin);
- if(L.race)raceObjects(t);if(L.laser)laserObjects(t);if(L.roof)roofObjects(t);if(L.spring)springObjects(t);if(L.classroom)classObjects(t);if(L.stage){dressGate();concertObjects(t);}if(L.fire)fireObjects(t);castleProps(t);
+ if(L.race)raceObjects(t);if(L.laser)laserObjects(t);if(L.roof)roofObjects(t);if(L.spring)springObjects(t);if(L.classroom){classObjects(t);txt('上台阶',1190,307,'#623f5c',15);txt('教室滑滑梯',1377,316,'#623f5c',16);}if(L.stage){dressGate();concertObjects(t);}if(L.fire)fireObjects(t);castleProps(t);
  const gate=L.flag-22;
- if(L.kind!=='foyer'){
+ if(L.train)railStationExit();
+ else if(L.living)livingExit();
+ else if(L.kind!=='foyer'){
 rect(gate-15,328,74,72,i?'#8881a4':'#a8a9b9');battlements(gate-15,309,74,i?'#aea2bf':'#c7c6d0');
 arch(gate+2,342,39,58,i?'#332f50':'#44536e');
 rect(L.flag,298,5,102,'#fef4dd');rect(L.flag-7,394,20,6,'#fef4dd');g.fillStyle='#a34be0';g.beginPath();g.moveTo(L.flag+5,301);g.lineTo(L.flag+43,315);g.lineTo(L.flag+5,331);g.fill();oval(L.flag+2,295,5,5,'#ffe589');}
- const x=Math.round(p.x),y=Math.round(p.y)+(seated||L.food&&foodSeat!==null?8:0);g.save();g.translate(x+13,y+p.h);g.scale(...heroScale());g.translate(-x-13,-y-35);if(L.hotel&&(hotelLook||hotelWig)){hotelAvatar(x,y,t);}else if(levels[i].stage&&(!outfit||dressPicked)){stageDress(x,y,t,dressStyle,dressShoes);}else if(!outfit){suitHero(x,y,t);}else if(L.castle||(L.under&&i===0)){castleHero(x,y,t);}else if(outfit==='green'||outfit==='party'){const c=outfit==='green'?'#54a47e':'#a379c6';rect(x+3,y+1,22,10,c);rect(x+6,y+9,18,9,'#ffcf9d');rect(x+19,y+10,3,4,'#4e3a53');rect(x+3,y+19,23,10,c);rect(x+8,y+20,15,3,outfit==='green'?'#eaedaa':'#edd0e5');rect(x+5,y+28,19,4,'#504769');rect(x+4,y+31,10,4,'#43354c');rect(x+17,y+31,10,4,'#43354c');}else if(outfit==='winter'||levels[i].snow&&outfit!=='classic'){
+ const heroLook=effectiveHeroOutfit(),x=Math.round(p.x),y=Math.round(p.y)+(seated||L.food&&foodSeat!==null||L.plaza&&plazaSeat!==null?8:0);g.save();g.translate(x+13,y+p.h);if(L.train&&railCrash>0)g.rotate(-Math.sin((31-railCrash)*.09)*.8);g.scale(...heroScale());g.translate(-x-13,-y-35);if(L.hotel&&(hotelLook||hotelWig)){hotelAvatar(x,y,t);}else if(levels[i].stage&&(!heroLook||dressPicked)){stageDress(x,y,t,dressStyle,dressShoes);}else if(!heroLook){suitHero(x,y,t);}else if(L.castle||(L.under&&i===0)){castleHero(x,y,t);}else if(heroLook==='green'||heroLook==='party'){const c=heroLook==='green'?'#54a47e':'#a379c6';rect(x+3,y+1,22,10,c);rect(x+6,y+9,18,9,'#ffcf9d');rect(x+19,y+10,3,4,'#4e3a53');rect(x+3,y+19,23,10,c);rect(x+8,y+20,15,3,heroLook==='green'?'#eaedaa':'#edd0e5');rect(x+5,y+28,19,4,'#504769');rect(x+4,y+31,10,4,'#43354c');rect(x+17,y+31,10,4,'#43354c');}else if(heroLook==='winter'||levels[i].snow&&heroLook!=='classic'){
  rect(x+2,y+10,24,20,'#4d3555');rect(x+1,y+18,27,11,'#a32948');rect(x+3,y+17,24,10,'#ce4260');rect(x+4,y+22,22,1,'#ee7180');rect(x+4,y+26,22,1,'#8a244b');rect(x+14,y+18,2,11,'#732642');rect(x+3,y+19,4,8,'#ee526d');rect(x+24,y+23,5,5,'#ffc95e');
  rect(x+4,y-1,19,11,'#b83156');rect(x+6,y-3,12,3,'#e9657a');rect(x+1,y+7,27,5,'#fff0d1');rect(x+5,y+12,18,7,'#ffd2a6');rect(x+19,y+13,3,4,'#382838');rect(x+4,y+17,21,4,'#ffd15e');rect(x+3,y+20,6,7,'#ffbd4c');
  rect(x+5,y+28,18,5,'#454263');rect(x+2,y+31,11,4,'#302d4a');rect(x+17,y+31,12,4,'#302d4a');rect(x+2,y+31,10,2,'#a08170');rect(x+17,y+31,11,2,'#a08170');
@@ -838,7 +856,7 @@ rect(L.flag,298,5,102,'#fef4dd');rect(L.flag-7,394,20,6,'#fef4dd');g.fillStyle='
  if(L.hotel&&!hotelLook&&!hotelWig)hotelMakeup(x+13,y+p.h-35*heroScale()[1],heroScale()[1]);
  if(L.spring){if(floatOn&&(L.rivers??[]).some(([a,b])=>p.x+p.w/2>=a&&p.x+p.w/2<=b)&&p.y+p.h>=403)ringArt(p.x+p.w/2,p.y+25,'#ef86b1');if(breadState===1)oval(p.x+30,p.y+19,8,5,'#ecbc7f');if(flowerGift)springFlower(p.x+26,p.y-18,'#f893cb');}
  g.restore();
- if(t<lookPuffUntil&&!win){const px=Math.max(105,Math.min(695,p.x+14-cam));rect(px-72,157,144,28,'#292539');txt(levels[i].stage?'红色小花裙穿好啦！':'黑西装穿好啦！',px,177,'#fff1c1',16);}
+ if(t<lookPuffUntil&&!win){const px=Math.max(105,Math.min(695,p.x+14-cam));rect(px-72,157,144,28,'#292539');txt(levels[i].stage?'红色小花裙穿好啦！':levels[i].giant?'冬装穿暖和啦！':'黑西装穿好啦！',px,177,'#fff1c1',16);}
  if(L.spring&&springTicks)txt(springNote,400,68,'#563b53',23);
  if(L.race&&!win){const msg=raceState==='ready'?'走到起跑线，听到「砰」再出发！':raceState==='countdown'?'准备：'+Math.ceil(raceCount/60):(raceTime<80?'🟢 跑！':runners.some(r=>r.x>=L.flag)?'继续跑，跑到终点就算过关！':'冲刺中 · '+raceSeconds()+' 秒');txt(msg,400,70,'#573957',24);if(raceState==='countdown'||raceTime<80&&raceState==='running'){oval(400,115,16,16,raceState==='countdown'?'#eb936e':'#57c286');}}
  if(L.hotel&&!win){
@@ -846,6 +864,9 @@ rect(L.flag,298,5,102,'#fef4dd');rect(L.flag-7,394,20,6,'#fef4dd');g.fillStyle='
   rect(105,21,590,40,'#402c53da');txt(advice,400,48,'#fff5da',19);
  }
  if(L.food&&!win)foodBanner();
+ if(L.plaza&&!win)plazaHint();
+ if(L.train&&!win)railStationHint();
+ if(L.living&&!win){rect(165,20,470,33,'#744e65');txt('客厅到餐厅 · 跳上桌椅，再去碰出口旗',400,43,'#fff1d5',19);}
  if(L.giant&&!win)giantHint();
  if(L.city)txt('看准屋檐再跳 · 掉下去会回到最近的屋顶',400,55,'#fff3cf',19);
  if(L.laser)txt(trophyWon?'奖杯到手！去碰旗子吧。':'跳过移动光线；固定激光变绿再跑。',400,53,'#fff0d2',20);
@@ -1024,7 +1045,7 @@ function fireObjects(t){
  oval(catX,cy,10,8,'#efb578');rect(catX-8,cy-12,4,8,'#dc936e');rect(catX+4,cy-12,4,8,'#dc936e');rect(catX-4,cy-3,2,2,'#503b59');rect(catX+3,cy-3,2,2,'#503b59');oval(catX,cy+2,4,2,'#fff0dc');
  if(fireBadge)txt('★',1430,319,'#ffe476',30);
 }
-function sceneAction(){if(foodDefault())return true;if(hotelAction())return true;if(dressInside||nearDress()){toggleDress();return true;}if(nearSlide()){dressSlide();return true;}if(mazeAction())return true;if((L.race||L.fire)&&win&&i+1<levels.length){start(i+1);return true;}return fireAction()||readyRace()||discoAction()||springAction()||classAction()||stageAction()||crowdAction();}
+function sceneAction(){if(plazaPlay(plazaOptions()[0]))return true;if(foodDefault())return true;if(hotelAction())return true;if(dressInside||nearDress()){toggleDress();return true;}if(nearSlide()){dressSlide();return true;}if(mazeAction())return true;if((L.race||L.fire)&&win&&i+1<levels.length){start(i+1);return true;}return fireAction()||readyRace()||discoAction()||springAction()||classAction()||stageAction()||crowdAction();}
 extraButton.onclick=sceneAction;
 
 let swingLeft=0,breadState=0,floatOn=false,openBoxes=new Set(),springNote='',springTicks=0,flowerGift=false;
@@ -1321,8 +1342,8 @@ const hotelProps=[
  {id:'water',x:2192,y:342,label:'玩水上乐园'},
  {id:'tramp',x:2470,y:353,label:'蹦上云朵'}
 ];
-const hotelRooms=['客厅','卧室','化妆与换装间','星光演唱会','婚礼剧场','私人学习房'];
-const hotelTip=['坐坐沙发，或者走楼梯去二楼。','点床可以躺下，再点一下就起床。','点化妆品，或从下方选衣服和假发。','点麦克风，和姐妹、朋友还有你的双胞胎一起演出。','点拱门，邀请游戏里的小公主一起走红毯。','点课桌坐下来，再挑一本书读。'];
+const hotelRooms=['客厅','卧室','化妆与换装间','星光演唱会','婚礼剧场','私人学习房','零食餐厅'];
+const hotelTip=['坐坐沙发，或者走楼梯去二楼。','点床可以躺下，再点一下就起床。','点化妆品，或从下方选衣服和假发。','点麦克风，和姐妹、朋友还有你的双胞胎一起演出。','先选搭档，等对方走过来，再一起走红毯。','点课桌坐下来，再挑一本书读。','从柜子拿零食，再去右边的小餐桌坐下。'];
 const hotelLooks=[
  ['原来的衣服','default','#24212e','#f1d39d'],['黑金西装','suit','#252231','#eec882'],
  ['蓝色礼服','suit','#416db5','#c8e5ff'],['绿色背带装','suit','#529b75','#f8eaa5'],
@@ -1337,6 +1358,23 @@ const hotelWigs=[
  ['银色长发','#d6e4f1','long'],['橙色双马尾','#f49a58','pony']
 ];
 let hotelLook=0,hotelWig=0,hotelShow=0,hotelWedding=0;
+const hotelPartners=[['小公主',9,2],['蓝礼服男生',2,1],['紫礼服男生',8,3]];
+const hotelTreats=[['草莓饼干','#f093a7'],['海苔饭团','#9fc58d'],['小蛋糕','#e5b780'],['果汁','#eeb078']];
+let hotelPartner=0,hotelPartnerWalk=0,hotelTreat=null,hotelTreatMsg='';
+function hotelPickPartner(n){
+ if(!hotelRoom||hotelFloor!==5||!hotelPartners[n])return;
+ hotelPartner=n;hotelWedding=0;hotelPartnerWalk=54;
+ document.getElementById('hotel-partner').value=String(n);
+}
+function hotelPickTreat(n){
+ if(!hotelRoom||hotelFloor!==7||!hotelTreats[n])return;
+ hotelTreat=n;hotelTreatMsg='拿了'+hotelTreats[n][0]+'，去小餐桌坐下吃吧。';
+ document.getElementById('hotel-treat').value=String(n);
+}
+function hotelEatTreat(){
+ if(!hotelRoom||hotelFloor!==7||hotelPose!=='dine'||hotelTreat===null)return;
+ hotelTreatMsg='吃完'+hotelTreats[hotelTreat][0]+'啦！';hotelTreat=null;document.getElementById('hotel-treat').value='';
+}
 try{
  const saved=JSON.parse(localStorage.getItem('star-hop-hotel-look')||'null');
  if(saved&&hotelLooks[saved[0]]&&hotelWigs[saved[1]])[hotelLook,hotelWig]=saved;
@@ -1352,7 +1390,7 @@ const hotelChute=[[1282,400],[1300,352],[1323,307],[1346,258],[1372,212],[1392,1
 const waterPath=[[2183,400],[2167,316],[2178,231],[2252,249],[2290,278],[2298,333],[2365,381],[2346,397],[2286,393],[2242,400]];
 let hotelFloor=1,hotelRoom=false,hotelPose='',hotelPX=415,hotelTX=415,hotelRide='',hotelClock=0,hotelStartX=0,hotelShot=-1,hotelScore=0,hotelNote='',hotelTicks=0;
 let hotelFace=[false,false,false];
-function hotelStart(){studyClose();hotelFloor=1;hotelRoom=false;hotelPose='';hotelRide='';hotelClock=0;hotelShot=-1;hotelScore=0;hotelNote='';hotelTicks=0;hotelFace=[false,false,false];hotelShow=0;hotelWedding=0;}
+function hotelStart(){studyClose();hotelFloor=1;hotelRoom=false;hotelPose='';hotelRide='';hotelClock=0;hotelShot=-1;hotelScore=0;hotelNote='';hotelTicks=0;hotelFace=[false,false,false];hotelShow=0;hotelWedding=0;hotelPartner=0;hotelPartnerWalk=0;hotelTreat=null;hotelTreatMsg='';}
 function hotelSay(s){hotelNote=s;hotelTicks=140;}
 function hotelNearest(){
  if(!L.hotel||win||hotelRide||hotelRoom||p.y+p.h<305)return null;
@@ -1363,13 +1401,14 @@ function hotelToggle(){
 }
 function hotelChange(d){
  if(!hotelRoom)return;
- studyClose();hotelFloor=Math.max(1,Math.min(6,hotelFloor+d));hotelPose='';hotelPX=hotelTX=415;hotelShow=0;hotelWedding=0;hotelSyncLook();clearControls();
+ studyClose();hotelFloor=Math.max(1,Math.min(7,hotelFloor+d));hotelPose='';hotelPX=hotelTX=415;hotelShow=0;hotelWedding=0;hotelPartnerWalk=0;hotelSyncLook();clearControls();
 }
 function hotelFurniture(){
  if(!hotelRoom||hotelFloor===3)return;
  if(hotelFloor===4){hotelShow=164;stageTune('麦克风');return;}
+ if(hotelFloor===7){hotelPose=hotelPose==='dine'?'':'dine';if(hotelPose)hotelTreatMsg=hotelTreat===null?'坐好啦，先从零食柜拿一点吃的。':'坐好啦，点「吃零食」吧。';return;}
  if(hotelFloor===6){hotelPose=hotelPose==='study'?'':'study';return;}
- if(hotelFloor===5){if(hotelWedding===0||hotelWedding>=218){hotelWedding=1;stageTune('吉他');}return;}
+ if(hotelFloor===5){if(!hotelPartnerWalk&&(hotelWedding===0||hotelWedding>=218)){hotelWedding=1;stageTune('吉他');}return;}
  hotelPose=hotelPose?'':(hotelFloor===1?'sit':'sleep');
  if(!hotelPose)hotelPX=hotelTX=416;
 }
@@ -1401,6 +1440,8 @@ function hotelTap(x,y){
    }
    else if(hotelFloor===6&&x>=270&&x<=490&&y>=208&&y<=278)studyFlip(x<381?'words':'story');
    else if(hotelFloor===6&&x>=208&&x<=540&&y>=278&&y<=364)hotelFurniture();
+   else if(hotelFloor===7&&x>=125&&x<385&&y>=149&&y<=350)hotelPickTreat(Math.floor((x-125)/130)+2*(y>=252?1:0));
+   else if(hotelFloor===7&&x>=397&&x<=652&&y>=232&&y<=406)hotelFurniture();
    else if(hotelFloor>=4&&hotelFloor<=5&&x>=230&&x<600&&y>=122&&y<=333)hotelFurniture();
    else if(y>346){hotelPose='';hotelTX=Math.max(117,Math.min(652,x));}
    return true;
@@ -1411,6 +1452,7 @@ function hotelTap(x,y){
 }
 function hotelRoomStep(){
  if(hotelShow>0)hotelShow--;
+ if(hotelPartnerWalk>0)hotelPartnerWalk--;
  if(hotelWedding>0&&hotelWedding<218)hotelWedding++;
  if(hotelPose||hotelWedding>0&&hotelWedding<218)return;
  const d=Number(rightDown())-Number(leftDown());
@@ -1544,9 +1586,13 @@ function hotelAvatar(x,y,t,look=hotelLook,wig=hotelWig,makeup=true){
  if(makeup)hotelMakeup(x+13,y,1);
 }
 function hotelControls(){
- document.getElementById('hotel-up').hidden=hotelFloor===6;document.getElementById('hotel-down').hidden=hotelFloor===1;
+ document.getElementById('hotel-up').hidden=hotelFloor===7;document.getElementById('hotel-down').hidden=hotelFloor===1;
  const furn=document.getElementById('hotel-furn');furn.hidden=hotelFloor===3;
- furn.textContent=hotelFloor===1?(hotelPose?'站起来':'坐沙发'):hotelFloor===2?(hotelPose?'起床':'躺小床'):hotelFloor===4?'唱歌表演':hotelFloor===5?'走红毯':hotelPose?'站起来':'坐到课桌前';
+ furn.textContent=hotelFloor===1?(hotelPose?'站起来':'坐沙发'):hotelFloor===2?(hotelPose?'起床':'躺小床'):hotelFloor===4?'唱歌表演':hotelFloor===5?(hotelPartnerWalk?'搭档正走过来…':'走红毯'):hotelFloor===7?(hotelPose?'站起来':'坐餐桌旁'):hotelPose?'站起来':'坐到课桌前';
+ furn.disabled=hotelFloor===5&&hotelPartnerWalk>0;
+ document.getElementById('hotel-partner-label').hidden=hotelFloor!==5;document.getElementById('hotel-partner').value=String(hotelPartner);
+ document.getElementById('hotel-treat-label').hidden=hotelFloor!==7;
+ const eat=document.getElementById('hotel-treat-eat');eat.hidden=hotelFloor!==7||hotelPose!=='dine'||hotelTreat===null;
  for(const id of ['hotel-wordbook','hotel-storybook'])document.getElementById(id).hidden=hotelFloor!==6;
  for(const id of ['hotel-outfit-label','hotel-wig-label'])document.getElementById(id).hidden=hotelFloor!==3;
  for(const [j,id] of ['hotel-lip','hotel-eye','hotel-base'].entries()){
@@ -1554,14 +1600,14 @@ function hotelControls(){
  }
 }
 function hotelInteriors(t){
- const colors=[['#664b73','#f3d89d','#b38488'],['#565580','#d7b4d0','#b38c9e'],['#835b86','#f3c6bd','#c28293'],['#432854','#755383','#c87eb0'],['#884e79','#f6c9ca','#b9587d'],['#3d536a','#e6d9ad','#94a190']][hotelFloor-1];
+ const colors=[['#664b73','#f3d89d','#b38488'],['#565580','#d7b4d0','#b38c9e'],['#835b86','#f3c6bd','#c28293'],['#432854','#755383','#c87eb0'],['#884e79','#f6c9ca','#b9587d'],['#3d536a','#e6d9ad','#94a190'],['#66446a','#f0c5a8','#bc8b9a']][hotelFloor-1];
  rect(0,0,800,450,colors[0]);rect(19,99,761,244,colors[1]);rect(0,343,800,107,'#8c6486');
  for(let j=0;j<13;j++)rect(j*61,100,6,242,'#ffefd34b');
  oval(412,397,334,34,colors[2]);oval(412,397,315,24,'#efc3a04b');
- txt(hotelFloor+' 楼 · '+hotelRooms[hotelFloor-1],400,50,'#fff0d1',32);txt(hotelTip[hotelFloor-1],400,81,'#fff4db',17);
+ txt(hotelFloor+' 楼 · '+hotelRooms[hotelFloor-1],400,50,'#fff0d1',32);txt(hotelFloor===7&&hotelTreatMsg?hotelTreatMsg:hotelTip[hotelFloor-1],400,81,'#fff4db',17);
  arch(40,289,59,117,'#a77493');arch(46,296,47,108,'#6d507b');txt('回花园',70,386,'#fff0dc',14);
  rect(667,198,82,158,'#8e6485');for(let j=0;j<6;j++){rect(673+j*10,340-j*21,25,5,'#f1c187');}
- if(hotelFloor<6)txt('上楼 ↑',708,222,'#fff5cd',14);if(hotelFloor>1)txt('下楼 ↓',708,335,'#fff5cd',14);
+ if(hotelFloor<7)txt('上楼 ↑',708,222,'#fff5cd',14);if(hotelFloor>1)txt('下楼 ↓',708,335,'#fff5cd',14);
  if(hotelFloor===1){
    arch(244,120,301,123,'#ab748b');arch(255,132,279,102,'#c7ddec');oval(407,189,57,17,'#eef4ee');
    rect(127,252,222,80,'#a7729c');rect(140,245,198,36,'#c491ad');rect(131,293,221,26,'#d7a3b6');rect(130,326,11,25,'#694e6b');rect(339,326,11,25,'#694e6b');
@@ -1593,12 +1639,13 @@ function hotelInteriors(t){
    rect(235,327,321,106,'#b95878');rect(235,333,321,2,'#ffe7c5');
    arch(297,145,206,172,'#e796ad');arch(315,164,170,153,'#fbdfd6');
    for(let j=0;j<15;j++){const a=304+j*13,y=224-Math.sin(j*Math.PI/14)*72;springFlower(a,y,j%3?'#fef3cc':'#fb9eb0');}
-   txt(hotelWedding===0?'婚礼剧场 · 点拱门走红毯':hotelWedding<160?'两位新人一起走向花拱门':'婚礼完成！朋友们祝你们幸福。',400,207,'#864354',17);
+   txt(hotelWedding===0?(hotelPartnerWalk?'你的搭档正走过来！':'点拱门，和搭档一起走红毯'):hotelWedding<160?'两位新人一起走向花拱门':'婚礼完成！朋友们祝你们幸福。',400,207,'#864354',17);
    for(let j=0;j<8;j++){const a=j<4?125+j*27:560+(j-4)*24;g.save();g.translate(a,295);g.scale(.93,1);hotelAvatar(0,0,t,1+(j*2)%9,1+j,false);g.restore();}
-   const f=Math.min(1,hotelWedding/146);g.save();g.translate(493-47*f,343-56*f);g.scale(1.17,1.4);
-   hotelAvatar(0,0,t,9,2,false);g.restore();txt('小公主',510-47*f,411-56*f,'#fff3db',14);
+   const f=Math.min(1,hotelWedding/146),dx=hotelPartnerWalk*1.78,[name,look,wig]=hotelPartners[hotelPartner];
+   g.save();g.translate(493-47*f+dx,343-56*f);g.scale(1.17,1.4);
+   hotelAvatar(0,0,t,look,wig,false);g.restore();txt(name,510-47*f+dx,411-56*f,'#fff3db',14);
    if(hotelWedding>=160){txt('♡  ♡  ♡',400,251,'#ba5083',28);for(let j=0;j<18;j++){const a=252+j*17,y=230+((t*.07+j*31)%143);oval(a,y,2.7,2.7,j%2?'#ffd89c':'#ff9dce');}}
- }else{
+ }else if(hotelFloor===6){
    arch(178,112,355,179,'#b0897a');arch(192,123,327,159,'#a4d0dd');rect(347,129,5,143,'#e8be80');rect(201,194,305,4,'#f3cf9b');
    for(let j=0;j<3;j++){oval(250+j*93,161+j%2*17,31,8,'#eef4e5');oval(265+j*93,154+j%2*17,16,10,'#eef4e5');}
    rect(552,153,92,185,'#8f6e65');for(let j=0;j<3;j++){rect(557,196+j*61,83,5,'#f2c797');for(let n=0;n<8;n++)rect(560+n*10,169+j*61+n%3*4,7,27-n%3*4,['#bb8099','#84a9a5','#d7a36b'][n%3]);}
@@ -1607,9 +1654,27 @@ function hotelInteriors(t){
    rect(395,258,76,21,'#b899c2');rect(398,258,73,3,'#f8e8e5');txt('云朵故事',434,274,'#573d64',13);
    rect(466,247,45,3,'#926b76');rect(497,197,3,51,'#806472');hill(478,221,38,25,'#f5cb83');oval(496,224,17,4,'#ffe1a2');
    rect(264,316,13,52,'#7a586c');rect(265,348,52,6,'#b98577');rect(310,349,7,20,'#7a586c');txt('课桌',370,330,'#725760',15);
+ }else{
+   arch(130,123,254,226,'#a4748b');rect(141,158,230,189,'#674e72');
+   rect(139,246,233,6,'#d7a486');rect(139,340,233,7,'#d7a486');
+   for(let j=0;j<4;j++){
+     const x=190+(j%2)*130,y=190+Math.floor(j/2)*91,c=hotelTreats[j][1];
+     oval(x,y+10,29,8,'#e8baab');rect(x-15,y-7,29,19,c);rect(x-11,y-5,21,4,'#fff0bc');
+     txt(hotelTreats[j][0],x,y+35,'#ffe4c8',15);
+   }
+   txt('零食柜',258,141,'#ffe7d4',16);
+   arch(560,131,80,107,'#c98d9e');arch(570,143,60,88,'#e8dcbb');
+   for(const [x,y,c] of [[433,330,'#ad749a'],[625,330,'#b986a1']]){
+     arch(x-20,y-23,40,53,c);rect(x-16,y+27,6,16,'#785975');rect(x+11,y+27,6,16,'#785975');
+   }
+   oval(528,329,102,18,'#ae7489');oval(528,323,99,17,'#efbd9f');rect(524,337,8,41,'#835c79');
+   oval(510,322,26,7,'#fff1ce');
+   if(hotelTreat!==null&&hotelPose==='dine'){oval(510,319,12,6,hotelTreats[hotelTreat][1]);}
+   txt('吃饭区',528,381,'#ffe4ce',17);
  }
  g.save();
- if(hotelPose==='study'){g.translate(282,325);g.scale(1.15,1.23);}
+ if(hotelPose==='dine'){g.translate(423,312);g.scale(1.18,1.35);}
+ else if(hotelPose==='study'){g.translate(282,325);g.scale(1.15,1.23);}
  else if(hotelPose==='sleep'){g.translate(227,287);g.rotate(-Math.PI/2);}
  else if(hotelPose==='sit'){g.translate(227,251);g.scale(1.24,1.4);}
  else if(hotelFloor===5&&hotelWedding>0){const f=Math.min(1,hotelWedding/146);g.translate(317+44*f,343-56*f);g.scale(1.17,1.4);}
@@ -1650,6 +1715,13 @@ for(const [id,items,kind] of [['hotel-outfit',hotelLooks,'outfit'],['hotel-wig',
  el.addEventListener('change',()=>{hotelPick(kind,Number(el.value));el.blur();});
 }
 hotelSyncLook();
+for(const [id,items,pick] of [['hotel-partner',hotelPartners,hotelPickPartner],['hotel-treat',hotelTreats,hotelPickTreat]]){
+ const el=document.getElementById(id);
+ if(id==='hotel-treat'){const o=document.createElement('option');o.value='';o.textContent='选一样';el.append(o);}
+ items.forEach(([name],j)=>{const o=document.createElement('option');o.value=String(j);o.textContent=name;el.append(o);});
+ el.addEventListener('change',()=>{if(el.value!=='')pick(Number(el.value));el.blur();});
+}
+document.getElementById('hotel-treat-eat').onclick=hotelEatTreat;
 const mealSeats=[713,838,977,1102,1266,1391], snackSeats=[1265,1379,1491,1605,1721];
 const snacks=[
  {x:338,name:'草莓糖',shelf:'一排粉色货架',color:'#ec87ac',price:2},
@@ -1798,8 +1870,256 @@ for(const [value,name] of [['','选一种零食'],...snacks.map((m,j)=>[String(j
 foodPicker.addEventListener('change',()=>{if(foodPicker.value!=='')foodAsk(Number(foodPicker.value));foodPicker.value='';foodPicker.blur();});
 document.getElementById('food-eat').onclick=foodEat;
 document.getElementById('food-carry').onclick=()=>foodDo(foodActions().find(o=>o.id==='carry'));
+function livingSides(from){
+ const dx=p.x-from,foot=p.y+p.h+p.vy+.6;
+ if(!dx)return;
+ for(const [x,y,w] of L.blocks){
+   if(x===80||foot<=y+2)continue;
+   if(dx>0&&from+p.w<=x+.5&&p.x+p.w>x)p.x=Math.min(p.x,x-p.w);
+   if(dx<0&&from>=x+w-.5&&p.x<x+w)p.x=Math.max(p.x,x+w);
+ }
+}
+function livingSky(){
+ rect(0,0,800,450,'#f8d7b4');rect(0,128,800,271,'#f5c7ae');rect(0,315,800,85,'#d7a097');
+ for(let j=0;j<8;j++){
+   const x=j*217-150-(cam*.55)%217;
+   rect(x-12,130,14,268,'#e8b39d');rect(x-10,133,3,255,'#ffd7bc');
+   arch(x+37,165,117,123,'#b78788');arch(x+44,173,103,107,j%2?'#aed0d7':'#b7d9d4');
+   rect(x+93,181,4,91,'#fae1bd');rect(x+48,226,95,4,'#fae1bd');
+   oval(x+66,202,16,7,'#eef1d5');oval(x+122,247,10,4,'#f1eddb');
+   rect(x+29,169,15,117,'#d38e9a');rect(x+148,169,15,117,'#d38e9a');
+   rect(x+38,282,115,6,'#996d7d');
+ }
+ rect(0,313,800,5,'#f2c49f');rect(0,391,800,9,'#b58380');
+}
+function livingFurniture(x,y,w){
+ const chair=w<70,colors=chair?['#b9798f','#70a8a0','#819ec5']:['#b88473','#a7809e','#daa08e'];
+ const c=colors[Math.floor(x/113)%3];
+ if(chair){
+   rect(x+3,y-23,8,30,c);arch(x+2,y-26,16,23,c);rect(x,y,w,9,c);rect(x+3,y,w-6,3,'#ffe0a8');
+   rect(x+5,y+8,6,392-y,'#8b6071');rect(x+w-11,y+8,6,392-y,'#8b6071');
+ }else{
+   rect(x,y,w,13,c);rect(x+2,y,w-4,4,'#ffdb9e');rect(x+9,y+13,8,387-y,'#936b70');rect(x+w-17,y+13,8,387-y,'#936b70');
+   if(x%3===0){oval(x+w*.72,y-3,13,4,'#fff4cb');oval(x+w*.72,y-7,7,4,'#f4dfa4');}
+ }
+}
+function livingExit(){
+ const x=L.flag;
+ arch(x-25,293,65,107,'#be8d87');arch(x-16,302,48,98,'#87617b');
+ oval(x+20,357,4,4,'#ffe4a9');txt('出门',x+7,334,'#ffe6be',15);
+ rect(x,297,4,103,'#fff1c7');pennant(x,297,'#ef9b9d');
+}
+const railSpan=1140,railGate=998,railRetry=523,railStartX=1103,railEndX=524,railRoof=353;
+const railStops=['高铁模型站','森林站','城市站','玩具马路站','游乐场站'];
+const railSpeeds=[4.5,4.7,4.85,4.95,5.05];
+let railTimer,railTrainX,railCrash,railPassed,railStation,railOnRoof;
+function railLocalReset(){railTimer=0;railTrainX=railStartX;railCrash=0;railPassed=false;railOnRoof=false;}
+function railTrainStart(){railStation=0;railLocalReset();}
+function railRecover(){
+ if(!L.train||railCrash<=0)return false;
+ railCrash--;p.y=400-p.h-Math.sin(railCrash/31*Math.PI)*25;p.vy=0;
+ if(!railCrash){railLocalReset();p.x=railStation*railSpan+railRetry;p.y=400-p.h;p.ground=true;cam=Math.max(0,p.x-310);clearControls();jpressed=false;}
+ return true;
+}
+function railTrainTick(oldCenter,prevFoot){
+ if(!L.train||railCrash)return;
+ const cx=p.x+p.w/2;
+ const station=Math.min(4,Math.floor(cx/railSpan));
+ if(station>railStation&&railPassed){railStation=station;railLocalReset();}
+ const offset=railStation*railSpan,local=cx-offset;
+ if(railTimer===0&&local<557)return;
+ railTimer++;
+ if(railTimer<62)return;
+ const old=railTrainX,speed=railSpeeds[railStation],oldWorld=old+offset;
+ const wasOn=railOnRoof;railOnRoof=false;
+ railTrainX-=speed;
+ if(railTrainX<railEndX){
+   if(!railPassed){railTimer=3;railTrainX=railStartX;}
+   return;
+ }
+ const world=railTrainX+offset,left=world-36,right=world+47;
+ const jumpAway=p.vy<0;
+ if(wasOn&&!jumpAway){p.x-=speed;}
+ const foot=p.y+p.h;
+ const atop=p.x+p.w-3>world-24&&p.x+3<right;
+ if(atop&&!jumpAway&&((wasOn&&Math.abs(prevFoot-railRoof)<2)||prevFoot<=railRoof+.1&&foot>=railRoof)){
+   p.y=railRoof-p.h;p.vy=0;p.ground=true;railOnRoof=true;railPassed=true;return;
+ }
+ if(!railPassed&&foot>360&&p.y<396&&p.x+p.w-5>left&&p.x+5<right){
+   railCrash=31;clearControls();return;
+ }
+ if(!railPassed&&oldCenter<=oldWorld&&cx>=world&&foot<=358)railPassed=true;
+}
+function railStationSky(){
+ const idx=railStation,tone=[
+ ['#547990','#cae3e6','#c6e5e4','#7799a5'],
+ ['#a3c8c1','#f5d8bd','#e6e1c1','#85a992'],
+ ['#779bb9','#b9dbea','#c0d8e6','#8faabd'],
+ ['#a7839d','#efd2bd','#e9c6b1','#cba88e'],
+ ['#7996ba','#edc3d2','#f2d3cd','#ca94b7']
+ ][idx];
+ const sky=g.createLinearGradient(0,0,0,450);sky.addColorStop(0,tone[0]);sky.addColorStop(1,tone[1]);rect(0,0,800,450,sky);
+ if(idx===0){rect(0,86,800,283,tone[2]);for(let j=0;j<11;j++){
+  const x=j*117-110-(cam*.49)%117;rect(x,97,5,252,'#8fb4bd');rect(x+8,139,100,165,'#c5e5e6');
+  oval(x+56,188,29,7,'#ebf8f0');rect(x+9,226,97,3,'#96b8c1');
+ }}
+ if(idx===1){
+  oval(659,135,41,41,'#ffe4a3');
+  for(let j=0;j<7;j++){const x=j*142-124-(cam*.31)%142;hill(x,373,234,126+j%3*27,'#8db599');hill(x+40,373,184,80+j%2*19,'#a6c19c');}
+  for(let j=0;j<19;j++){const x=j*54-90-(cam*.55)%54;rect(x,241-j%3*16,5,133+j%3*16,'#8b827b');hill(x-18,301-j%3*14,43,61,'#699a83');hill(x-15,273-j%3*14,36,53,'#7dac91');}
+  for(let j=0;j<22;j++)springFlower(j*37-20-(cam*.55)%37,337+j*7%25,['#feb8bf','#e8aad1','#ffdd94'][j%3]);
+ }
+ if(idx===2){
+  for(let j=0;j<11;j++){const x=j*92-93-(cam*.35)%92,h=109+(j*43)%118;rect(x,374-h,65,h,j%2?'#84a4bc':'#98b3cc');
+   for(let k=0;k<4;k++)for(let l=0;l<3;l++)rect(x+12+l*15,391-h+k*18,8,9,'#e0ebdc');}
+ }
+ if(idx===3){
+  for(let j=0;j<6;j++){const x=j*162-115-(cam*.31)%162;hill(x,369,232,70+j%3*32,'#c7bcad');}
+  rect(0,275,800,91,'#77899d');rect(0,278,800,4,'#f4d6a6');rect(0,361,800,4,'#e4d3c4');
+  for(let j=0;j<15;j++){const x=j*63-(cam*.55)%63;rect(x,322,29,3,'#ffeac1');}
+  for(let j=0;j<4;j++){const x=j*216+58-(cam*.47)%216,y=304+j%2*29;oval(x-16,y+13,6,6,'#595b7b');oval(x+20,y+13,6,6,'#595b7b');rect(x-26,y,57,13,j%2?'#94b9b4':'#d991a5');arch(x-12,y-10,24,12,'#bfd5df');}
+ }
+ if(idx===4){
+  for(let j=0;j<7;j++){const a=j*146-140-(cam*.31)%146;hill(a,399,237,116+j%3*28,'#af9fbe');}
+  const x=578-(cam*.29)%180,y=246;
+  g.strokeStyle='#ab7fa7';g.lineWidth=6;g.beginPath();g.ellipse(x,y,94,94,0,0,Math.PI*2);g.stroke();
+  for(let j=0;j<8;j++){const ang=j*Math.PI/4;oval(x+Math.sin(ang)*94,y+Math.cos(ang)*94,12,10,'#f1baad');}
+  for(let j=0;j<6;j++)pennant(60+j*112,309,'#ffc8b9');
+ }
+ rect(0,86,800,10,tone[3]);rect(0,371,800,29,tone[2]);
+}
+function railBench(x,y,w){
+ rect(x,y,w,8,'#6e9ea7');rect(x+3,y,w-6,3,'#c9ebdf');
+ rect(x+9,y+7,6,393-y,'#748eaa');rect(x+w-15,y+7,6,393-y,'#748eaa');
+ if(w<100){rect(x+7,y-19,w-14,14,'#7db0b8');rect(x+7,y-5,4,5,'#598893');rect(x+w-11,y-5,4,5,'#598893');}
+ else{rect(x+12,y-24,21,24,'#ce8d97');rect(x+17,y-29,11,5,'#876b8d');}
+}
+function railStationArt(t){
+ g.save();g.translate(railStation*railSpan,0);
+ const board=(x,top,a,b)=>{
+  rect(x-56,top,112,51,'#395871');rect(x-53,top+3,106,45,'#496c83');
+  txt(a,x,top+21,'#effde7',16);txt(b,x,top+41,'#c2e3d8',13);
+ };
+ board(184,98,railStops[railStation],(railStation+1)+' / 5 站');board(780,98,'模型展示区','蓝线是车顶跳台');
+ rect(543,397,551,4,'#839ca1');
+ for(let x=564;x<railGate;x+=29){rect(x,392,15,2,'#f0c879');}
+ rect(552,331,4,65,'#6c8998');oval(555,330,9,10,'#e0ead8');
+ oval(555,330,5,6,railPassed?'#74d8ad':railTimer>0?'#f2b169':'#a6c0cc');
+ txt('检查点',538,319,'#385c76',14);
+ if(!railPassed){rect(railGate-1,314,6,84,'#6c8998');rect(railGate-32,336,35,7,'#e9908c');txt('先跳过模型车',railGate+10,305,'#4b576a',14);}
+ if(railTimer>=66&&railTrainX>=railEndX){
+   const x=railTrainX;
+   g.fillStyle='#f4f3eb';g.beginPath();g.moveTo(x-49,389);g.quadraticCurveTo(x-26,352,x-13,353);g.lineTo(x+42,353);g.quadraticCurveTo(x+50,355,x+50,389);g.closePath();g.fill();
+   rect(x-13,352,53,3,'#a2e7eb');rect(x-44,375,94,6,'#589bb8');
+   for(let j=0;j<4;j++)rect(x-14+j*15,359,10,9,'#749eb3');
+   oval(x-28,387,9,6,'#4f637d');oval(x+29,388,9,6,'#4f637d');oval(x-42,384,4,3,'#fbd486');
+ }
+ g.restore();
+ if(railCrash){
+   for(let j=0;j<3;j++){const a=t*.01+j*2.1;txt('✦',p.x+13+Math.cos(a)*23,p.y-19+Math.sin(a)*6,'#ffde8e',15);}
+ }
+}
+function railStationExit(){
+ const x=L.flag;
+ arch(x-17,306,55,94,'#83aabc');arch(x-10,313,40,87,'#4c7187');
+ rect(x-27,291,76,22,'#526f83');txt('下一站',x+11,307,'#e6f9ce',15);
+ rect(x,298,3,102,'#f7fff2');pennant(x,300,'#9fdbbc');
+}
+function railStationHint(){
+ const msg=railCrash?'摔了个跟头！回本站检查点。':railOnRoof?'站上模型车顶啦！可以再跳一次。':railPassed?(railStation===4?'五站都过啦！往右碰终点旗。':'通过本站！往右去'+railStops[railStation+1]+'。'):railTimer>=62?'模型车来了！能跳过，也能落在蓝色车顶。':railTimer?'提示灯亮了，模型车快来了。':'往前到模型展示区。';
+ rect(94,22,612,38,'#3d5975e8');txt(railStops[railStation]+' · '+msg,400,48,'#f7ffdf',18);
+}
+const plazaBenches=[171,332,665,884,1068,1213,1514,1769,1990,2117];
+const plazaBall=530,plazaSwing=1320,plazaSpring=1697;const plazaSlidePath=[[1805,400],[1825,368],[1850,336],[1871,294],[1900,274],[1961,292],[2026,337],[2071,400]];
+let plazaSeat,plazaCar,plazaDriving,plazaBounce,plazaPoints,plazaRide,plazaTime,plazaMessage,plazaMessageTime;
+function plazaStart(){plazaSeat=null;plazaCar=766;plazaDriving=false;plazaBounce=0;plazaPoints=0;plazaRide='';plazaTime=0;plazaMessage='';plazaMessageTime=0;}
+function plazaSay(s){plazaMessage=s;plazaMessageTime=120;}
+function plazaOptions(){
+ if(!L.plaza||win)return [];
+ const cx=p.x+13,near=(x,d=54)=>Math.abs(x-cx)<d&&p.y+p.h>348;
+ if(plazaDriving)return [['car',cx,'下车']];
+ if(plazaRide)return [[plazaRide,cx,'下来']];
+ const list=[];
+ if(plazaSeat!==null)list.push(['stand',plazaSeat,'站起来']);
+ for(const x of plazaBenches)if(x!==plazaSeat&&near(x,35))list.push(['seat',x,'坐椅子']);
+ if(near(plazaBall))list.push(['ball',plazaBall,'拍手球']);
+ if(near(plazaCar))list.push(['car',plazaCar,'开小车']);
+ if(near(plazaSwing))list.push(['swing',plazaSwing,'荡秋千']);
+ if(near(plazaSpring))list.push(['spring',plazaSpring,'玩摇摇马']);
+ if(near(plazaSlidePath[0][0],56))list.push(['slide',plazaSlidePath[0][0],'滑滑梯']);
+ return list.sort((a,b)=>Math.abs(a[1]-cx)-Math.abs(b[1]-cx));
+}
+function plazaFloor(x){p.x=x-13;p.y=400-p.h;p.ground=true;p.vy=0;clearControls();jpressed=false;}
+function plazaPlay(o){
+ if(!o)return false;
+ const [kind,x]=o;
+ if(kind==='seat'){plazaSeat=x;plazaFloor(x);plazaSay('坐下看一看雪花。');}
+ else if(kind==='stand'){plazaSeat=null;}
+ else if(kind==='car'){
+   plazaSeat=null;plazaDriving=!plazaDriving;plazaFloor(plazaCar);
+   plazaSay(plazaDriving?'用左右方向开小车，想停下就松手。':'下车啦。');
+ }else if(kind==='ball'){
+   if(plazaBounce<8){plazaBounce=36;plazaPoints++;plazaSay('啪！手球拍了 '+plazaPoints+' 下。');}
+ }else{
+   plazaSeat=null;
+   if(plazaRide){plazaRide='';plazaFloor(x);}
+   else {plazaRide=kind;plazaTime=0;clearControls();}
+ }
+ return true;
+}
+function plazaTap(x,y){
+ if(!L.plaza||y<245||y>420)return false;
+ return plazaPlay(plazaOptions().find(o=>Math.abs(x+cam-o[1])<43));
+}
+function plazaStep(){
+ if(!L.plaza||win)return false;
+ if(plazaBounce>0)plazaBounce--;
+ if(plazaMessageTime>0&&!--plazaMessageTime)plazaMessage='';
+ const dir=Number(rightDown())-Number(leftDown());
+ if(plazaSeat!==null&&(dir||jumpDown()))plazaSeat=null;
+ if(!plazaDriving&&!plazaRide)return false;
+ if(plazaDriving){
+   plazaCar=Math.max(385,Math.min(966,plazaCar+dir*7));p.x=plazaCar-13;p.y=378-p.h;
+ }else{
+   const t=plazaTime++,kind=plazaRide;
+   if(kind==='swing'){p.x=plazaSwing-13+Math.sin(t*.059)*32;p.y=370-p.h-Math.abs(Math.sin(t*.059))*22;}
+   if(kind==='spring'){p.x=plazaSpring-13+Math.sin(t*.085)*11;p.y=368-p.h-Math.abs(Math.sin(t*.085))*13;}
+   if(kind==='slide'){const [x,y]=dressPath(plazaSlidePath,Math.min(1,t/190),true);p.x=x-13;p.y=y-p.h;}
+   if(t>=(kind==='slide'?190:145)){plazaRide='';plazaFloor(kind==='swing'?plazaSwing:kind==='spring'?plazaSpring:2071);plazaSay('还想玩的话，可以再来一次！');}
+ }
+ for(const [id,event] of touches){if(event.ended)touches.delete(id);else if(event.swipe>0)event.swipe--;}
+ cam=Math.max(0,Math.min(1440,p.x-310));return true;
+}
+function plazaSky(t){
+ const grad=g.createLinearGradient(0,0,0,450);grad.addColorStop(0,'#7e94ba');grad.addColorStop(1,'#d6dfed');rect(0,0,800,450,grad);
+ for(let j=0;j<9;j++){const x=j*130-115-(cam*.35)%130;hill(x,398,215,95+j%4*24,'#afbdd5');hill(x+45,398,145,72+j%3*13,'#c7d7e4');}
+ for(let j=0;j<52;j++){const x=((j*101-cam*.55+(t*.02))%820+820)%820,y=(j*67+t*(.028+j%4*.014))%394;oval(x,y,1+j%3*.5,1+j%3*.5,'#f8f9ff');}
+}
+function plazaBench(x,n){
+ const c=['#b48bb4','#7bb1a8','#829cc2','#d19e9e'][n%4];
+ rect(x-30,347,60,27,c);rect(x-31,346,62,4,'#eef3f8');rect(x-34,377,68,10,c);rect(x-30,379,60,3,'#e1d8dc');rect(x-27,387,5,13,'#667e9b');rect(x+23,387,5,13,'#667e9b');
+}
+function plazaArt(t){
+ for(const [j,x] of plazaBenches.entries())plazaBench(x,j);
+ for(const [x,label] of [[275,'大广场 · 开车和拍球'],[1255,'小广场 · 游乐区']]){
+  rect(x-91,284,182,35,'#687d9e');rect(x-88,287,176,3,'#d7eafa');txt(label,x,307,'#ffefdb',15);
+ }
+ const z=plazaBounce/36,by=385-51*Math.sin(z*Math.PI);oval(plazaBall,by,10,10,'#e68d84');rect(plazaBall-8,by,16,1,'#9d6f95');oval(plazaBall,397,12,3,'#b4bad2');txt('手球 · '+plazaPoints,plazaBall,348,'#4e5f82',15);
+ const x=plazaCar;oval(x-25,389,14,12,'#515a78');oval(x+27,389,14,12,'#515a78');rect(x-37,371,78,17,'#d985a5');arch(x-24,354,48,19,'#a8d7e3');rect(x-7,356,4,17,'#74769c');oval(x+35,375,4,3,'#ffe2a5');
+ rect(plazaSwing-54,256,108,6,'#ab88b4');rect(plazaSwing-50,260,7,137,'#88aab7');rect(plazaSwing+43,260,7,137,'#88aab7');
+ const sx=plazaSwing+(plazaRide==='swing'?Math.sin(plazaTime*.059)*32:0);
+ g.strokeStyle='#687b9e';g.lineWidth=2;g.beginPath();g.moveTo(plazaSwing-15,260);g.lineTo(sx-15,371);g.moveTo(plazaSwing+15,260);g.lineTo(sx+15,371);g.stroke();rect(sx-17,370,34,5,'#d999a3');
+ oval(plazaSpring,389,36,8,'#9a86a8');oval(plazaSpring,372,29,10,'#d9a493');oval(plazaSpring+19,356,10,17,'#d9a493');rect(plazaSpring+7,352,16,3,'#735a78');
+ for(const [w,c] of [[24,'#7c84ae'],[15,'#d7a0bc'],[3,'#fff1dd']]){
+  g.strokeStyle=c;g.lineWidth=w;g.beginPath();for(let j=0;j<=55;j++){const [a,b]=dressPath(plazaSlidePath,j/55,true);if(j)g.lineTo(a,b);else g.moveTo(a,b);}g.stroke();
+ }
+}
+function plazaHint(){
+ const msg=plazaMessage||(p.x<1040?'雪花大广场 · 拍手球、开小车':'小广场 · 秋千、摇摇马和滑梯');
+ rect(121,23,558,39,'#526687e8');txt(msg,400,49,'#fff5da',19);
+}
 const levelSelect=document.getElementById('level-select');
-const levelRail=document.getElementById('level-rail'),railButtons=[];
+const railFirst=document.getElementById('rail-first'),railList=document.getElementById('rail-scroll'),railButtons=[];
 function chooseLevel(n){
  if(!Number.isInteger(n)||n<1||n>levels.length)return;
  reset(n-1);levelSelect.blur();
@@ -1807,13 +2127,14 @@ function chooseLevel(n){
 }
 function syncRail(){
  for(const [j,b] of railButtons.entries())b.setAttribute('aria-current',String(j===i));
+ if(i===0){railList.scrollTop=0;return;}
  const b=railButtons[i];if(b&&Number.isFinite(b.offsetTop)){
     const y=b.offsetTop,h=b.offsetHeight;
-    if(y<levelRail.scrollTop)levelRail.scrollTop=y;
-    else if(y+h>levelRail.scrollTop+levelRail.clientHeight)levelRail.scrollTop=y+h-levelRail.clientHeight;
+    if(y<railList.scrollTop)railList.scrollTop=y;
+    else if(y+h>railList.scrollTop+railList.clientHeight)railList.scrollTop=y+h-railList.clientHeight;
  }
 }
-for(const [index,level] of levels.entries()){const option=document.createElement('option');option.value=String(index+1);option.textContent='第 '+(index+1)+' 关 · '+level.name;levelSelect.append(option);const b=document.createElement('button');b.type='button';b.textContent=String(index+1);b.title=level.name;b.setAttribute('aria-label',option.textContent);b.onclick=()=>{chooseLevel(index+1);b.blur();};levelRail.append(b);railButtons.push(b);}
+for(const [index,level] of levels.entries()){const option=document.createElement('option');option.value=String(index+1);option.textContent='第 '+(index+1)+' 关 · '+level.name;levelSelect.append(option);const b=document.createElement('button');b.type='button';b.textContent=String(index+1);b.title=level.name;b.setAttribute('aria-label',option.textContent);b.onclick=()=>{chooseLevel(index+1);b.blur();};(index===0?railFirst:railList).append(b);railButtons.push(b);}
 function levelFromUrl(){const n=Number(new URLSearchParams(window.location.search).get('level'));return Number.isInteger(n)&&n>=1&&n<=levels.length?n-1:0;}
 levelSelect.addEventListener('change',()=>chooseLevel(Number(levelSelect.value)));
 levelSelect.addEventListener('focus',clearControls);
