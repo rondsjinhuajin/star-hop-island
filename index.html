@@ -41,15 +41,16 @@ p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular
  nav div{flex-wrap:wrap;min-width:0}
 }
 
+.expanded main:has(:is(#fridge-food,#campus-menu):not([hidden])){--fit:min(100%,calc((100dvh - 175px) * 1.77778))}
 /* Phone fullscreen: landscape playfield with a permanent bottom control tray. */
-.expanded.mobile-full main,.expanded.mobile-full main:has(#hotel-closet:not([hidden])){
+.expanded.mobile-full main,.expanded.mobile-full main:has(#hotel-closet:not([hidden])),.expanded.mobile-full main:has(:is(#fridge-food,#campus-menu):not([hidden])){
  --screen-h:100dvh;--pad-t:max(3px,env(safe-area-inset-top));--pad-b:max(3px,env(safe-area-inset-bottom));
  --pad-l:max(4px,env(safe-area-inset-left));--pad-r:max(4px,env(safe-area-inset-right));
  --fit:100%;inset:0;display:grid;grid-template-rows:34px minmax(0,1fr) 46px;grid-template-columns:minmax(0,1fr);
  gap:3px;align-items:stretch;justify-content:stretch;
  padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l)
 }
-.expanded.mobile-full.virtual-landscape main,.expanded.mobile-full.virtual-landscape main:has(#hotel-closet:not([hidden])){
+.expanded.mobile-full.virtual-landscape main,.expanded.mobile-full.virtual-landscape main:has(#hotel-closet:not([hidden])),.expanded.mobile-full.virtual-landscape main:has(:is(#fridge-food,#campus-menu):not([hidden])){
  --screen-h:100dvw;--pad-t:max(3px,env(safe-area-inset-right));--pad-r:max(4px,env(safe-area-inset-bottom));
  --pad-b:max(3px,env(safe-area-inset-left));--pad-l:max(4px,env(safe-area-inset-top));
  inset:auto;top:0;left:100dvw;width:100dvh;height:100dvw;transform-origin:top left;transform:rotate(90deg)
@@ -109,11 +110,11 @@ p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular
  <section><h2>衣服</h2><div id="outfit-list" class="closet-items"></div></section>
  <section><h2>头发</h2><div id="wig-list" class="closet-items"></div></section>
 </aside></div>
-<div class="control-stack"><nav aria-label="游戏按钮"><div><button id="left" aria-label="向左">←</button><button id="right" aria-label="向右">→</button><button id="jump">跳跃 ↑</button></div><div><button id="cabin" hidden>进小屋</button><button id="wardrobe" hidden aria-expanded="false">衣柜</button><button id="chest" hidden>开宝箱</button><button id="camel" hidden>骑骆驼</button><button id="picnic" hidden>吃点心</button><button id="extra" hidden>互动</button><button id="default-look" type="button">穿西装</button><button id="hotel-dive" hidden>向下飞 ↓</button><button id="reset">重玩</button></div></nav><div id="action-strip" aria-label="其他游戏按钮" hidden></div><div id="jump-pocket" hidden></div>
+<div class="control-stack"><nav aria-label="游戏按钮"><div><button id="left" aria-label="向左">←</button><button id="right" aria-label="向右">→</button><button id="jump">跳跃 ↑</button></div><div><button id="cabin" hidden>进小屋</button><button id="wardrobe" hidden aria-expanded="false">衣柜</button><button id="chest" hidden>开宝箱</button><button id="camel" hidden>骑骆驼</button><button id="picnic" hidden>吃点心</button><button id="extra" hidden>互动</button><button id="sketch-toggle" type="button" aria-pressed="true">手绘小人</button><button id="default-look" type="button">穿西装</button><button id="hotel-dive" hidden>向下飞 ↓</button><button id="reset">重玩</button><button id="fridge-open" hidden>开冰箱</button></div></nav><div id="action-strip" aria-label="其他游戏按钮" hidden></div><div id="jump-pocket" hidden></div>
 <div id="fashion-menu" hidden><button id="dress-up">上楼</button><button id="dress-down">下楼</button><label id="dress-outfit-label">衣服 <select id="dress-picker" aria-label="演出服"></select></label><label id="dress-shoe-label">鞋子 <select id="shoe-picker" aria-label="演出鞋"></select></label><button id="dress-bed" aria-pressed="false">躺床上</button><button id="dress-sing" hidden>唱歌</button></div>
 <div id="hotel-menu" hidden><button id="hotel-up">上楼</button><button id="hotel-down">下楼</button><button id="hotel-furn">坐沙发</button><button id="hotel-lip">口红</button><button id="hotel-eye">眼影</button><button id="hotel-base">粉底</button><button id="hotel-wordbook" hidden>英语小书</button><button id="hotel-storybook" hidden>云朵故事</button><label id="hotel-partner-label" hidden>选搭档 <select id="hotel-partner" aria-label="红毯搭档"></select></label><label id="hotel-treat-label" hidden>零食柜 <select id="hotel-treat" aria-label="拿七楼零食"></select></label><button id="hotel-treat-eat" hidden>吃零食</button></div>
 <div id="food-menu" hidden><button id="food-eat" hidden>吃饭</button><button id="food-carry" hidden>抱起店员</button><label id="food-ask-label" hidden>问店员 <select id="food-ask" aria-label="找零食"></select></label></div>
-</div><section id="study-book"  role="dialog" aria-labelledby="study-title" hidden><article><small id="study-book-name"></small><h2 id="study-title"></h2><p id="study-body"></p><div><button id="study-prev">上一页</button><button id="study-next">下一页</button><button id="study-close">合上书</button></div></article></section>
+<div id="fridge-food" hidden style="gap:5px;flex-wrap:wrap;margin:5px 0"><button id="fridge-apple">吃苹果</button><button id="fridge-sandwich">吃三明治</button><button id="fridge-cake">吃小蛋糕</button></div><style>#fridge-food:not([hidden]){display:flex}</style><div id="campus-menu" hidden style="margin-top:6px;gap:5px;flex-wrap:wrap"><button id="school-up">上楼</button><button id="school-down">下楼</button><button id="school-back">出学校</button><button id="school-lesson">开始上课</button><button id="school-hall">回走廊</button></div><style>#campus-menu:not([hidden]){display:flex}</style></div><section id="study-book"  role="dialog" aria-labelledby="study-title" hidden><article><small id="study-book-name"></small><h2 id="study-title"></h2><p id="study-body"></p><div><button id="study-prev">上一页</button><button id="study-next">下一页</button><button id="study-close">合上书</button></div></article></section>
 <p>直接点画面旁的关卡号码就能开始。手机：按住小人左边或右边走，点小人或上方跳；边走边上划可以跳过坑。电脑：← → 移动，空格跳，R 重玩。看到黄色感叹号，记得跳过尖刺！遇到门、人物或道具时，靠近后点它，电脑也可以按 E 互动。</p></main>
 <script>
 'use strict';
@@ -140,6 +141,8 @@ levels.push(
  {name:'彩虹零食店',food:'snack',ground:[[0,1930]],blocks:[[80,301,42],[1410,333,80],[1680,326,83]],coins:[[144,361],[279,360],[474,359],[689,359],[873,358],[1080,362],[1280,362],[1444,296],[1580,363],[1712,290],[1810,359]],flag:1845}
 );
 levels.push({name:'雪花双广场',plaza:true,ground:[[0,2240]],blocks:[[80,301,42],[1383,335,88],[1590,307,80],[1822,335,116],[2000,296,86]],coins:[[123,362],[267,365],[489,363],[730,368],[990,363],[1067,360],[1225,360],[1418,309],[1622,276],[1745,363],[1852,293],[2033,266],[2114,362]],sky:'#a0bfd8',land:'#eaeafa',flag:2180});
+levels.push({name:'彩鱼湖',fishing:true,ground:[[0,1310]],blocks:[[80,301,42]],coins:[[165,366],[225,362],[281,366],[1010,366],[1100,366]],sky:'#b5e5f2',land:'#a3c879',flag:1235});
+levels.push({name:'大房子与星星学校',campus:true,ground:[[0,2550]],blocks:[[80,301,42]],coins:[],sky:'#c5e6f1',land:'#e2bba9',flag:2498});
 const underCastle={kind:'stone',ink:'#ead7ef',accent:'#dbabdf',name:'客厅地下储物间',under:true,sky:'#28233f',land:'#ad89a9',ground:[[0,220],[292,273],[644,372]],blocks:[[135,324,77],[322,334,85],[470,317,76],[675,327,90],[793,296,85]],coins:[[184,289],[339,297],[478,280],[537,280],[711,290],[847,261]],flag:953};
 const hallSpecs=[
  null,
@@ -168,9 +171,11 @@ halls[13]={name:'酒店地下藏宝廊',kind:'crystal',sky:'#48334e',land:'#b086
 halls[14]={name:'饭店地下储藏室',kind:'crystal',sky:'#52394a',land:'#bc938c',accent:'#ffcf91',under:true,ground:[[0,977]],blocks:[[179,343,80],[352,328,98],[543,311,86],[732,333,74]],key:[583,279],flag:925,coins:[[213,311],[390,292],[556,272],[763,298]],instruction:'沿着餐盘灯跳上石台，找到金钥匙。'};
 halls[15]={name:'零食店地下藏货廊',kind:'crystal',sky:'#3d365c',land:'#a695c5',accent:'#eab2e5',under:true,ground:[[0,995]],blocks:[[193,343,82],[358,326,95],[554,312,92],[750,334,86]],key:[598,280],flag:943,coins:[[230,311],[395,290],[566,273],[780,297]],instruction:'沿着彩色箱子往前，找到金钥匙。'};
 halls[16]={name:'雪广场地下暖房',kind:'crystal',sky:'#435275',land:'#a6aac5',accent:'#ebdfac',under:true,ground:[[0,1000]],blocks:[[170,341,80],[364,328,103],[532,313,82],[747,333,91]],key:[578,282],flag:947,coins:[[210,310],[410,294],[563,276],[781,300]],instruction:'走过小暖灯，跳上平台找到钥匙。'};
+halls[17]={name:'湖边地下贝壳洞',kind:'crystal',sky:'#1e4f5e',land:'#72a7a3',accent:'#baf5e0',under:true,ground:[[0,990]],blocks:[[163,344,78],[380,321,70],[570,298,76],[759,334,84]],coins:[[190,310],[408,286],[602,265],[786,297]],key:[612,268],flag:933,instruction:'沿着发光的贝壳跳上石台，找金钥匙。'};
+halls[18]={name:'大房子地下宝藏间',kind:'books',sky:'#433348',land:'#ba9caa',accent:'#ffddae',under:true,ground:[[0,965]],blocks:[[175,340,76],[373,320,74],[565,298,80],[742,338,72]],coins:[[205,308],[404,284],[596,256],[775,307]],key:[610,270],flag:921,instruction:'翻过几摞书，找到金钥匙。'};
 const mazeLayouts=[
  [479,1,'★'],[254,2,'☾'],[251,0,'❄'],[250,2,'☀'],[306,1,'✎'],[256,0,'♪'],[303,1,'✿'],
- [350,2,'◇'],[263,0,'⚡'],[292,1,'⚑'],[298,2,'✚'],[141,0,'◈'],[320,1,'✦'],[407,2,'♛'],[557,1,'✿'],[736,0,'◆'],[1055,2,'❅']
+ [350,2,'◇'],[263,0,'⚡'],[292,1,'⚑'],[298,2,'✚'],[141,0,'◈'],[320,1,'✦'],[407,2,'♛'],[557,1,'✿'],[736,0,'◆'],[1055,2,'❅'],[1100,1,'♧'],[1840,2,'✿']
 ];
 const mazeBackX=42, mazeForks=[232,400,578];
 function makeFoyer(base){
@@ -307,7 +312,7 @@ const ignorePointer=e=>nativeTouch&&e.pointerType==='touch';
 function clearControls(){held.clear();touches.clear();}
 const touchHas=key=>Array.from(touches.values()).some(t=>t.key===key|| (key==='Space' && t.swipe>0));let homeX=610,homeY=371,homeTX=610,homeTY=371;
 let i=0,total=0,run=0, L,p, coins,cam=0,win=false,jpressed=false,flash=0,inside=false, wardrobeOpen=false, chestClaimed=false, camelX=0, camelDir=1, mounted=false,picnicEaten=false,eatFlash=0,housePose='stand',cookieEaten=false,cocoaDrunk=false,outfit=loadOutfit(),houseMessage='',chestTime=0,rollStart=0;
-function start(index){levelSelect.value=String(index+1);inside=false;wardrobeOpen=false;mounted=false;picnicEaten=false;eatFlash=0;camelDir=1;i=index;L=levels[i];cityCheckpoint=null;castleStart();schoolStart();fireStart();stageStart();dressStart();springStart();roofStart();laserStart();raceStart();giantStart();hotelStart();foodStart();railTrainStart();plazaStart();bounceTicks=0;camelX=L.camel?L.camel[0]+28:0;p={x:38,y:400-heroHeight(),w:27,h:heroHeight(),vy:0,ground:true};run=0;cam=0;win=false;flash=0;jpressed=true;coins=L.coins.map(([x,y])=>({x,y,on:true}));syncRail();}
+function start(index){levelSelect.value=String(index+1);inside=false;wardrobeOpen=false;mounted=false;picnicEaten=false;eatFlash=0;camelDir=1;i=index;L=levels[i];cityCheckpoint=null;castleStart();schoolStart();fireStart();stageStart();dressStart();springStart();roofStart();laserStart();raceStart();giantStart();hotelStart();foodStart();railTrainStart();plazaStart();fishStart();campusStart();bounceTicks=0;camelX=L.camel?L.camel[0]+28:0;p={x:38,y:400-heroHeight(),w:27,h:heroHeight(),vy:0,ground:true};run=0;cam=0;win=false;flash=0;jpressed=true;coins=L.coins.map(([x,y])=>({x,y,on:true}));syncRail();}
 function reset(index=i){chestClaimed=false;cookieEaten=false;cocoaDrunk=false;chestTime=0;total=0;held.clear();touches.clear();start(index);}
 const jumpDown=()=>['Space','ArrowUp','KeyW'].some(k=>(held.has(k)||touchHas(k)));
 const rightDown=()=>held.has('ArrowRight')||held.has('KeyD')||touchHas('ArrowRight');
@@ -324,10 +329,22 @@ function toggleCabin(){if(!inside&&!nearCabin())return;inside=!inside;wardrobeOp
 cabinButton.onclick=toggleCabin;
 const outfitNames={winter:'红棉袄',classic:'红帽和蓝背带裤',green:'绿色春游装',party:'紫色派对装'};
 function loadOutfit(){try{const value=localStorage.getItem('star-hop-outfit');return ['winter','classic','green','party'].includes(value)?value:null;}catch{return null;}}
-function chooseOutfit(value){outfit=value;try{localStorage.setItem('star-hop-outfit',value);}catch{}housePose='stand';houseMessage='穿上'+outfitNames[value]+'啦！换关也不会换掉。';}
+function chooseOutfit(value){if(sketchLook)setSketch(false);outfit=value;try{localStorage.setItem('star-hop-outfit',value);}catch{}housePose='stand';houseMessage='穿上'+outfitNames[value]+'啦！换关也不会换掉。';}
 const defaultLookButton=document.getElementById('default-look');
+const sketchToggle=document.getElementById('sketch-toggle');
+let sketchLook=true;
+try{sketchLook=localStorage.getItem('star-hop-sketch')!=='off';}catch{}
+function setSketch(value){
+ sketchLook=value;sketchToggle.setAttribute('aria-pressed',String(value));
+ sketchToggle.textContent=value?'手绘小人 ✓':'手绘小人';
+ try{localStorage.setItem('star-hop-sketch',value?'on':'off');}catch{}
+}
+setSketch(sketchLook);
+sketchToggle.onclick=()=>{setSketch(!sketchLook);sketchToggle.blur();};
+
 let lookPuffUntil=0;
 defaultLookButton.onclick=()=>{
+ if(sketchLook)setSketch(false);
  if(levels[i].stage){dressStyle=0;dressShoes=0;dressPicked=false;saveDress();syncDressPickers();}
  lookPuffUntil=performance.now()+1400;
  outfit=null;try{localStorage.removeItem('star-hop-outfit');}catch{}
@@ -356,7 +373,10 @@ function mapCanvasPoint(x,y,b,w,h,turned){
 const touchPoint=e=>mapCanvasPoint(e.clientX,e.clientY,canvas.getBoundingClientRect(),canvas.width,canvas.height,document.body.classList.contains('virtual-landscape'));
 function homeWalkTo(x,y){housePose='stand';houseMessage='';homeTY=Math.max(345,Math.min(417,y));const pad=Math.max(24,80-(homeTY-345)*.68);homeTX=Math.max(pad,Math.min(800-pad,x));}
 function homeStep(){if(housePose!=='stand')return;const dx=homeTX-homeX,dy=homeTY-homeY,d=Math.hypot(dx,dy);if(d>1.5){const speed=Math.min(d,4.5);homeX+=dx/d*speed;homeY+=dy/d*speed;}else{homeX=homeTX;homeY=homeTY;}}
-function cabinTap(x,y){if(plazaTap(x,y))return true;if(foodTap(x,y))return true;if(hotelTap(x,y))return true;if(dressTap(x,y))return true;if(mazeAction(x+cam,y))return true;if(fireTap(x,y)||roofTap(x,y)||springTap(x,y)||classTap(x,y)||stageTap(x,y)||crowdTap(x,y))return true;if(inside){if(x>=585&&x<=655&&y>=236&&y<=365)toggleCabin();else if(x>=675&&x<=743&&y>=300&&y<=369)openChest();else if(x>=65&&x<=200&&y>=269&&y<=361)houseDo('bed');else if(x>=205&&x<=233&&y>=295&&y<=356)houseDo('chair');else if(x>=246&&x<=270&&y>=272&&y<=306)houseDo('cocoa');else if(x>270&&x<=292&&y>=272&&y<=306)houseDo('cookie');else if(x>=473&&x<=564&&y>=200&&y<=364){if(!wardrobeOpen||y<231)toggleWardrobe();else houseDo(y<300?(x<521?'winter':'classic'):(x<521?'green':'party'));}else if(x>=243&&x<=547&&y>=370&&y<=408)houseDo('rug');else if(y>=335)homeWalkTo(x,y);return true;}if(nearCabin()&&Math.abs(x+cam-L.cabin)<30&&y>=337){toggleCabin();return true;}if(nearPicnic()&&!picnicEaten&&Math.abs(x+cam-L.picnic)<33&&y>=361){eatPicnic();return true;}if((nearCamel()||mounted)&&Math.abs(x+cam-camelX)<32&&y>=345){toggleCamel();return true;}return false;}
+function cabinTap(x,y){if(campusInside)return campusTap(x,y);if(campusFridgeNear()&&x+cam>=525&&x+cam<=592&&y>=252&&y<=379){
+ if(campusFridge&&x+cam<567){const ix=Math.floor((y-253)/25);if(ix>=0&&ix<3)return eatFridge(ix);}
+ return campusDo('fridge');
+ }const c=campusChoice(x+cam,y);if(c)return campusDo(c[1]);if(fishNear()&&x+cam>=301&&x+cam<=825&&y>=248&&fishAction())return true;if(plazaTap(x,y))return true;if(foodTap(x,y))return true;if(hotelTap(x,y))return true;if(dressTap(x,y))return true;if(mazeAction(x+cam,y))return true;if(fireTap(x,y)||roofTap(x,y)||springTap(x,y)||classTap(x,y)||stageTap(x,y)||crowdTap(x,y))return true;if(inside){if(x>=585&&x<=655&&y>=236&&y<=365)toggleCabin();else if(x>=675&&x<=743&&y>=300&&y<=369)openChest();else if(x>=65&&x<=200&&y>=269&&y<=361)houseDo('bed');else if(x>=205&&x<=233&&y>=295&&y<=356)houseDo('chair');else if(x>=246&&x<=270&&y>=272&&y<=306)houseDo('cocoa');else if(x>270&&x<=292&&y>=272&&y<=306)houseDo('cookie');else if(x>=473&&x<=564&&y>=200&&y<=364){if(!wardrobeOpen||y<231)toggleWardrobe();else houseDo(y<300?(x<521?'winter':'classic'):(x<521?'green':'party'));}else if(x>=243&&x<=547&&y>=370&&y<=408)houseDo('rug');else if(y>=335)homeWalkTo(x,y);return true;}if(nearCabin()&&Math.abs(x+cam-L.cabin)<30&&y>=337){toggleCabin();return true;}if(nearPicnic()&&!picnicEaten&&Math.abs(x+cam-L.picnic)<33&&y>=361){eatPicnic();return true;}if((nearCamel()||mounted)&&Math.abs(x+cam-camelX)<32&&y>=345){toggleCamel();return true;}return false;}
 canvas.addEventListener('pointerdown',e=>{if(ignorePointer(e)||e.button!==0||win)return;e.preventDefault();const [x,y]=touchPoint(e);if(cabinTap(x,y))return;const dx=x-(p.x+p.w/2-cam);const key=y<p.y-22||Math.abs(dx)<31?'Space':dx<0?'ArrowLeft':'ArrowRight';touches.set(e.pointerId,{key,base:y,swipe:0,fired:false,ended:false});canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(ignorePointer(e))return;const t=touches.get(e.pointerId);if(!t||t.ended||t.key==='Space')return;const [,y]=touchPoint(e);if(y>t.base-8){t.base=y;t.fired=false;}if(!t.fired&&y<t.base-28){t.swipe=4;t.fired=true;}});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(ignorePointer(e))return;const t=touches.get(e.pointerId);if(!t)return;if(ev==='pointerup'&&(t.key==='Space'||t.swipe>0)){t.key='Space';t.swipe=0;t.ended=true;}else if(!t.ended)touches.delete(e.pointerId);});
@@ -411,6 +431,9 @@ for(const [id,key] of [['left','ArrowLeft'],['right','ArrowRight'],['jump','Spac
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{const t=touches.get(e.pointerId);if(!t)return;if(ev==='pointerup'&&key==='Space')t.ended=true;else if(!t.ended)touches.delete(e.pointerId);});
 }document.getElementById('jump').addEventListener('click',e=>{if(e.detail===0)touches.set('keyboard-jump',{key:'Space',swipe:0,ended:true});});document.getElementById('reset').onclick=()=>reset();
 function step(){
+ if(campusInside)return;
+ if((campusNap||campusToilet)&&(leftDown()||rightDown()||jumpDown())){campusNap=0;campusToilet=false;}
+ fishStep();
  if(plazaStep())return;if(railRecover())return;if(hotelRoom){hotelRoomStep();return;}if(hotelRideStep())return;if(dressInside){dressStep();return;}if(outsideSlideStep())return;if(inside){homeStep();return;}if(win||bounceStep()||springStep()||roofStep()||raceCountdown())return; const cx=p.x+p.w/2,river=L.river??L.rivers?.find(([a,b])=>cx>=a-12&&cx<b+12);
  const swimming=Boolean(river&&cx>=river[0]&&cx<river[1]&&p.y+p.h>=403);
  const j=jumpDown(),jumpNow=j&&!jpressed;
@@ -445,7 +468,7 @@ function step(){
  for(const c of coins)if(c.on&&(c.age??28)>=28&&Math.abs(p.x+13-c.x)<(c.chestX===undefined?26:15)&&Math.abs(p.y+18-c.y)<27){c.on=false;run++;}
  cam=Math.max(0,Math.min(L.ground.at(-1).reduce((a,b)=>a+b)-800,p.x-310));
  if(L.under&&Math.abs(p.x+13-L.flag)<27&&p.y>230&&p.y<404){if(L.kind==='deadend'){const x=mazeForks[castleReturn.key]-13;mazeReturn(x);castleSay('绕回三岔口啦！换一条路试试。');}else if(L.kind==='foyer'){}else if(castleKey)exitUnder();else if(castleTicks===0)castleSay('门锁着，回去找桌台上的金钥匙。');}
- else if(!L.under&&Math.abs(p.x+13-L.flag)<27&&p.y>230&&p.y<404&&(!L.fire||fireBadge)&&(!L.laser||trophyWon)&&(!L.train||railPassed)&&(!L.race||racePlace>0)){total+=run;if(i+1<levels.length&&!L.race&&!L.fire)start(i+1);else {run=0;win=true;}}
+ else if(!L.under&&Math.abs(p.x+13-L.flag)<27&&p.y>230&&p.y<404&&(!L.fire||fireBadge)&&(!L.laser||trophyWon)&&(!L.train||railPassed)&&(!L.campus||campusAttended)&&(!L.race||racePlace>0)){total+=run;if(i+1<levels.length&&!L.race&&!L.fire)start(i+1);else {run=0;win=true;}}
  if(flash>0)flash--;if(eatFlash>0)eatFlash--;
 }
 function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h);}
@@ -491,6 +514,36 @@ const heroSuits=[
  ['#185d68','#52928f','#e87563','#ffc765'],
  ['#a74057','#dc765f','#e85852','#ffdd82']
 ];
+// Redrawn as canvas art from the hand-drawn character; the source photo is not part of the site.
+function sketchHero(x,y,t,active=false){
+ const moving=active&&(leftDown()||rightDown()), airborne=active&&!p.ground;
+ const stride=moving?Math.sin(t/72)*2.6:airborne?2:0, bounce=moving?Math.abs(Math.sin(t/72))*1.1:0;
+ const swing=moving?Math.sin(t/72)*2.5:airborne?2.3:Math.sin(t/430)*.5;
+ const sway=Math.sin(t/(moving?113:310))*(moving?1.5:.6);
+ const ink='#23365f',purple='#8d4cce',darkBlue='#2456a8',blue='#4d9bea',skin='#ffcfaf';
+ const paint=(fill,path,width=1,color=ink)=>{g.beginPath();path();if(fill){g.fillStyle=fill;g.fill();}if(width){g.lineWidth=width;g.strokeStyle=color;g.stroke();}};
+ g.save();g.translate(x+13,y+35-bounce);g.scale(1.20,1.20);g.translate(-13,-35);g.lineCap='round';g.lineJoin='round';
+ // Side ponytail and open arms, like the original drawing.
+ paint(darkBlue,()=>{g.moveTo(21,5);g.bezierCurveTo(27,2,26,14,31+sway,19);g.quadraticCurveTo(34+sway,23,29+sway,21);g.quadraticCurveTo(23,18,19,9);g.closePath();});
+ paint(null,()=>{g.moveTo(23,6);g.quadraticCurveTo(25,14,30+sway,19);},.8,'#83cdf8');
+ paint(null,()=>{g.moveTo(8,21);g.quadraticCurveTo(4,20-swing,1,17-swing);g.moveTo(20,21);g.quadraticCurveTo(24,18+swing,29,16+swing);},1.3,ink);
+ oval(1,17-swing,1.2,1.1,skin);oval(29,16+swing,1.2,1.1,skin);
+ // Thin stepping legs and the added purple shoes.
+ paint(null,()=>{g.moveTo(10,27);g.lineTo(9+stride,31);g.lineTo(8+stride,33);g.moveTo(17,27);g.lineTo(18-stride,31);g.lineTo(19-stride,33);},1.45,ink);
+ for(const [foot,dir] of [[8+stride,-1],[19-stride,1]]){paint(purple,()=>{g.ellipse(foot+dir*1.2,33.2,3.2,1.65,0,0,Math.PI*2);},.7);oval(foot+dir*1.75,32.7,1,.39,'#ddbbff');}
+ // Triangular coat, blue collar and zip with different blue shades.
+ paint(blue,()=>{g.moveTo(11,13.5);g.quadraticCurveTo(7,20,3.6,27.5);g.quadraticCurveTo(10,29.2,23.4,27.1);g.quadraticCurveTo(21.7,21.6,16.8,13.7);g.closePath();},1.1);
+ paint('#7acbff',()=>{g.moveTo(10.5,13);g.lineTo(16.6,12.8);g.lineTo(17,15.6);g.quadraticCurveTo(14,17.4,10.1,15.4);g.closePath();},.8,darkBlue);
+ paint(null,()=>{g.moveTo(13.6,16);g.lineTo(14,27.5);},1.15,'#174eae');
+ paint('#a1dcff',()=>{g.moveTo(13.5,16.3);g.lineTo(12,19);g.lineTo(13.1,19.4);g.lineTo(14.2,17.1);g.closePath();},.6,darkBlue);
+ // Rounded smiling face, closed crescent eyes, and purple bow.
+ paint(skin,()=>{g.ellipse(13.7,8.3,7.6,7.05,-.13,0,Math.PI*2);},1);
+ paint('#327ad2',()=>{g.moveTo(6.2,7.4);g.quadraticCurveTo(5.5,2,11.6,1.1);g.quadraticCurveTo(18,-.5,21.1,5.6);g.quadraticCurveTo(16,3.7,13.8,4.8);g.quadraticCurveTo(10,6,6.2,7.4);g.closePath();},.88);
+ paint(null,()=>{g.moveTo(8.7,8.6);g.quadraticCurveTo(10.2,5.9,11.7,8.6);g.moveTo(15.2,8.6);g.quadraticCurveTo(16.8,6.1,18.4,8.7);g.moveTo(13.4,9.1);g.quadraticCurveTo(12.8,10.4,14,10.3);g.moveTo(11,11.45);g.quadraticCurveTo(14,14,17,11.35);},.73,ink);
+ paint(purple,()=>{g.moveTo(18.3,2.3);g.quadraticCurveTo(14.3,-1,15.9,-2.1);g.quadraticCurveTo(18,-2.5,19.4,1.1);g.quadraticCurveTo(21,-1,23,-.6);g.quadraticCurveTo(24.1,2,22.1,3.5);g.quadraticCurveTo(21,3.6,19.4,2.5);g.closePath();},.85,'#502477');
+ oval(19.6,1.35,1.3,1.15,'#c588f4');
+ g.restore();
+}
 function suitHero(x,y,t){
  const [, ,hat,bow]=heroSuits[i]??['#201e23','#59565b','#242126','#e3b96c'];
  const coat='#201e23',lapel='#5b585d',snow=i===2,sand=i===3,fire=i===10,city=i===11;
@@ -668,7 +721,7 @@ function cabinInterior(t){
  if(housePose==='roll'&&t-rollStart<880){const f=Math.max(0,Math.min(1,(t-rollStart)/880));g.save();g.translate(310+170*f,379);g.rotate(f*Math.PI*4);rect(-7,-14,14,7,'#cb4663');rect(-8,-7,16,8,'#ffcf9e');rect(-8,1,16,11,outfit==='green'?'#54a47e':outfit==='party'?'#a379c6':outfit==='classic'?'#5777bd':'#ce4260');rect(-7,11,5,5,'#342d44');rect(2,11,5,5,'#342d44');g.restore();}else if(housePose==='sleep'){oval(91,306,10,8,'#ffce9e');rect(82,299,16,5,'#bd4360');txt('Z z z',118,265,'#fff2b2',20);}
  else{const sitting=housePose==='sit',hx=sitting?219:homeX,foot=sitting?329:homeY,sz=(sitting?1:.73+(homeY-345)*.009)*(1+grownLevels.size*.025);
  oval(hx,foot+1,11*sz,3.5*sz,'#664956');g.save();g.translate(hx,foot);g.scale(sz,sz);const hy=-32;
- if(!outfit&&!sitting){g.scale(.89,.89);suitHero(-14,-35,t);}else{
+ if(sketchLook){g.scale(.89,.89);sketchHero(-14,-35,t);}else if(!outfit&&!sitting){g.scale(.89,.89);suitHero(-14,-35,t);}else{
  rect(-7,hy,14,7,'#cb4663');rect(-8,hy+7,16,7,'#ffcf9e');rect(-8,hy+14,16,13,outfit==='green'?'#54a47e':outfit==='party'?'#a379c6':outfit==='classic'?'#5777bd':'#ce4260');rect(-7,hy+25,5,7,'#342d44');rect(3,hy+25,5,7,'#342d44');}g.restore();}
  txt('马里奥的家',400,91,'#fff0c9',38);
  txt(houseMessage||'点空地走过去，点地毯打滚，也可以点家具。',400,429,'#fff4dc',21);
@@ -860,6 +913,9 @@ function raceObjects(t){
 }
 
 function draw(t){
+ document.getElementById("campus-menu").hidden=!campusInside;
+ syncFridgeUI();
+ if(campusInside){extraButton.hidden=true;campusInterior(t);hud.textContent="第 19 / "+levels.length+" 关 · "+campusGrade+" 年级"+(campusClass?" "+campusClass+" 班":"走廊")+"　🪙 "+(total+run);return;}
  updateLookButton();
  extraButton.hidden=!L.fire&&!L.classroom&&!L.stage&&!L.spring&&!L.roof&&!(L.race&&(raceState==='ready'||win));extraButton.textContent=L.fire?(win?'去第十二关':firePrompt()):L.race?(win?'去第十一关':'准备起跑'):L.roof?(discoLeft?'停止跳舞':'跳舞'):L.spring?(swingLeft?'下秋千':springChoices()[0]?.[3]??'互动'):L.classroom?(hidePhase!=='idle'?'结束捉迷藏':teacherHeld?'放下老师':closeSchool(teacherX,400,72,90)?'玩捉迷藏':'互动'):closeAudience()?'抛起接住':'表演';
  const mazePick=mazeChoice();if(mazePick){extraButton.hidden=false;extraButton.textContent=mazePick.back?(L.kind==='foyer'?'返回地面':'回三岔口'):L.kind==='foyer'?'走这条路':'进地下室';}
@@ -887,8 +943,10 @@ function draw(t){
  }
  if(hotelRide==='cloud'||hotelNearest()){extraButton.hidden=false;extraButton.textContent=hotelRide==='cloud'?'降落':hotelNearest().label;}
  if(nearSlide()){extraButton.hidden=false;extraButton.textContent='上楼滑滑梯';}
+ const campusNear=campusChoice();if(campusNear&&!win&&campusNear[1]!=='fridge'){extraButton.hidden=false;extraButton.textContent=campusNear[1]==='bed'&&campusNap===campusNear[0]?'起床':campusNear[1]==='toilet'&&campusToilet?'起身冲水':campusNear[2];}
+ if(fishNear()&&!win){extraButton.hidden=false;extraButton.textContent=fishPhase==='idle'?'抛竿':'收竿';}
  if(inside){cabinInterior(t);hud.textContent='第 '+(i+1)+' / '+levels.length+' 关 · '+L.name+'　🪙 '+(total+run);return;}
- if(L.plaza)plazaSky(t);else if(L.train)railStationSky();else if(L.living)livingSky();else if(L.food)foodSky();else if(L.hotel)hotelSky(t);else if(L.giant)giantSky(t);else if(L.race)raceArt(t);else if(L.laser)laserArt(t);else if(L.roof)roofArt(t);else if(L.spring)springArt(t);else if(L.snow)snowBg(t);else if(L.desert)desertBg(t);else if(L.classroom)roomArt(t);else if(L.stage)concertArt(t);else if(L.under)cavernArt();else if(L.fire)fireArt();else if(L.city)cityArt(t);else drawCastle(t);
+ if(L.campus){rect(0,0,800,450,"#c5e6f1");oval(695,86,30,30,"#fff4bf");}else if(L.fishing)fishSky(t);else if(L.plaza)plazaSky(t);else if(L.train)railStationSky();else if(L.living)livingSky();else if(L.food)foodSky();else if(L.hotel)hotelSky(t);else if(L.giant)giantSky(t);else if(L.race)raceArt(t);else if(L.laser)laserArt(t);else if(L.roof)roofArt(t);else if(L.spring)springArt(t);else if(L.snow)snowBg(t);else if(L.desert)desertBg(t);else if(L.classroom)roomArt(t);else if(L.stage)concertArt(t);else if(L.under)cavernArt();else if(L.fire)fireArt();else if(L.city)cityArt(t);else drawCastle(t);
  g.save();g.translate(-Math.round(cam),0);
  for(const [j,[x,w]] of L.ground.entries()){if(L.city){cityRoof(x,w,L.roofY[j],j);continue;}if(L.plaza){rect(x,400,w,50,'#96accc');rect(x,400,w,12,'#f1f7ff');for(let u=x;u<x+w;u+=47)oval(u+10,415,12,3,'#b9cce3');continue;}if(L.train){rect(x,400,w,50,'#637889');rect(x,400,w,7,'#c4d3cf');for(let u=x;u<x+w;u+=38)rect(u,411,2,39,'#7c94a4');continue;}if(L.living){rect(x,400,w,50,'#aa736f');rect(x,400,w,7,'#e5ac83');for(let j=x;j<x+w;j+=35){rect(j,407,2,43,'#936269');rect(j+7,419,12,1,'#cd9580');}continue;}if(L.race){rect(x,400,w,50,'#c78478');rect(x,400,w,6,'#e1a087');for(let j=x+10;j<x+w;j+=42)rect(j,424,20,2,'#ffe0bf');continue;}if(L.laser){rect(x,400,w,50,'#39496e');rect(x,400,w,6,'#8dade0');for(let j=x+16;j<x+w;j+=36)rect(j,422,9,2,'#6884ae');continue;}if(L.roof){rect(x,400,w,50,'#8c6c81');rect(x,400,w,10,'#eff8ff');for(let j=x+13;j<x+w-5;j+=45){rect(j,419,20,17,'#72607f');rect(j+2,421,6,12,'#ca97a1');}continue;}if(L.spring){rect(x,400,w,50,'#aa8766');rect(x,400,w,11,'#8bc773');for(let j=x+15;j<x+w-5;j+=38)springFlower(j,391,j%3?'#fff3ba':'#ef91ad');continue;}if(L.classroom||L.stage){rect(x,400,w,50,L.stage?'#6b4578':'#9a675e');rect(x,400,w,7,L.stage?'#c897dd':'#e0b28b');for(let j=x;j<x+w;j+=45)rect(j,413,2,38,L.stage?'#56386d':'#ae7663');continue;}if(L.desert){rect(x,400,w,50,'#d39b5e');rect(x,400,w,11,'#ffe39b');rect(x,421,w,3,'#edb878');for(let k=x+12;k<x+w-10;k+=33)oval(k,412+k%9,4,1.5,'#f6c478');continue;}if(L.snow){rect(x,400,w,50,'#7799be');rect(x,400,w,14,'#f4fbff');for(let k=x+12;k<x+w-10;k+=27){oval(k,407+(k%3),5,2,'#cce9ff');if(k%2===0){rect(k,393,1,7,'#f6fdff');rect(k-3,396,7,1,'#f6fdff');}}continue;}rect(x,400,w,50,i?'#645c7d':'#697083');rect(x,400,w,10,L.land);for(let row=0;row<2;row++){const yy=415+row*17;rect(x,yy,w,2,i?'#4d4765':'#4e566a');for(let s=x+12+row*16;s<x+w-2;s+=34)rect(s,yy,2,17,i?'#4d4765':'#4e566a');}}
  for(const [x,y,w] of L.blocks){if(L.train){if(x!==80)railBench(x,y,w);continue;}if(L.living){if(x!==80)livingFurniture(x,y,w);continue;}if(L.city){rect(x,y,w,10,'#627a93');rect(x,y,w,3,'#eac985');continue;}if(L.laser){rect(x,y,w,15,'#4c6c9c');rect(x,y,w,4,'#a3c4e2');continue;}if(L.roof){panelArt(x,y,w);continue;}if(L.spring){rect(x,y,w,13,'#c88e76');rect(x,y,w,4,'#9dd586');continue;}if(L.classroom||L.stage){const c=L.stage?'#9366ac':'#b27c64';rect(x,y,w,13,c);rect(x,y,w,4,L.stage?'#d7a8e8':'#e4b287');if(L.classroom){rect(x+9,y+13,6,400-y-13,'#8a5b57');rect(x+w-15,y+13,6,400-y-13,'#8a5b57');}else for(let s=x+15;s<x+w-8;s+=29)oval(s,y+9,3,3,'#ffd1eb');continue;}if(L.desert){rect(x,y,w,15,'#bc8460');rect(x,y,w,5,'#ffd98d');for(let s=x+17;s<x+w-7;s+=24)rect(s,y+5,2,10,'#9d6c50');continue;}if(L.snow){rect(x,y,w,14,'#9cbbdc');rect(x,y,w,5,'#fbfdff');continue;}rect(x,y,w,15,i?'#756788':'#717d92');rect(x,y,w,5,L.land);for(let s=x+20;s<x+w-10;s+=25)rect(s,y+6,2,8,i?'#554966':'#525f73');}
@@ -913,6 +971,8 @@ function draw(t){
  for(let sx=tx;sx<tx+tw;sx+=14){g.beginPath();g.moveTo(sx,397);g.lineTo(sx+7,383);g.lineTo(sx+14,397);g.fill();}
  rect(tx+tw/2-2,361,4,14,'#ffd574');rect(tx+tw/2-2,378,4,4,'#ffd574');
  }
+ if(L.campus)campusArt(t);
+ if(L.fishing)fishArt(t);
  if(L.plaza)plazaArt(t);
  if(L.train)railStationArt(t);
  if(L.food)foodArt(t);
@@ -927,11 +987,12 @@ function draw(t){
 rect(gate-15,328,74,72,i?'#8881a4':'#a8a9b9');battlements(gate-15,309,74,i?'#aea2bf':'#c7c6d0');
 arch(gate+2,342,39,58,i?'#332f50':'#44536e');
 rect(L.flag,298,5,102,'#fef4dd');rect(L.flag-7,394,20,6,'#fef4dd');g.fillStyle='#a34be0';g.beginPath();g.moveTo(L.flag+5,301);g.lineTo(L.flag+43,315);g.lineTo(L.flag+5,331);g.fill();oval(L.flag+2,295,5,5,'#ffe589');}
- const heroLook=effectiveHeroOutfit(),x=Math.round(p.x),y=Math.round(p.y)+(seated||L.food&&foodSeat!==null||L.plaza&&plazaSeat!==null?8:0);g.save();g.translate(x+13,y+p.h);if(L.train&&railCrash>0)g.rotate(-Math.sin((31-railCrash)*.09)*.8);g.scale(...heroScale());g.translate(-x-13,-y-35);if(L.hotel&&(hotelLook||hotelWig||hotelHat)){hotelAvatar(x,y,t);}else if(levels[i].stage&&(!heroLook||dressPicked)){stageDress(x,y,t,dressStyle,dressShoes);}else if(!heroLook){suitHero(x,y,t);}else if(L.castle||(L.under&&i===0)){castleHero(x,y,t);}else if(heroLook==='green'||heroLook==='party'){const c=heroLook==='green'?'#54a47e':'#a379c6';rect(x+3,y+1,22,10,c);rect(x+6,y+9,18,9,'#ffcf9d');rect(x+19,y+10,3,4,'#4e3a53');rect(x+3,y+19,23,10,c);rect(x+8,y+20,15,3,heroLook==='green'?'#eaedaa':'#edd0e5');rect(x+5,y+28,19,4,'#504769');rect(x+4,y+31,10,4,'#43354c');rect(x+17,y+31,10,4,'#43354c');}else if(heroLook==='winter'||levels[i].snow&&heroLook!=='classic'){
+ const heroLook=effectiveHeroOutfit(),x=Math.round(p.x),y=Math.round(p.y)+(seated||L.food&&foodSeat!==null||L.plaza&&plazaSeat!==null||L.campus&&campusToilet?8:0);g.save();g.translate(x+13,y+p.h);if(L.train&&railCrash>0)g.rotate(-Math.sin((31-railCrash)*.09)*.8);g.scale(...heroScale());g.translate(-x-13,-y-35);if(L.campus&&campusNap){}else if(sketchLook){sketchHero(x,y,t,true);}else if(L.hotel&&(hotelLook||hotelWig||hotelHat)){hotelAvatar(x,y,t);}else if(levels[i].stage&&(!heroLook||dressPicked)){stageDress(x,y,t,dressStyle,dressShoes);}else if(!heroLook){suitHero(x,y,t);}else if(L.castle||(L.under&&i===0)){castleHero(x,y,t);}else if(heroLook==='green'||heroLook==='party'){const c=heroLook==='green'?'#54a47e':'#a379c6';rect(x+3,y+1,22,10,c);rect(x+6,y+9,18,9,'#ffcf9d');rect(x+19,y+10,3,4,'#4e3a53');rect(x+3,y+19,23,10,c);rect(x+8,y+20,15,3,heroLook==='green'?'#eaedaa':'#edd0e5');rect(x+5,y+28,19,4,'#504769');rect(x+4,y+31,10,4,'#43354c');rect(x+17,y+31,10,4,'#43354c');}else if(heroLook==='winter'||levels[i].snow&&heroLook!=='classic'){
  rect(x+2,y+10,24,20,'#4d3555');rect(x+1,y+18,27,11,'#a32948');rect(x+3,y+17,24,10,'#ce4260');rect(x+4,y+22,22,1,'#ee7180');rect(x+4,y+26,22,1,'#8a244b');rect(x+14,y+18,2,11,'#732642');rect(x+3,y+19,4,8,'#ee526d');rect(x+24,y+23,5,5,'#ffc95e');
  rect(x+4,y-1,19,11,'#b83156');rect(x+6,y-3,12,3,'#e9657a');rect(x+1,y+7,27,5,'#fff0d1');rect(x+5,y+12,18,7,'#ffd2a6');rect(x+19,y+13,3,4,'#382838');rect(x+4,y+17,21,4,'#ffd15e');rect(x+3,y+20,6,7,'#ffbd4c');
  rect(x+5,y+28,18,5,'#454263');rect(x+2,y+31,11,4,'#302d4a');rect(x+17,y+31,12,4,'#302d4a');rect(x+2,y+31,10,2,'#a08170');rect(x+17,y+31,11,2,'#a08170');
  }else{rect(x+3,y+3,21,28,'#502f57');rect(x+4,y,18,8,'#e44f49');rect(x+1,y+7,26,5,'#ff785b');rect(x+5,y+12,18,11,'#ffcb94');rect(x+18,y+14,3,4,'#392a38');rect(x+4,y+22,20,9,'#4c6dcc');rect(x+3,y+29,9,6,'#3b2d4a');rect(x+17,y+29,9,6,'#3b2d4a');}g.restore();
+ if(L.campus&&campusBag&&!campusNap){rect(x+1,y+14,10,16,'#804ab5');rect(x+3,y+17,6,10,'#b77cdc');if(campusSticker)txt('★',x+6,y+24,'#ffe876',7);}
  if(L.food)foodHeldArt(x,y);
  if(L.hotel&&!hotelLook&&!hotelWig&&!hotelHat)hotelMakeup(x+13,y+p.h-35*heroScale()[1],heroScale()[1]);
  if(L.spring){if(floatOn&&(L.rivers??[]).some(([a,b])=>p.x+p.w/2>=a&&p.x+p.w/2<=b)&&p.y+p.h>=403)ringArt(p.x+p.w/2,p.y+25,'#ef86b1');if(breadState===1)oval(p.x+30,p.y+19,8,5,'#ecbc7f');if(flowerGift)springFlower(p.x+26,p.y-18,'#f893cb');}
@@ -949,6 +1010,8 @@ rect(L.flag,298,5,102,'#fef4dd');rect(L.flag-7,394,20,6,'#fef4dd');g.fillStyle='
  if(L.living&&!win){rect(165,20,470,33,'#744e65');txt('客厅到餐厅 · 跳上桌椅，再去碰出口旗',400,43,'#fff1d5',19);}
  if(L.giant&&!win)giantHint();
  if(L.city)txt('看准屋檐再跳 · 掉下去会回到最近的屋顶',400,55,'#fff3cf',19);
+ if(L.campus)txt(campusNote||(campusAttended?'上过课啦！去右边碰旗。':'背书包 → 去隔壁学校 → 自选一班上课 → 碰旗'),400,55,'#563b58',18);
+ if(L.fishing)txt(fishNote||('钓鱼可选 · 右边碰旗就通关 · 已钓 '+fishCaught.length+' 条'),400,50,'#164f61',20);
  if(L.laser)txt(trophyWon?'奖杯到手！去碰旗子吧。':'只在这一处上下摆动 · 看准时机再过。',400,53,'#fff0d2',20);
  if(L.classroom){txt('书包：'+(schoolBag.join('、')||'还没有文具'),400,54,'#57394c',20);if(classTicks)txt(classNote,400,82,'#603947',19);}
  if(L.stage&&bounceTicks)txt('抛起来，再接住！',400,64,'#fff0bb',24);
@@ -965,7 +1028,7 @@ const phoneFull=()=>window.matchMedia('(pointer: coarse)').matches && Math.min(w
 const controlStack=document.querySelector('.control-stack'),controlNav=controlStack.querySelector('nav');
 const directionRow=controlNav.firstElementChild, actionRow=controlNav.lastElementChild;
 const middleActions=document.getElementById('action-strip'),jumpPocket=document.getElementById('jump-pocket'),jumpControl=document.getElementById('jump');
-const otherMenus=['fashion-menu','hotel-menu','food-menu'].map(id=>document.getElementById(id));
+const otherMenus=['fashion-menu','hotel-menu','food-menu','fridge-food','campus-menu'].map(id=>document.getElementById(id));
 function layoutMobileButtons(mobile){
  if(mobile&&jumpControl.parentNode!==jumpPocket){
   jumpPocket.append(jumpControl);middleActions.append(actionRow,...otherMenus);
@@ -1151,7 +1214,160 @@ function fireObjects(t){
  oval(catX,cy,10,8,'#efb578');rect(catX-8,cy-12,4,8,'#dc936e');rect(catX+4,cy-12,4,8,'#dc936e');rect(catX-4,cy-3,2,2,'#503b59');rect(catX+3,cy-3,2,2,'#503b59');oval(catX,cy+2,4,2,'#fff0dc');
  if(fireBadge)txt('★',1430,319,'#ffe476',30);
 }
-function sceneAction(){if(plazaPlay(plazaOptions()[0]))return true;if(foodDefault())return true;if(hotelAction())return true;if(dressInside||nearDress()){toggleDress();return true;}if(nearSlide()){dressSlide();return true;}if(mazeAction())return true;if((L.race||L.fire)&&win&&i+1<levels.length){start(i+1);return true;}return fireAction()||readyRace()||discoAction()||springAction()||classAction()||stageAction()||crowdAction();}
+const fishColors=[['黄色','#ffdb61'],['橙色','#fa9555'],['绿色','#7bdd8a'],['粉色','#fa96bc'],['紫色','#b89af6']];
+let fishCaught=[],fishPhase='idle',fishClock=0,fishNote='',fishTurn=0,fishRodX=0;
+function fishStart(){fishCaught=[];fishPhase='idle';fishClock=0;fishNote='';fishTurn=0;fishRodX=0;}
+function fishNear(){return Boolean(L?.fishing&&p&&p.ground&&p.x+p.w/2>=315&&p.x+p.w/2<=665);}
+function fishAction(){
+ if(!fishNear()||win)return false;
+ if(fishPhase==='idle'){fishRodX=p.x+p.w/2;fishPhase='waiting';fishClock=70+(fishTurn*31)%55;fishNote='浮漂在水上，等它沉一下再收竿。';return true;}
+ if(fishPhase==='bite'){
+  const f=fishColors[fishTurn++%fishColors.length];fishCaught.push(f);run+=2;
+  fishNote='钓到'+f[0]+'小鱼啦！已钓 '+fishCaught.length+' 条。随时可以去碰旗。';
+ }else fishNote='这次收早啦，再抛一次就好。';
+ fishPhase='idle';fishClock=0;return true;
+}
+function fishStep(){
+ if(fishPhase==='idle'||!L?.fishing)return;
+ if(!fishNear()||Math.abs(p.x+p.w/2-fishRodX)>45){fishPhase='idle';fishNote='回到木码头就能再抛竿。';return;}
+ if(--fishClock>0)return;
+ if(fishPhase==='waiting'){fishPhase='bite';fishClock=165;fishNote='浮漂沉下去啦！现在收竿！';}
+ else{fishPhase='idle';fishNote='小鱼游走啦，再抛一次。';}
+}
+function fishSky(t){
+ rect(0,0,800,450,'#b5e5f2');oval(652,94,35,35,'#fff3bc');
+ for(let j=0;j<8;j++){const xx=((j*153-cam*.18+1500)%1100)-110;oval(xx,231+j%2*24,132,87,'#8dc6a4');}
+ rect(0,285,800,165,'#63b9cf');rect(0,285,800,3,'#b9eef0');
+ for(let j=0;j<21;j++){const xx=(j*73+t*.025)%800;oval(xx,303+j%6*15,13+j%4*5,1.5,'#a2dbdc');}
+}
+function fishArt(t){
+ rect(0,399,1310,51,'#7b9381');rect(0,399,1310,7,'#9bc483');rect(305,396,377,15,'#bc8559');
+ for(let x=310;x<680;x+=21)rect(x,397,2,12,'#815d55');
+ rect(364,371,5,25,'#865b50');rect(332,347,70,25,'#ffe1a0');txt('钓鱼码头',367,365,'#554a45',13);
+ for(let j=0;j<fishColors.length;j++){
+  const x=329+j*104+Math.sin(t/(620+j*54)+j)*36,y=327+j%3*17+Math.sin(t/380+j)*4,c=fishColors[j][1];
+  oval(x,y,11,6,c);g.fillStyle=c;g.beginPath();g.moveTo(x-7,y);g.lineTo(x-16,y-6);g.lineTo(x-16,y+6);g.closePath();g.fill();oval(x+5,y-1,1.35,1.35,'#284b68');
+ }
+ if(fishPhase!=='idle'){
+  const px=p.x+p.w/2,py=p.y+10,bx=fishRodX+107,by=fishPhase==='bite'?328:309+Math.sin(t/180)*2;
+  g.save();g.beginPath();g.lineWidth=3;g.strokeStyle='#854b39';g.moveTo(px,py);g.lineTo(px+62,274);g.stroke();
+  g.beginPath();g.lineWidth=1;g.strokeStyle='#eefbff';g.moveTo(px+62,274);g.quadraticCurveTo(bx-8,288,bx,by);g.stroke();g.restore();
+  oval(bx,by,4.5,5.6,fishPhase==='bite'?'#ffe283':'#f45c65');
+  if(fishPhase==='bite'){txt('！',bx,by-19,'#fff4a4',24);}
+ }
+ for(let j=0;j<Math.min(fishCaught.length,5);j++)oval(706+j*16,392,6,4,fishCaught[j][1]);
+}
+
+const campusRooms=[[0,480,'大客厅','#fff0dc'],[480,715,'厨房','#fff1ce'],[715,945,'洗手间','#d7f5f8'],[945,1165,'星星卧室','#ede2ff'],[1165,1385,'云朵卧室','#d5f1ff'],[1385,1605,'小花卧室','#ffe1ed'],[1605,1915,'粉色书房','#ffdeee']];
+const campusThings=[[140,'sofa','坐沙发',359],[285,'bag','背书包',343],[403,'water','喝水',327],[560,'fridge','开冰箱',334],[657,'food','吃点心',347],[824,'wash','洗手',352],[884,'toilet','上厕所',364],[1040,'bed','睡觉',352],[1267,'bed','睡觉',352],[1497,'bed','睡觉',352],[1720,'book','读书',344],[1795,'bag','背书包',349],[2200,'door','进学校',330],[2350,'sticker','换贴纸',352]];
+const homePages=['书包里的星星 · 第一页：今天，小星星要去学校。','第二页：它带着书和朋友一起学习。','第三页：它发现，把问题问出来就能学到新东西！'];
+let campusBag=false,campusPage=-1,campusRead=false,campusAttended=false,campusInside=false,campusGrade=1,campusClass=0,campusNote='',campusSticker=false,campusNap=0,campusFridge=false,campusLesson=false;
+const fridgeFoods=[['fridge-apple','苹果'],['fridge-sandwich','三明治'],['fridge-cake','小蛋糕']];
+let fridgeEaten=new Set(),campusToilet=false;
+function campusFridgeNear(){return Boolean(L?.campus&&p&&!campusInside&&!win&&Math.abs(p.x+p.w/2-560)<99);}
+function eatFridge(ix){
+ if(!campusFridgeNear()||!campusFridge||!fridgeFoods[ix])return false;
+ if(fridgeEaten.has(ix)){campusNote='这个已经吃完啦，挑别的吧。';return true;}
+ fridgeEaten.add(ix);campusNote='吃掉了'+fridgeFoods[ix][1]+'！';clearControls();return true;
+}
+function syncFridgeUI(){
+ const near=campusFridgeNear(), open=document.getElementById('fridge-open');
+ open.hidden=!near;document.getElementById('fridge-food').hidden=!near||!campusFridge;
+ open.textContent=campusFridge?'关冰箱':'开冰箱';
+ fridgeFoods.forEach(([id,name],j)=>{const b=document.getElementById(id);b.disabled=fridgeEaten.has(j);b.textContent=(b.disabled?'吃完了：':'吃')+name;});
+}
+document.getElementById('fridge-open').onclick=()=>campusFridgeNear()&&campusDo('fridge');
+fridgeFoods.forEach(([id],j)=>document.getElementById(id).onclick=()=>eatFridge(j));
+function campusStart(){fridgeEaten=new Set();campusToilet=false;campusBag=campusRead=campusAttended=campusInside=campusSticker=campusFridge=campusLesson=false;campusPage=-1;campusGrade=1;campusClass=campusNap=0;campusNote='';}
+function campusChoice(x=null,y=null){
+ if(!L?.campus||!p||win||campusInside)return null;
+ if(campusNap&&x===null)return campusThings.find(a=>a[0]===campusNap);
+ const px=p.x+p.w/2;
+ return campusThings.filter(([u,k,label,v])=>Math.abs(px-u)<75&&(x===null||Math.abs(x-u)<38&&Math.abs(y-v)<54)).sort((a,b)=>Math.abs(px-a[0])-Math.abs(px-b[0]))[0]??null;
+}
+function campusDo(k){
+ if(!L?.campus)return false;
+ if(campusInside){
+  if(k==='up'||k==='down'){campusGrade=Math.max(1,Math.min(3,campusGrade+(k==='up'?1:-1)));campusClass=0;campusLesson=false;campusNote='';}
+  else if(k==='out'){campusInside=false;campusClass=0;campusLesson=false;campusNote=campusAttended?'上完课了，往右去碰旗！':'还没上课，随时可以再进学校。';}
+  else if(k==='hall'){campusClass=0;campusLesson=false;campusNote='';}
+  else if(k.startsWith('class')){const n=Number(k.slice(5));if(n<1||n>6)return false;campusClass=n;campusLesson=false;campusNote='点黑板或「开始上课」。';}
+  else if(k==='lesson'&&campusClass){
+   if(!campusLesson){campusLesson=true;campusNote=['','今天读字卡：书包的英文是 schoolbag。','今天做算术：2 + 3 = 5。','今天看自然：植物需要阳光和水。'][campusGrade];}
+   else{campusLesson=false;if(!campusAttended){run+=3;campusAttended=true;}campusNote='下课啦！已完成上课任务，可以继续逛，也可以出学校。';}
+  }else return false;
+  clearControls();return true;
+ }
+ switch(k){
+  case 'sofa':campusNote='坐在大沙发上，旁边是蓝色和粉色围巾。';break;
+  case 'water':campusNote='喝了一杯水！';break;
+  case 'fridge':campusFridge=!campusFridge;campusNote=campusFridge?'冰箱打开了，点食物就能吃。':'冰箱关好啦。';break;
+  case 'food':campusNote='吃了一口三明治。';break;
+  case 'toilet':campusToilet=!campusToilet;if(campusToilet){p.x=884-p.w/2;}campusNote=campusToilet?'坐好啦。用完点「起身冲水」。':'冲水啦！记得去旁边洗手。';break;
+  case 'wash':campusNote='用泡泡把手洗干净啦！';break;
+  case 'bed':campusNap=campusNap?0:campusChoice()?.[0]||0;campusNote=campusNap?'晚安！再点一下就起床。':'睡醒啦！';break;
+  case 'bag':campusBag=true;campusNote='背上书包了！往右走就是学校。';break;
+  case 'book':campusPage=(campusPage+1)%homePages.length;campusNote=homePages[campusPage];if(campusPage===2&&!campusRead){campusRead=true;run+=2;campusNote+=' ＋2 金币';}break;
+  case 'door':campusInside=true;campusClass=0;campusGrade=1;campusLesson=false;campusNote='';break;
+  case 'sticker':
+   if(campusSticker){campusNote='星星贴纸已经贴在书包上啦。';break;}
+   if(run+total<2){campusNote='贴纸要 2 金币；读完书或上完课就能赚。';break;}
+   const paid=Math.min(run,2);run-=paid;total-=2-paid;campusSticker=true;campusNote='买到星星贴纸，贴在书包上！';break;
+  default:return false;
+ }
+ clearControls();return true;
+}
+function campusArt(t){
+ for(const [a,b,label,col] of campusRooms){
+  rect(a,107,b-a-4,290,col);rect(a,105,b-a-4,9,'#b47488');rect(a,391,b-a-4,9,'#c9958f');
+  txt(label,(a+b)/2,140,'#6a4562',21);
+  rect(a+42,182,54,50,'#fff8e9');rect(a+46,186,46,42,'#a7d8ee');rect(a+68,186,2,42,'#fff8e9');
+ }
+ rect(140,118,3,65,'#b18b70');oval(141,185,23,8,'#ffd788');
+ for(let j=0;j<11;j++){const x=18+j*27,y=164+Math.sin(j*.6)*10;g.fillStyle=['#ec81ae','#7bc2f7','#f7c35d','#ab96df'][j%4];g.beginPath();g.moveTo(x,y);g.lineTo(x+14,y);g.lineTo(x+7,y+13);g.fill();}
+ rect(57,336,182,39,'#b985a8');rect(67,355,162,27,'#dba6c5');rect(61,376,173,14,'#976d96');
+ rect(90,340,14,40,'#58aaf0');rect(113,340,14,40,'#f293ba');rect(87,378,20,4,'#a0d6ff');rect(110,378,20,4,'#ffd2e3');
+ rect(347,357,104,9,'#ab746c');for(const x of [350,437])rect(x,365,6,30,'#ab746c');
+ rect(395,321,19,33,'#ecf9ff');rect(397,320,15,16,'#69bff0');rect(401,341,7,4,'#5b8cba');
+ rect(528,253,64,125,'#f9fcfb');rect(528,305,64,3,'#c3d9dc');rect(578,277,5,15,'#8da9ab');
+ if(campusFridge){rect(531,256,57,115,'#53687f');for(let j=0;j<3;j++){rect(535,276+j*25,49,3,'#dce6e5');if(!fridgeEaten.has(j)){oval(549,271+j*25,7,5,['#e97177','#ffcc75','#e9b4e7'][j]);if(j===0)rect(550,263,2,4,'#67a560');else if(j===1)rect(544,270+j*25,10,2,'#82a95e');else rect(544,267+j*25,10,2,'#fff3df');}}}
+ rect(623,356,78,24,'#cfa888');oval(652,351,16,4,'#fff8dd');oval(652,347,9,3,'#e5a560');
+ rect(803,353,38,41,'#86b3cc');oval(821,353,22,7,'#f4fbff');rect(820,340,4,9,'#7b92ad');rect(894,340,17,35,'#d4e8f1');rect(895,340,15,5,'#f7fcff');rect(875,362,19,29,'#f7fcff');oval(884,363,19,8,'#f7fcff');oval(884,362,12,3.3,'#b3d6e7');txt('马桶',885,327,'#59788e',13);
+ [1040,1267,1497].forEach((x,j)=>{rect(x-37,345,79,37,'#98758e');rect(x-34,347,23,14,'#fff8f3');rect(x-11,348,52,22,['#c2a5ea','#a3d8f1','#f4aaca'][j]);if(campusNap===x){oval(x-22,352,8,6,'#ffceae');txt('Z z z',x-13,328,'#7463a4',15);}rect(x-35,381,6,12,'#98758e');rect(x+34,381,6,12,'#98758e');});
+ rect(1661,356,119,27,'#f58db8');rect(1657,350,130,8,'#ef72a9');for(let j=0;j<8;j++)rect(1673+j*10,328-j%3*3,7,22+j%3*3,['#da63a0','#f894bd','#b793e3','#ffaecf'][j%4]);
+ for(const x of [285,1795]){rect(x-10,337,20,24,'#9b6ac7');rect(x-7,348,14,9,'#c99ee1');}
+ rect(2015,160,470,238,'#f6d5ce');rect(2015,160,470,9,'#ad7694');txt('星星学校 · 三层楼',2245,199,'#6b4969',26);
+ for(let j=0;j<3;j++){rect(2049+j*51,231,39,103,'#a7d4e5');rect(2330+j*43,231,32,66,'#b6deec');}
+ arch(2164,277,72,122,'#825e8e');txt('进学校',2200,334,'#fff3d9',15);
+ rect(2330,345,43,33,'#db99c9');txt('★',2350,368,'#ffeb86',19);
+}
+function campusInterior(t){
+ rect(0,0,800,450,'#fae6ef');rect(0,368,800,82,'#e3b3b9');
+ txt(campusGrade+' 年级 · '+(campusClass?campusClass+' 班':'六间教室任选'),400,47,'#674264',26);
+ if(campusClass){
+  rect(227,100,346,143,'#637799');rect(237,110,326,123,'#316575');txt('星星课堂',400,166,'#fff6d6',30);
+  for(let j=0;j<6;j++){const dx=124+j%3*205,dy=276+Math.floor(j/3)*58;rect(dx,dy,105,12,'#c49183');rect(dx+7,dy+12,8,30,'#a97974');rect(dx+89,dy+12,8,30,'#a97974');}
+  if(sketchLook)sketchHero(420,328,t);else suitHero(420,328,t);
+ }else{
+  for(let j=0;j<6;j++){const x=100+j*104;arch(x,193,76,166,['#9769a9','#6085ad','#b4779c'][campusGrade-1]);txt((j+1)+' 班',x+38,251,'#fff1df',21);oval(x+57,304,5,5,'#ffd980');}
+  for(let z=0;z<5;z++){rect(3+z*16,335-z*12,25,12,'#b882a1');rect(714+z*16,286+z*12,25,12,'#b882a1');}
+  txt('上楼 ↑',43,239,'#675375',13);txt('下楼 ↓',755,239,'#675375',13);
+ }
+ txt(campusNote||(campusClass?'点黑板开始上课。':'点班级门进去，或走两边的楼梯。'),400,424,'#674264',16);
+ document.getElementById('school-up').hidden=campusGrade===3;
+ document.getElementById('school-down').hidden=campusGrade===1;
+ document.getElementById('school-lesson').hidden=!campusClass;
+ document.getElementById('school-lesson').textContent=campusLesson?'下课':'开始上课';
+ document.getElementById('school-hall').hidden=!campusClass;
+}
+function campusTap(x,y){
+ if(campusClass){if(y>=100&&y<=245&&x>=220&&x<=580)campusDo('lesson');return true;}
+ if(y>=218&&y<=372){if(x<89)campusDo('up');else if(x>=711)campusDo('down');else for(let j=0;j<6;j++)if(x>=100+j*104&&x<=176+j*104){campusDo('class'+(j+1));break;}}
+ return true;
+}
+for(const [id,k] of [['school-up','up'],['school-down','down'],['school-back','out'],['school-lesson','lesson'],['school-hall','hall']])document.getElementById(id).onclick=()=>campusDo(k);
+
+function sceneAction(){if(campusInside)return campusDo(campusClass?"lesson":"class1");const c=campusChoice();if(c)return campusDo(c[1]);if(fishAction())return true;if(plazaPlay(plazaOptions()[0]))return true;if(foodDefault())return true;if(hotelAction())return true;if(dressInside||nearDress()){toggleDress();return true;}if(nearSlide()){dressSlide();return true;}if(mazeAction())return true;if((L.race||L.fire)&&win&&i+1<levels.length){start(i+1);return true;}return fireAction()||readyRace()||discoAction()||springAction()||classAction()||stageAction()||crowdAction();}
 extraButton.onclick=sceneAction;
 
 let swingLeft=0,breadState=0,floatOn=false,openBoxes=new Set(),springNote='',springTicks=0,flowerGift=false;
@@ -1310,7 +1526,7 @@ function chooseStage(kind,value){
  if(!dressInside||dressFloor!==1||!Number.isInteger(value)||value<0||value>=(kind==='shoe'?shoeNames:dressNames).length)return;
  if(kind==='shoe'){dressShoes=value;dressMsg='换上'+shoeNames[value]+'啦！';}
  else{dressStyle=value;dressMsg='换上'+dressNames[value]+'啦！';}
- dressPicked=true;saveDress();syncDressPickers();
+ if(sketchLook)setSketch(false);dressPicked=true;saveDress();syncDressPickers();
 }
 function dressChange(d){
  if(!dressInside)return;
@@ -1432,7 +1648,7 @@ function dressDraw(t){
  g.save();
  if(dressSleeping){g.translate(552,292);g.rotate(-Math.PI/2);g.scale(1.14,1.2);}
  else{g.translate(dressPX-15,dressPY-42*(1+grownLevels.size*.025));g.scale(1.14,1.2*(1+grownLevels.size*.025));}
- stageDress(0,0,t,dressStyle,dressShoes);g.restore();
+ if(sketchLook)sketchHero(0,0,t);else stageDress(0,0,t,dressStyle,dressShoes);g.restore();
  if(dressSleeping){rect(561,292,105,25,'#ce90c0');txt('Z z z',562,263,'#fff3d7',19);}
 }
 document.getElementById('dress-bed').onclick=dressBed;
@@ -1495,6 +1711,7 @@ try{
 function hotelPick(kind,index){
  const options={hat:hotelHats,wig:hotelWigs,outfit:hotelLooks}[kind];
  if(!hotelRoom||hotelFloor!==3||!Number.isInteger(index)||!options?.[index])return;
+ if(sketchLook)setSketch(false);
  if(kind==='hat')hotelHat=index;else if(kind==='wig')hotelWig=index;else hotelLook=index;
  try{localStorage.setItem('star-hop-hotel-look',JSON.stringify([hotelLook,hotelWig,hotelHat]));}catch{}
  hotelSyncLook();
@@ -1819,7 +2036,7 @@ function hotelInteriors(t){
  else if(hotelPose==='sit'){g.translate(227,251);g.scale(1.24,1.4);}
  else if(hotelFloor===5&&hotelWedding>0){const f=Math.min(1,hotelWedding/146);g.translate(317+44*f,343-56*f);g.scale(1.17,1.4);}
  else{g.translate(hotelPX-17,336);g.scale(1.18,1.35);}
- hotelAvatar(0,0,t);g.restore();
+ if(sketchLook)sketchHero(0,0,t);else hotelAvatar(0,0,t);g.restore();
  if(hotelPose==='sleep'){rect(246,289,178,30,'#d7a5ce');txt('Z z z',246,250,'#fff6d9',21);}
 }
 const studyBooks={
