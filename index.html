@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>星星跳跳岛</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>星星跳跳岛</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#191831;color:#fff4d8;font:16px system-ui,sans-serif;display:grid;place-items:center;padding:16px}main{width:min(950px,100%)}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px}h1{font-size:clamp(21px,5vw,34px);margin:0}small{color:#fee2a5}canvas{width:100%;display:block;border:3px solid #faf0bd;border-radius:16px;background:#80cfff;image-rendering:pixelated;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}nav{display:flex;justify-content:space-between;margin-top:12px;gap:12px}nav div{display:flex;gap:8px}button{background:#fff1b7;border:0;border-radius:12px;padding:.55em .9em;font:inherit;font-weight:bold;color:#282047;cursor:pointer;touch-action:none;user-select:none}button:active{background:#ffbc61}main,main *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#game,nav,nav button{touch-action:none}nav button{min-width:52px;min-height:48px;-webkit-tap-highlight-color:transparent}#left,#right,#jump{font-size:18px}#jump{background:#ffdb82}#jump:active{background:#ffb44f}button:focus-visible{outline:3px solid #84daff;outline-offset:2px}@media(max-width:440px){nav{gap:6px}nav div{gap:6px}nav button{padding:.45em .65em}}
 p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular-nums}
@@ -19,14 +19,73 @@ p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular
 #study-book article{max-height:calc(100dvh - 28px);overflow:auto;width:min(420px,100%);background:#fff1d5;color:#452c4b;border:3px solid #d6a96f;border-radius:17px;padding:18px 21px;box-shadow:0 10px 42px #110c22aa}
 #study-book h2{margin:6px 0 9px;font-size:30px}#study-book p{color:#4f3654;font-size:17px;line-height:1.55;margin:4px 0 16px}#study-book small{color:#795359}#study-book article div{display:flex;gap:7px;flex-wrap:wrap}#study-book button{background:#f2d194;min-height:40px;font-size:14px}#study-book button:disabled{opacity:.45;cursor:default}
 #food-menu:not([hidden]){display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}#food-menu button,#food-menu select{min-height:40px;font-size:14px}#food-menu label:not([hidden]){display:inline-flex;gap:4px;align-items:center;font-size:14px}#food-menu select{background:#3d3056;color:#fff2d5;border:1px solid #e1b985;border-radius:9px;padding:4px;touch-action:manipulation}.expanded main:has(#food-menu:not([hidden])){--fit:min(100%,calc((100dvh - 160px) * 1.77778))}
+.play-area-view{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;align-items:start}.play-area-view:has(#hotel-closet:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(252px,32%)}
+.expanded main .play-area-view{width:var(--fit)}.expanded main .play-area-view .game-row{width:auto}
+#hotel-closet:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px;border:1px solid #b27fa8;border-radius:12px;background:#36294e}
+#hotel-closet h2{font-size:14px;margin:0 0 4px;text-align:center;color:#ffe5bb}
+.closet-items{display:flex;flex-direction:column;gap:4px;overflow-y:auto;max-height:clamp(104px,43dvh,260px);overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+.closet-items button{font-size:12px;min-height:31px;line-height:1.14;padding:4px 2px;background:#564166;color:#fff3de;touch-action:pan-y}
+.closet-items button[aria-pressed="true"]{background:#ffdf9e;color:#422c4d;box-shadow:inset 0 0 0 1px #ae7b67}
+.closet-items button::before{content:"";display:inline-block;border-radius:50%;width:.66em;height:.66em;background:var(--swatch,#e5caa1);margin-right:3px;vertical-align:.05em;box-shadow:0 0 0 1px #efdcf0ab}
+@media(max-width:630px) and (orientation:portrait){.play-area-view:has(#hotel-closet:not([hidden])){grid-template-columns:minmax(0,1fr)}.closet-items{max-height:132px}.expanded main:has(#hotel-closet:not([hidden])){--fit:min(100%,calc((100dvh - 290px) * 1.77778))}}
+@media(max-height:480px) and (orientation:landscape){.play-area-view:has(#hotel-closet:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(225px,35%)}.expanded main:has(#hotel-closet:not([hidden])) .play-area-view{width:min(calc(100% - 8px),calc(var(--fit) + 220px))}}
+
+/* Keep game controls reachable on small screens without shrinking the playfield for every added action. */
+.expanded main > .control-stack{width:var(--fit);min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+.expanded main > .control-stack nav,.expanded main > .control-stack #fashion-menu{width:100%}
+@media (max-width:630px) and (orientation:portrait){
+ .expanded main{justify-content:flex-start}
+ .expanded main > header,.expanded main > .play-area-view{flex:none}
+ .expanded main > .control-stack{flex:1 1 auto}
+ nav{flex-wrap:wrap}
+ nav div{flex-wrap:wrap;min-width:0}
+}
+@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){
+ .expanded main,.expanded main:has(#hotel-menu:not([hidden])),.expanded main:has(#fashion-menu:not([hidden])),.expanded main:has(#food-menu:not([hidden])),.expanded main:has(#hotel-closet:not([hidden])){
+  --safe-top:max(4px,env(safe-area-inset-top));--safe-bottom:max(4px,env(safe-area-inset-bottom));--safe-left:max(5px,env(safe-area-inset-left));--safe-right:max(5px,env(safe-area-inset-right));
+  --fit:100%;--action-w:clamp(99px,15vw,133px);
+  display:grid;grid-template-columns:minmax(0,1fr) var(--action-w);grid-template-rows:36px minmax(0,1fr);gap:4px 6px;
+  padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);align-items:stretch;justify-content:stretch
+ }
+ .expanded main > header{width:100%;grid-column:1/-1;margin:0;flex-wrap:nowrap;min-width:0}
+ .expanded main > header h1{font-size:15px;white-space:nowrap}
+ .expanded main > header .tools{flex-wrap:nowrap;gap:4px;min-width:0}
+ .expanded main > header #hud{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .expanded main #fullscreen,.expanded main .level-pick select{min-height:34px;height:34px;font-size:12px}
+ .expanded main .level-pick select{max-width:100px}
+ .expanded main > .play-area-view,.expanded main:has(#hotel-closet:not([hidden])) > .play-area-view{
+  grid-column:1;grid-row:2;width:100%;max-height:100%;min-height:0;align-self:center;
+  --game-fit:calc((100dvh - var(--safe-top) - var(--safe-bottom) - 40px) * 1.777778 + 43px);
+ }
+ .expanded main > .play-area-view .game-row{width:min(100%,var(--game-fit));margin-inline:auto;padding-right:43px}
+ .expanded main > .play-area-view:has(#hotel-closet:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(147px,32%);gap:4px}
+ .expanded main #hotel-closet:not([hidden]){padding:4px;gap:3px}
+ .expanded main #hotel-closet h2{font-size:12px}
+ .expanded main #hotel-closet .closet-items{max-height:min(55dvh,245px)}
+ .expanded main > .control-stack{grid-column:2;grid-row:2;width:100%;padding:0 2px 4px;scrollbar-width:thin;background:#272344;border-radius:8px}
+ .expanded main > .control-stack nav{display:contents}
+ .expanded main > .control-stack nav > div:first-child{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px 0;background:#272344}
+ .expanded main > .control-stack #jump{grid-column:1/-1}
+ .expanded main > .control-stack nav > div:last-child,.expanded main > .control-stack :is(#hotel-menu,#fashion-menu,#food-menu):not([hidden]){display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:3px 0 0}
+ .expanded main > .control-stack button{min-width:0;min-height:34px;padding:3px 1px;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+ .expanded main > .control-stack :is(#left,#right,#jump){min-height:40px;font-size:15px}
+ .expanded main > .control-stack :is(#hotel-menu,#fashion-menu,#food-menu) label:not([hidden]){grid-column:1/-1;flex-wrap:wrap;font-size:12px;min-width:0}
+ .expanded main > .control-stack select{max-width:100%;min-height:33px;font-size:12px}
+ .expanded main > .control-stack button:not(:is(#left,#right,#jump)){touch-action:pan-y}
+}
 </style>
 <main><header><div><small>离线跳台小游戏</small><h1>⭐ 星星跳跳岛</h1></div><div class="tools"><strong id="hud"></strong><label class="level-pick">选关 <select id="level-select" aria-label="选关"></select></label><button id="fullscreen" aria-pressed="false">全屏</button></div></header>
-<div class="game-row"><canvas id="game" width="800" height="450" aria-label="星星跳跳岛游戏画面"></canvas><aside id="level-rail" class="level-rail" aria-label="直接选关"><div id="rail-first"></div><div id="rail-scroll" aria-label="其他关卡"></div></aside></div>
-<nav aria-label="游戏按钮"><div><button id="left" aria-label="向左">←</button><button id="right" aria-label="向右">→</button></div><div><button id="cabin" hidden>进小屋</button><button id="wardrobe" hidden aria-expanded="false">衣柜</button><button id="chest" hidden>开宝箱</button><button id="camel" hidden>骑骆驼</button><button id="picnic" hidden>吃点心</button><button id="extra" hidden>互动</button><button id="default-look" type="button">穿西装</button><button id="hotel-dive" hidden>向下飞 ↓</button><button id="jump">跳跃 ↑</button><button id="reset">重玩</button></div></nav>
+<div class="play-area-view"><div class="game-row"><canvas id="game" width="800" height="450" aria-label="星星跳跳岛游戏画面"></canvas><aside id="level-rail" class="level-rail" aria-label="直接选关"><div id="rail-first"></div><div id="rail-scroll" aria-label="其他关卡"></div></aside></div>
+<aside id="hotel-closet" aria-label="酒店试衣间" hidden>
+ <section><h2>帽子</h2><div id="hat-list" class="closet-items"></div></section>
+ <section><h2>衣服</h2><div id="outfit-list" class="closet-items"></div></section>
+ <section><h2>头发</h2><div id="wig-list" class="closet-items"></div></section>
+</aside></div>
+<div class="control-stack"><nav aria-label="游戏按钮"><div><button id="left" aria-label="向左">←</button><button id="right" aria-label="向右">→</button><button id="jump">跳跃 ↑</button></div><div><button id="cabin" hidden>进小屋</button><button id="wardrobe" hidden aria-expanded="false">衣柜</button><button id="chest" hidden>开宝箱</button><button id="camel" hidden>骑骆驼</button><button id="picnic" hidden>吃点心</button><button id="extra" hidden>互动</button><button id="default-look" type="button">穿西装</button><button id="hotel-dive" hidden>向下飞 ↓</button><button id="reset">重玩</button></div></nav>
 <div id="fashion-menu" hidden><button id="dress-up">上楼</button><button id="dress-down">下楼</button><label id="dress-outfit-label">衣服 <select id="dress-picker" aria-label="演出服"></select></label><label id="dress-shoe-label">鞋子 <select id="shoe-picker" aria-label="演出鞋"></select></label><button id="dress-bed" aria-pressed="false">躺床上</button><button id="dress-sing" hidden>唱歌</button></div>
-<div id="hotel-menu" hidden><button id="hotel-up">上楼</button><button id="hotel-down">下楼</button><button id="hotel-furn">坐沙发</button><button id="hotel-lip">口红</button><button id="hotel-eye">眼影</button><button id="hotel-base">粉底</button><label id="hotel-outfit-label">衣服 <select id="hotel-outfit" aria-label="酒店衣服"></select></label><label id="hotel-wig-label">假发 <select id="hotel-wig" aria-label="酒店假发"></select></label><button id="hotel-wordbook" hidden>英语小书</button><button id="hotel-storybook" hidden>云朵故事</button><label id="hotel-partner-label" hidden>选搭档 <select id="hotel-partner" aria-label="红毯搭档"></select></label><label id="hotel-treat-label" hidden>零食柜 <select id="hotel-treat" aria-label="拿七楼零食"></select></label><button id="hotel-treat-eat" hidden>吃零食</button></div>
+<div id="hotel-menu" hidden><button id="hotel-up">上楼</button><button id="hotel-down">下楼</button><button id="hotel-furn">坐沙发</button><button id="hotel-lip">口红</button><button id="hotel-eye">眼影</button><button id="hotel-base">粉底</button><button id="hotel-wordbook" hidden>英语小书</button><button id="hotel-storybook" hidden>云朵故事</button><label id="hotel-partner-label" hidden>选搭档 <select id="hotel-partner" aria-label="红毯搭档"></select></label><label id="hotel-treat-label" hidden>零食柜 <select id="hotel-treat" aria-label="拿七楼零食"></select></label><button id="hotel-treat-eat" hidden>吃零食</button></div>
 <div id="food-menu" hidden><button id="food-eat" hidden>吃饭</button><button id="food-carry" hidden>抱起店员</button><label id="food-ask-label" hidden>问店员 <select id="food-ask" aria-label="找零食"></select></label></div>
-<section id="study-book"  role="dialog" aria-labelledby="study-title" hidden><article><small id="study-book-name"></small><h2 id="study-title"></h2><p id="study-body"></p><div><button id="study-prev">上一页</button><button id="study-next">下一页</button><button id="study-close">合上书</button></div></article></section>
+</div><section id="study-book"  role="dialog" aria-labelledby="study-title" hidden><article><small id="study-book-name"></small><h2 id="study-title"></h2><p id="study-body"></p><div><button id="study-prev">上一页</button><button id="study-next">下一页</button><button id="study-close">合上书</button></div></article></section>
 <p>直接点画面旁的关卡号码就能开始。手机：按住小人左边或右边走，点小人或上方跳；边走边上划可以跳过坑。电脑：← → 移动，空格跳，R 重玩。看到黄色感叹号，记得跳过尖刺！遇到门、人物或道具时，靠近后点它，电脑也可以按 E 互动。</p></main>
 <script>
 'use strict';
@@ -40,7 +99,7 @@ const levels=[
  {name:'星光演唱会',stage:true,sky:'#3b2b61',far:'#302450',land:'#f5c689',ground:[[0,1530]],blocks:[[175,330,120],[376,345,124],[500,310,480],[1126,330,142]],coins:[[90,361],[221,293],[413,306],[535,274],[710,267],[825,269],[950,270],[1042,363],[1187,297],[1375,360]],flag:1466,crowd:1063,instruments:[['麦克风',626,310],['吉他',843,310]]},
  {name:'春日河畔',spring:true,sky:'#aaddf4',far:'#b4dba3',land:'#91cb76',ground:[[0,735],[850,180],[1140,550]],blocks:[[340,338,108],[512,319,100],[883,333,93],[1235,323,108],[1400,290,99]],coins:[[80,362],[115,362],[155,362],[209,359],[312,358],[366,305],[403,305],[480,361],[540,286],[576,286],[655,360],[705,360],[891,301],[915,301],[950,300],[1005,360],[1165,360],[1197,360],[1258,289],[1290,289],[1433,253],[1471,253],[1530,355],[1588,355]],flag:1620,rivers:[[735,850],[1030,1140]],swing:245,bread:589,boxes:[[477,'coins'],[684,'flower'],[1372,'coins']],rings:[710,791,991,1086]},
  {name:'雪顶舞会',roof:true,sky:'#7086b7',far:'#9aadc9',land:'#e4effb',ground:[[0,480],[574,338],[1005,650]],blocks:[[134,335,104],[250,316,135],[413,300,90],[547,300,108],[695,285,95],[828,326,85],[1090,325,189],[1390,324,105]],coins:[[90,362],[176,299],[282,276],[350,277],[461,263],[587,263],[632,263],[735,250],[862,289],[1048,363],[1132,285],[1195,286],[1264,286],[1366,358],[1452,286],[1540,362]],flag:1586,slide:[1251,325,1344,400],stairs:[[1025,385,13],[1038,370,13],[1051,355,13],[1064,340,13],[1077,325,13]],disco:1180},
- {name:'激光迷宫',laser:true,sky:'#222b51',far:'#34456e',land:'#82a4c8',ground:[[0,1670]],blocks:[[170,333,113],[405,314,105],[660,325,117],[962,302,103],[1260,331,103]],coins:[[100,358],[206,296],[439,282],[480,282],[695,290],[746,290],[925,355],[1015,265],[1279,294],[1309,294],[1400,353],[1500,353]],flag:1590,trophy:1534,beams:[[560,250,399,54],[1120,245,399,110],[1410,368,399,0]],scanners:[['up',308,375,390,16],['side',796,353,869,0]]},
+ {name:'激光迷宫',laser:true,sky:'#222b51',far:'#34456e',land:'#82a4c8',ground:[[0,1670]],blocks:[[170,333,113],[405,314,105],[660,325,117],[962,302,103],[1260,331,103]],coins:[[100,358],[206,296],[439,282],[480,282],[695,290],[746,290],[925,355],[1015,265],[1279,294],[1309,294],[1400,353],[1500,353]],flag:1590,trophy:1534,scanner:[797,911,246,380]},
  {name:'星星运动会',race:true,sky:'#a1d5ef',far:'#a6cf99',land:'#f2cc9e',ground:[[0,1760]],blocks:[],coins:[[180,355],[228,355],[366,324],[398,324],[540,355],[598,355],[799,322],[832,322],[980,351],[1050,351],[1250,320],[1281,322],[1440,351]],flag:1610,line:112,hurdles:[395,820,1260]}
 ];
 levels.push({name:'小小消防员',fire:true,sky:'#a9d8ed',far:'#779bb0',land:'#9bb2b8',ground:[[0,1660]],blocks:[[253,348,58],[680,338,70],[1158,340,60]],coins:[[140,360],[273,311],[518,362],[710,304],[897,355],[1175,307],[1302,360],[1460,360]],flag:1555});
@@ -684,21 +743,19 @@ function roofObjects(t){
 
 let laserTime=0,laserCheckpoint=38,trophyWon=false;
 function laserStart(){laserTime=0;laserCheckpoint=38;trophyWon=false;}
-const beamOn=(y,phase)=>y>=340||((laserTime+phase)%168)<74;
-function laserScanBoxes(){
- return L.scanners.map(([kind,a,high,b,phase])=>{
-  const wave=(1+Math.sin((laserTime+phase)/(kind==='up'?33:27)))*.5;
-  return kind==='up'?{kind,x:a,y:high+wave*21,w:b-a,h:4,a,b,high}
-  :{kind,x:a+(b-a)*wave,y:high,w:5,h:400-high,a,b,high};
- });
+function laserSweep(){
+ const [a,b,high,low]=L.scanner;
+ const y=high+(low-high)*(.5-.5*Math.cos(laserTime*Math.PI/96));
+ return {x:a,y,w:b-a,h:5,high,low};
 }
 function laserStep(){
  if(!L.laser)return;laserTime++;
  if(p.x>605&&laserCheckpoint<610&&p.ground)laserCheckpoint=610;
  if(p.x>1160&&laserCheckpoint<1169&&p.ground)laserCheckpoint=1169;
- const hitsFixed=L.beams.some(([x,top,base,phase])=>beamOn(top,phase)&&Math.abs(p.x+p.w/2-x)<14&&p.y+p.h>top&&p.y<base);
- const hitsScan=laserScanBoxes().some(({x,y,w,h})=>p.x+5<x+w&&p.x+p.w-5>x&&p.y+1<y+h&&p.y+p.h-2>y);
- if(hitsFixed||hitsScan){p.x=laserCheckpoint;p.y=400-p.h;p.vy=0;p.ground=true;flash=100;clearControls();return;}
+ const {x,y,w,h}=laserSweep();
+ if(p.x+5<x+w&&p.x+p.w-5>x&&p.y+1<y+h&&p.y+p.h-2>y){
+   p.x=laserCheckpoint;p.y=400-p.h;p.vy=0;p.ground=true;flash=100;clearControls();return;
+ }
  if(!trophyWon&&Math.abs(p.x+p.w/2-L.trophy)<30&&p.y+p.h>335)trophyWon=true;
 }
 function laserArt(t){
@@ -707,23 +764,14 @@ function laserArt(t){
  rect(0,74,800,7,'#7893c2');rect(0,336,800,5,'#506f9e');
 }
 function laserObjects(t){
- for(const [x,top,base,phase] of L.beams){
-   const live=beamOn(top,phase);rect(x-9,base-4,18,8,live?'#da739a':'#6bc2af');
-   if(live){g.globalAlpha=.27;rect(x-8,top,16,base-top,'#f065ae');g.globalAlpha=1;rect(x-2,top,4,base-top,'#f887bd');rect(x,top,1,base-top,'#ffdee8');}
-   else{rect(x-1,top,2,base-top,'#71cbb3');}
-   oval(x,top,5,5,live?'#ffc0de':'#9ce5c5');
+ const {x,y,w,h,high,low}=laserSweep();
+ for(const pillar of [x-11,x+w+7]){
+  rect(pillar-4,high-11,12,low-high+24,'#47658c');rect(pillar,high-8,3,low-high+16,'#729abd');oval(pillar+1,y+2,6,6,'#b8f0f8');
  }
- for(const scan of laserScanBoxes()){
-  const {kind,x,y,w,h,a,b,high}=scan;
-  g.globalAlpha=.32;
-  if(kind==='up'){rect(a-5,high-2,3,29,'#9beafa');rect(b+3,high-2,3,29,'#9beafa');}
-  else rect(a,high-7,b-a+5,3,'#bbaaee');
-  rect(x-3,y-3,w+6,h+6,kind==='up'?'#61d8ef':'#ad90f7');g.globalAlpha=1;
-  rect(x,y,w,h,kind==='up'?'#88efff':'#c8aaff');
-  if(kind==='up'){rect(x,y+1,w,1,'#f0fdff');oval(x,y+2,4,4,'#d1ffff');oval(x+w,y+2,4,4,'#d1ffff');}
-  else{rect(x+2,y,1,h,'#f8ebff');oval(x+2,y,5,5,'#fee4ff');}
-  if(Math.abs(p.x+13-(a+b)*.5)<145)txt(kind==='up'?'上下扫 · 跳过光线':'左右扫 · 看准再跳',(a+b)*.5,285,kind==='up'?'#a8f6ff':'#e7ceff',16);
- }
+ g.globalAlpha=.28;rect(x-3,y-4,w+6,h+8,'#67d9ee');g.globalAlpha=1;
+ rect(x,y,w,h,'#89efff');rect(x,y+1,w,1,'#f2feff');
+ oval(x,y+2,4,4,'#d1ffff');oval(x+w,y+2,4,4,'#d1ffff');
+ txt('上下摆动的光线',(x+x+w)*.5,230,'#b8f4ff',14);
  if(!trophyWon){const x=L.trophy,y=354+Math.sin(t/205)*3;
   oval(x,y,15,11,'#ffd47d');rect(x-12,y-13,24,12,'#eeb458');rect(x-3,y+7,6,12,'#edb060');rect(x-12,y+16,24,5,'#f8da8b');
   g.strokeStyle='#ffd484';g.lineWidth=3;g.beginPath();g.moveTo(x-12,y-10);g.quadraticCurveTo(x-24,y-7,x-13,y+3);g.moveTo(x+12,y-10);g.quadraticCurveTo(x+24,y-7,x+13,y+3);g.stroke();txt('奖杯',x,y-22,'#ffe6a8',18);
@@ -798,7 +846,7 @@ function draw(t){
  }
  foodControls();
  if(nearDress()){extraButton.hidden=false;extraButton.textContent='进城堡';}
- const hotelUI=document.getElementById('hotel-menu');hotelUI.hidden=!hotelRoom;
+ const hotelUI=document.getElementById('hotel-menu');hotelUI.hidden=!hotelRoom;document.getElementById('hotel-closet').hidden=!hotelRoom||hotelFloor!==3;
  document.getElementById('hotel-dive').hidden=hotelRide!=='cloud';
  document.getElementById('jump').textContent=hotelRide==='cloud'?'向上飞 ↑':'跳跃 ↑';
  if(hotelRoom){
@@ -847,13 +895,13 @@ function draw(t){
 rect(gate-15,328,74,72,i?'#8881a4':'#a8a9b9');battlements(gate-15,309,74,i?'#aea2bf':'#c7c6d0');
 arch(gate+2,342,39,58,i?'#332f50':'#44536e');
 rect(L.flag,298,5,102,'#fef4dd');rect(L.flag-7,394,20,6,'#fef4dd');g.fillStyle='#a34be0';g.beginPath();g.moveTo(L.flag+5,301);g.lineTo(L.flag+43,315);g.lineTo(L.flag+5,331);g.fill();oval(L.flag+2,295,5,5,'#ffe589');}
- const heroLook=effectiveHeroOutfit(),x=Math.round(p.x),y=Math.round(p.y)+(seated||L.food&&foodSeat!==null||L.plaza&&plazaSeat!==null?8:0);g.save();g.translate(x+13,y+p.h);if(L.train&&railCrash>0)g.rotate(-Math.sin((31-railCrash)*.09)*.8);g.scale(...heroScale());g.translate(-x-13,-y-35);if(L.hotel&&(hotelLook||hotelWig)){hotelAvatar(x,y,t);}else if(levels[i].stage&&(!heroLook||dressPicked)){stageDress(x,y,t,dressStyle,dressShoes);}else if(!heroLook){suitHero(x,y,t);}else if(L.castle||(L.under&&i===0)){castleHero(x,y,t);}else if(heroLook==='green'||heroLook==='party'){const c=heroLook==='green'?'#54a47e':'#a379c6';rect(x+3,y+1,22,10,c);rect(x+6,y+9,18,9,'#ffcf9d');rect(x+19,y+10,3,4,'#4e3a53');rect(x+3,y+19,23,10,c);rect(x+8,y+20,15,3,heroLook==='green'?'#eaedaa':'#edd0e5');rect(x+5,y+28,19,4,'#504769');rect(x+4,y+31,10,4,'#43354c');rect(x+17,y+31,10,4,'#43354c');}else if(heroLook==='winter'||levels[i].snow&&heroLook!=='classic'){
+ const heroLook=effectiveHeroOutfit(),x=Math.round(p.x),y=Math.round(p.y)+(seated||L.food&&foodSeat!==null||L.plaza&&plazaSeat!==null?8:0);g.save();g.translate(x+13,y+p.h);if(L.train&&railCrash>0)g.rotate(-Math.sin((31-railCrash)*.09)*.8);g.scale(...heroScale());g.translate(-x-13,-y-35);if(L.hotel&&(hotelLook||hotelWig||hotelHat)){hotelAvatar(x,y,t);}else if(levels[i].stage&&(!heroLook||dressPicked)){stageDress(x,y,t,dressStyle,dressShoes);}else if(!heroLook){suitHero(x,y,t);}else if(L.castle||(L.under&&i===0)){castleHero(x,y,t);}else if(heroLook==='green'||heroLook==='party'){const c=heroLook==='green'?'#54a47e':'#a379c6';rect(x+3,y+1,22,10,c);rect(x+6,y+9,18,9,'#ffcf9d');rect(x+19,y+10,3,4,'#4e3a53');rect(x+3,y+19,23,10,c);rect(x+8,y+20,15,3,heroLook==='green'?'#eaedaa':'#edd0e5');rect(x+5,y+28,19,4,'#504769');rect(x+4,y+31,10,4,'#43354c');rect(x+17,y+31,10,4,'#43354c');}else if(heroLook==='winter'||levels[i].snow&&heroLook!=='classic'){
  rect(x+2,y+10,24,20,'#4d3555');rect(x+1,y+18,27,11,'#a32948');rect(x+3,y+17,24,10,'#ce4260');rect(x+4,y+22,22,1,'#ee7180');rect(x+4,y+26,22,1,'#8a244b');rect(x+14,y+18,2,11,'#732642');rect(x+3,y+19,4,8,'#ee526d');rect(x+24,y+23,5,5,'#ffc95e');
  rect(x+4,y-1,19,11,'#b83156');rect(x+6,y-3,12,3,'#e9657a');rect(x+1,y+7,27,5,'#fff0d1');rect(x+5,y+12,18,7,'#ffd2a6');rect(x+19,y+13,3,4,'#382838');rect(x+4,y+17,21,4,'#ffd15e');rect(x+3,y+20,6,7,'#ffbd4c');
  rect(x+5,y+28,18,5,'#454263');rect(x+2,y+31,11,4,'#302d4a');rect(x+17,y+31,12,4,'#302d4a');rect(x+2,y+31,10,2,'#a08170');rect(x+17,y+31,11,2,'#a08170');
  }else{rect(x+3,y+3,21,28,'#502f57');rect(x+4,y,18,8,'#e44f49');rect(x+1,y+7,26,5,'#ff785b');rect(x+5,y+12,18,11,'#ffcb94');rect(x+18,y+14,3,4,'#392a38');rect(x+4,y+22,20,9,'#4c6dcc');rect(x+3,y+29,9,6,'#3b2d4a');rect(x+17,y+29,9,6,'#3b2d4a');}g.restore();
  if(L.food)foodHeldArt(x,y);
- if(L.hotel&&!hotelLook&&!hotelWig)hotelMakeup(x+13,y+p.h-35*heroScale()[1],heroScale()[1]);
+ if(L.hotel&&!hotelLook&&!hotelWig&&!hotelHat)hotelMakeup(x+13,y+p.h-35*heroScale()[1],heroScale()[1]);
  if(L.spring){if(floatOn&&(L.rivers??[]).some(([a,b])=>p.x+p.w/2>=a&&p.x+p.w/2<=b)&&p.y+p.h>=403)ringArt(p.x+p.w/2,p.y+25,'#ef86b1');if(breadState===1)oval(p.x+30,p.y+19,8,5,'#ecbc7f');if(flowerGift)springFlower(p.x+26,p.y-18,'#f893cb');}
  g.restore();
  if(t<lookPuffUntil&&!win){const px=Math.max(105,Math.min(695,p.x+14-cam));rect(px-72,157,144,28,'#292539');txt(levels[i].stage?'红色小花裙穿好啦！':levels[i].giant?'冬装穿暖和啦！':'黑西装穿好啦！',px,177,'#fff1c1',16);}
@@ -869,7 +917,7 @@ rect(L.flag,298,5,102,'#fef4dd');rect(L.flag-7,394,20,6,'#fef4dd');g.fillStyle='
  if(L.living&&!win){rect(165,20,470,33,'#744e65');txt('客厅到餐厅 · 跳上桌椅，再去碰出口旗',400,43,'#fff1d5',19);}
  if(L.giant&&!win)giantHint();
  if(L.city)txt('看准屋檐再跳 · 掉下去会回到最近的屋顶',400,55,'#fff3cf',19);
- if(L.laser)txt(trophyWon?'奖杯到手！去碰旗子吧。':'跳过移动光线；固定激光变绿再跑。',400,53,'#fff0d2',20);
+ if(L.laser)txt(trophyWon?'奖杯到手！去碰旗子吧。':'只在这一处上下摆动 · 看准时机再过。',400,53,'#fff0d2',20);
  if(L.classroom){txt('书包：'+(schoolBag.join('、')||'还没有文具'),400,54,'#57394c',20);if(classTicks)txt(classNote,400,82,'#603947',19);}
  if(L.stage&&bounceTicks)txt('抛起来，再接住！',400,64,'#fff0bb',24);
  if(L.stage&&dressRide>=0)txt(dressRide<110?'走上城堡的楼梯……':'咻！滑过长长的隧道！',400,73,'#ffeccc',21);
@@ -1343,7 +1391,7 @@ const hotelProps=[
  {id:'tramp',x:2470,y:353,label:'蹦上云朵'}
 ];
 const hotelRooms=['客厅','卧室','化妆与换装间','星光演唱会','婚礼剧场','私人学习房','零食餐厅'];
-const hotelTip=['坐坐沙发，或者走楼梯去二楼。','点床可以躺下，再点一下就起床。','点化妆品，或从下方选衣服和假发。','点麦克风，和姐妹、朋友还有你的双胞胎一起演出。','先选搭档，等对方走过来，再一起走红毯。','点课桌坐下来，再挑一本书读。','从柜子拿零食，再去右边的小餐桌坐下。'];
+const hotelTip=['坐坐沙发，或者走楼梯去二楼。','点床可以躺下，再点一下就起床。','想换帽子、衣服或头发，直接用旁边的三列。','点麦克风，和姐妹、朋友还有你的双胞胎一起演出。','先选搭档，等对方走过来，再一起走红毯。','点课桌坐下来，再挑一本书读。','从柜子拿零食，再去右边的小餐桌坐下。'];
 const hotelLooks=[
  ['原来的衣服','default','#24212e','#f1d39d'],['黑金西装','suit','#252231','#eec882'],
  ['蓝色礼服','suit','#416db5','#c8e5ff'],['绿色背带装','suit','#529b75','#f8eaa5'],
@@ -1357,7 +1405,14 @@ const hotelWigs=[
  ['蓝色短发','#568fd2','short'],['薄荷双马尾','#60c7a4','pony'],['粉色卷发','#eb8ebc','curl'],
  ['银色长发','#d6e4f1','long'],['橙色双马尾','#f49a58','pony']
 ];
-let hotelLook=0,hotelWig=0,hotelShow=0,hotelWedding=0;
+const hotelHats=[
+ ['不戴帽子','',null],['黑礼帽','#292338','top'],['彩虹帽','linear-gradient(135deg,#ef6480 18%,#ffb75d 30%,#f9e683 44%,#79d6ad 59%,#70ade8 72%,#b781e4 88%)','rainbow'],
+ ['天空蓝鸭舌帽','#63aae5','cap'],['草莓粉贝雷帽','#ef90b7','beret'],['薄荷绿渔夫帽','#75c8a8','bucket'],
+ ['紫色星星帽','#a47cdb','star'],['金边小皇冠','#ffd067','crown'],['奶油遮阳帽','#f4e0b0','sun'],
+ ['橘子绒线帽','#f2a667','knit']
+];
+let hotelLook=0,hotelWig=0,hotelHat=0,hotelShow=0,hotelWedding=0;
+const hotelClosetButtons={hat:[],outfit:[],wig:[]};
 const hotelPartners=[['小公主',9,2],['蓝礼服男生',2,1],['紫礼服男生',8,3]];
 const hotelTreats=[['草莓饼干','#f093a7'],['海苔饭团','#9fc58d'],['小蛋糕','#e5b780'],['果汁','#eeb078']];
 let hotelPartner=0,hotelPartnerWalk=0,hotelTreat=null,hotelTreatMsg='';
@@ -1377,15 +1432,19 @@ function hotelEatTreat(){
 }
 try{
  const saved=JSON.parse(localStorage.getItem('star-hop-hotel-look')||'null');
- if(saved&&hotelLooks[saved[0]]&&hotelWigs[saved[1]])[hotelLook,hotelWig]=saved;
+ if(saved&&hotelLooks[saved[0]]&&hotelWigs[saved[1]]){[hotelLook,hotelWig]=saved;hotelHat=hotelHats[saved[2]]?saved[2]:0;}
 }catch{}
 function hotelPick(kind,index){
- if(!hotelRoom||hotelFloor!==3||!Number.isInteger(index)||!(kind==='wig'?hotelWigs:hotelLooks)[index])return;
- if(kind==='wig')hotelWig=index;else hotelLook=index;
- try{localStorage.setItem('star-hop-hotel-look',JSON.stringify([hotelLook,hotelWig]));}catch{}
+ const options={hat:hotelHats,wig:hotelWigs,outfit:hotelLooks}[kind];
+ if(!hotelRoom||hotelFloor!==3||!Number.isInteger(index)||!options?.[index])return;
+ if(kind==='hat')hotelHat=index;else if(kind==='wig')hotelWig=index;else hotelLook=index;
+ try{localStorage.setItem('star-hop-hotel-look',JSON.stringify([hotelLook,hotelWig,hotelHat]));}catch{}
  hotelSyncLook();
 }
-function hotelSyncLook(){document.getElementById('hotel-outfit').value=String(hotelLook);document.getElementById('hotel-wig').value=String(hotelWig);}
+function hotelSyncLook(){
+ const picks={hat:hotelHat,outfit:hotelLook,wig:hotelWig};
+ for(const [kind,buttons] of Object.entries(hotelClosetButtons))buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===picks[kind])));
+}
 const hotelChute=[[1282,400],[1300,352],[1323,307],[1346,258],[1372,212],[1392,164],[1411,128],[1452,116],[1510,130],[1553,155],[1513,179],[1445,197],[1464,218],[1560,233],[1627,259],[1599,287],[1533,306],[1620,341],[1690,400]];
 const waterPath=[[2183,400],[2167,316],[2178,231],[2252,249],[2290,278],[2298,333],[2365,381],[2346,397],[2286,393],[2242,400]];
 let hotelFloor=1,hotelRoom=false,hotelPose='',hotelPX=415,hotelTX=415,hotelRide='',hotelClock=0,hotelStartX=0,hotelShot=-1,hotelScore=0,hotelNote='',hotelTicks=0;
@@ -1435,8 +1494,8 @@ function hotelTap(x,y){
    else if(hotelFloor===2&&x>=133&&x<505&&y>=225&&y<=359)hotelFurniture();
    else if(hotelFloor===3&&x>=188&&x<=510&&y>=247&&y<351)hotelCosmetic(Math.min(2,Math.floor((x-188)/108)));
    else if(hotelFloor===3&&x>=525&&x<660&&y>=146&&y<326){
-     const picker=document.getElementById(y<228?'hotel-wig':'hotel-outfit');
-     if(picker.showPicker){try{picker.showPicker();}catch{picker.focus();}}else picker.focus();
+     const kind=y<228?'wig':'outfit';
+     hotelClosetButtons[kind][kind==='wig'?hotelWig:hotelLook]?.focus();
    }
    else if(hotelFloor===6&&x>=270&&x<=490&&y>=208&&y<=278)studyFlip(x<381?'words':'story');
    else if(hotelFloor===6&&x>=208&&x<=540&&y>=278&&y<=364)hotelFurniture();
@@ -1561,7 +1620,7 @@ function hotelMakeup(x,y,scale){
  if(hotelFace[1]){rect(x+4*scale,y+10.6*scale,5*scale,1.55*scale,'#a685ed');}
  if(hotelFace[0]){oval(x+5*scale,y+17*scale,2.5*scale,1.3*scale,'#de5571');}
 }
-function hotelAvatar(x,y,t,look=hotelLook,wig=hotelWig,makeup=true){
+function hotelAvatar(x,y,t,look=hotelLook,wig=hotelWig,makeup=true,hat=makeup?hotelHat:0){
  const [,kind,color,detail]=hotelLooks[look];
  if(kind==='default'){suitHero(x,y,t);}
  else{
@@ -1583,7 +1642,26 @@ function hotelAvatar(x,y,t,look=hotelLook,wig=hotelWig,makeup=true){
   if(shape==='curl'){for(const dx of [3,7,18,25])oval(x+dx,y+9+(dx%3),3.2,6,hue);}
   oval(x+15,y+4,12,6,hue);rect(x+6,y+6,18,3,hue);rect(x+9,y+7,7,2,'#fff4e54e');
  }
+ if(hat)hotelHatArt(x,y,hat);
  if(makeup)hotelMakeup(x+13,y,1);
+}
+function hotelHatArt(x,y,index){
+ const [,color,shape]=hotelHats[index];
+ if(shape==='rainbow'){
+   const c=['#f46d82','#ffb367','#ffe282','#80d6a5','#81c2f6','#b586e9'];
+   c.forEach((col,j)=>rect(x+4,y-6+j*1.75,22,2,col));rect(x+2,y+4,28,3,'#bf8adf');return;
+ }
+ if(shape==='top'){rect(x+7,y-10,17,15,color);rect(x+6,y+1,19,3,'#b894c1');rect(x+1,y+4,28,3,color);return;}
+ if(shape==='crown'){
+   g.fillStyle=color;g.beginPath();g.moveTo(x+4,y+4);g.lineTo(x+3,y-7);g.lineTo(x+10,y-2);g.lineTo(x+15,y-10);g.lineTo(x+21,y-2);g.lineTo(x+28,y-7);g.lineTo(x+26,y+5);g.closePath();g.fill();oval(x+15,y+1,2,2,'#c16eaa');return;
+ }
+ if(shape==='bucket'){rect(x+5,y-6,20,10,color);rect(x+2,y+2,27,4,color);return;}
+ if(shape==='sun'){oval(x+15,y+4,18,4,color);oval(x+15,y-1,10,5,color);rect(x+7,y,17,2,'#d593a8');return;}
+ oval(x+15,y-1,12,7,color);
+ if(shape==='cap')rect(x+12,y+3,17,4,color);
+ if(shape==='beret')oval(x+20,y-7,3,3,color);
+ if(shape==='star'){rect(x+14,y-5,2,7,'#fff0aa');rect(x+12,y-3,6,2,'#fff0aa');}
+ if(shape==='knit'){oval(x+15,y-9,4,4,'#ffcf97');rect(x+5,y+1,20,4,color);}
 }
 function hotelControls(){
  document.getElementById('hotel-up').hidden=hotelFloor===7;document.getElementById('hotel-down').hidden=hotelFloor===1;
@@ -1594,7 +1672,7 @@ function hotelControls(){
  document.getElementById('hotel-treat-label').hidden=hotelFloor!==7;
  const eat=document.getElementById('hotel-treat-eat');eat.hidden=hotelFloor!==7||hotelPose!=='dine'||hotelTreat===null;
  for(const id of ['hotel-wordbook','hotel-storybook'])document.getElementById(id).hidden=hotelFloor!==6;
- for(const id of ['hotel-outfit-label','hotel-wig-label'])document.getElementById(id).hidden=hotelFloor!==3;
+
  for(const [j,id] of ['hotel-lip','hotel-eye','hotel-base'].entries()){
    const b=document.getElementById(id);b.hidden=hotelFloor!==3;b.setAttribute('aria-pressed',String(hotelFace[j]));
  }
@@ -1624,6 +1702,10 @@ function hotelInteriors(t){
    rect(231,257,12,23,'#714b76');rect(234,248,6,11,'#d75475');oval(347,272,26,10,'#9866a1');oval(340,270,6,4,'#e58acf');oval(353,270,6,4,'#8494e6');
    oval(454,270,19,12,'#ecbea5');oval(454,268,12,7,'#fff0d1');
    for(const [j,k] of ['口红','眼影','粉底'].entries())txt(k+(hotelFace[j]?' ✓':''),239+j*107,318,'#fff3df',16);
+   arch(114,152,73,162,'#976e91');txt('帽架',151,173,'#fff0db',14);
+   for(const [hat,hy] of [[1,205],[2,241],[7,279]]){
+     rect(124,hy+9,53,2,'#edbda2');hotelHatArt(137,hy,hat);
+   }
    arch(522,132,132,103,'#855e82');txt('假发架',587,152,'#fff0db',14);
    for(let j=0;j<10;j++){const a=539+(j%5)*23,b=171+Math.floor(j/5)*23;oval(a,b,9,8,hotelWigs[j+1][1]);}
    rect(523,232,132,102,'#865d7e');txt('衣柜',589,251,'#ffe7cd',14);
@@ -1709,10 +1791,13 @@ document.getElementById('hotel-up').onclick=()=>hotelChange(1);
 document.getElementById('hotel-down').onclick=()=>hotelChange(-1);
 document.getElementById('hotel-furn').onclick=hotelFurniture;
 for(const [j,id] of ['hotel-lip','hotel-eye','hotel-base'].entries())document.getElementById(id).onclick=()=>hotelCosmetic(j);
-for(const [id,items,kind] of [['hotel-outfit',hotelLooks,'outfit'],['hotel-wig',hotelWigs,'wig']]){
+for(const [id,items,kind,swatch] of [['hat-list',hotelHats,'hat',1],['outfit-list',hotelLooks,'outfit',2],['wig-list',hotelWigs,'wig',1]]){
  const el=document.getElementById(id);
- items.forEach(([name],j)=>{const o=document.createElement('option');o.value=String(j);o.textContent=name;el.append(o);});
- el.addEventListener('change',()=>{hotelPick(kind,Number(el.value));el.blur();});
+ items.forEach(([name],j)=>{
+   const btn=document.createElement('button');btn.type='button';btn.textContent=name;
+   if(items[j][swatch])btn.style.setProperty('--swatch',items[j][swatch]);
+   btn.onclick=()=>{hotelPick(kind,j);btn.blur();};el.append(btn);hotelClosetButtons[kind].push(btn);
+ });
 }
 hotelSyncLook();
 for(const [id,items,pick] of [['hotel-partner',hotelPartners,hotelPickPartner],['hotel-treat',hotelTreats,hotelPickTreat]]){
