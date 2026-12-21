@@ -40,39 +40,55 @@ p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular
  nav{flex-wrap:wrap}
  nav div{flex-wrap:wrap;min-width:0}
 }
-@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){
- .expanded main,.expanded main:has(#hotel-menu:not([hidden])),.expanded main:has(#fashion-menu:not([hidden])),.expanded main:has(#food-menu:not([hidden])),.expanded main:has(#hotel-closet:not([hidden])){
-  --safe-top:max(4px,env(safe-area-inset-top));--safe-bottom:max(4px,env(safe-area-inset-bottom));--safe-left:max(5px,env(safe-area-inset-left));--safe-right:max(5px,env(safe-area-inset-right));
-  --fit:100%;--action-w:clamp(99px,15vw,133px);
-  display:grid;grid-template-columns:minmax(0,1fr) var(--action-w);grid-template-rows:36px minmax(0,1fr);gap:4px 6px;
-  padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);align-items:stretch;justify-content:stretch
- }
- .expanded main > header{width:100%;grid-column:1/-1;margin:0;flex-wrap:nowrap;min-width:0}
- .expanded main > header h1{font-size:15px;white-space:nowrap}
- .expanded main > header .tools{flex-wrap:nowrap;gap:4px;min-width:0}
- .expanded main > header #hud{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- .expanded main #fullscreen,.expanded main .level-pick select{min-height:34px;height:34px;font-size:12px}
- .expanded main .level-pick select{max-width:100px}
- .expanded main > .play-area-view,.expanded main:has(#hotel-closet:not([hidden])) > .play-area-view{
-  grid-column:1;grid-row:2;width:100%;max-height:100%;min-height:0;align-self:center;
-  --game-fit:calc((100dvh - var(--safe-top) - var(--safe-bottom) - 40px) * 1.777778 + 43px);
- }
- .expanded main > .play-area-view .game-row{width:min(100%,var(--game-fit));margin-inline:auto;padding-right:43px}
- .expanded main > .play-area-view:has(#hotel-closet:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(147px,32%);gap:4px}
- .expanded main #hotel-closet:not([hidden]){padding:4px;gap:3px}
- .expanded main #hotel-closet h2{font-size:12px}
- .expanded main #hotel-closet .closet-items{max-height:min(55dvh,245px)}
- .expanded main > .control-stack{grid-column:2;grid-row:2;width:100%;padding:0 2px 4px;scrollbar-width:thin;background:#272344;border-radius:8px}
- .expanded main > .control-stack nav{display:contents}
- .expanded main > .control-stack nav > div:first-child{position:sticky;top:0;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px 0;background:#272344}
- .expanded main > .control-stack #jump{grid-column:1/-1}
- .expanded main > .control-stack nav > div:last-child,.expanded main > .control-stack :is(#hotel-menu,#fashion-menu,#food-menu):not([hidden]){display:grid;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin:3px 0 0}
- .expanded main > .control-stack button{min-width:0;min-height:34px;padding:3px 1px;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
- .expanded main > .control-stack :is(#left,#right,#jump){min-height:40px;font-size:15px}
- .expanded main > .control-stack :is(#hotel-menu,#fashion-menu,#food-menu) label:not([hidden]){grid-column:1/-1;flex-wrap:wrap;font-size:12px;min-width:0}
- .expanded main > .control-stack select{max-width:100%;min-height:33px;font-size:12px}
- .expanded main > .control-stack button:not(:is(#left,#right,#jump)){touch-action:pan-y}
+
+/* Phone fullscreen: landscape playfield with a permanent bottom control tray. */
+.expanded.mobile-full main,.expanded.mobile-full main:has(#hotel-closet:not([hidden])){
+ --screen-h:100dvh;--pad-t:max(3px,env(safe-area-inset-top));--pad-b:max(3px,env(safe-area-inset-bottom));
+ --pad-l:max(4px,env(safe-area-inset-left));--pad-r:max(4px,env(safe-area-inset-right));
+ --fit:100%;inset:0;display:grid;grid-template-rows:34px minmax(0,1fr) 46px;grid-template-columns:minmax(0,1fr);
+ gap:3px;align-items:stretch;justify-content:stretch;
+ padding:var(--pad-t) var(--pad-r) var(--pad-b) var(--pad-l)
 }
+.expanded.mobile-full.virtual-landscape main,.expanded.mobile-full.virtual-landscape main:has(#hotel-closet:not([hidden])){
+ --screen-h:100dvw;--pad-t:max(3px,env(safe-area-inset-right));--pad-r:max(4px,env(safe-area-inset-bottom));
+ --pad-b:max(3px,env(safe-area-inset-left));--pad-l:max(4px,env(safe-area-inset-top));
+ inset:auto;top:0;left:100dvw;width:100dvh;height:100dvw;transform-origin:top left;transform:rotate(90deg)
+}
+.expanded.mobile-full main > header{min-width:0;width:100%;padding-inline:2px;margin:0;flex-wrap:nowrap;gap:6px}
+.expanded.mobile-full main > header h1{font-size:14px;white-space:nowrap}
+.expanded.mobile-full main > header .tools{flex-wrap:nowrap;min-width:0;gap:4px}
+.expanded.mobile-full main > header #hud{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.expanded.mobile-full main :is(#fullscreen,.level-pick select){min-height:34px;height:34px;font-size:12px;white-space:nowrap}
+.expanded.mobile-full main .level-pick select{max-width:110px}
+.expanded.mobile-full main > .play-area-view,.expanded.mobile-full main:has(#hotel-closet:not([hidden])) > .play-area-view{
+ --play-h:calc(var(--screen-h) - var(--pad-t) - var(--pad-b) - 86px);
+ width:100%;min-height:0;align-self:stretch;align-items:center
+}
+.expanded.mobile-full main > .play-area-view .game-row{width:min(100%,calc(var(--play-h) * 1.777778 + 40px));margin-inline:auto;padding-right:40px}
+.expanded.mobile-full main .level-rail{width:38px}
+.expanded.mobile-full main > .play-area-view:has(#hotel-closet:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(147px,30%);gap:4px}
+.expanded.mobile-full main #hotel-closet:not([hidden]){padding:4px;gap:3px}
+.expanded.mobile-full main #hotel-closet h2{font-size:12px}
+.expanded.mobile-full main #hotel-closet .closet-items{max-height:max(48px,calc(var(--play-h) - 30px));touch-action:pan-x pan-y}
+.expanded.mobile-full main #rail-scroll,.expanded.mobile-full main .level-rail button,.expanded.mobile-full main .closet-items button{touch-action:pan-x pan-y}
+.expanded.mobile-full main > .control-stack{
+ width:100%;height:46px;min-width:0;overflow-x:auto;overflow-y:hidden;
+ display:flex;align-items:center;gap:4px;padding:1px 3px;
+ background:#272344;border-radius:8px;scrollbar-width:thin;touch-action:pan-x pan-y
+}
+.expanded.mobile-full main > .control-stack nav{display:contents}
+.expanded.mobile-full main > .control-stack nav > div,
+.expanded.mobile-full main > .control-stack :is(#hotel-menu,#fashion-menu,#food-menu):not([hidden]){
+ display:flex;width:auto;flex:none;flex-wrap:nowrap;align-items:center;gap:4px;margin:0
+}
+.expanded.mobile-full main > .control-stack nav > div:first-child{position:sticky;left:0;z-index:1;padding-right:4px;background:#272344}
+.expanded.mobile-full main > .control-stack button{
+ min-width:38px;min-height:35px;padding:3px 5px;font-size:12px;white-space:nowrap;touch-action:pan-x pan-y
+}
+.expanded.mobile-full main > .control-stack :is(#left,#right,#jump,#hotel-dive){min-height:40px;font-size:15px;touch-action:none}
+.expanded.mobile-full main > .control-stack label{white-space:nowrap;font-size:12px}
+.expanded.mobile-full main > .control-stack select{max-width:110px;min-height:35px;font-size:12px}
+.expanded.mobile-full main #study-book article{max-height:calc(var(--screen-h) - 22px);touch-action:pan-x pan-y}
 </style>
 <main><header><div><small>离线跳台小游戏</small><h1>⭐ 星星跳跳岛</h1></div><div class="tools"><strong id="hud"></strong><label class="level-pick">选关 <select id="level-select" aria-label="选关"></select></label><button id="fullscreen" aria-pressed="false">全屏</button></div></header>
 <div class="play-area-view"><div class="game-row"><canvas id="game" width="800" height="450" aria-label="星星跳跳岛游戏画面"></canvas><aside id="level-rail" class="level-rail" aria-label="直接选关"><div id="rail-first"></div><div id="rail-scroll" aria-label="其他关卡"></div></aside></div>
@@ -321,7 +337,11 @@ addEventListener('keydown',e=>{if(!keys.includes(e.code)||e.target?.tagName==='S
 addEventListener('keyup',e=>held.delete(e.code));addEventListener('blur',clearControls);
 addEventListener('pagehide',clearControls);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearControls();});
-const touchPoint=e=>{const b=canvas.getBoundingClientRect();return [(e.clientX-b.left)*canvas.width/b.width,(e.clientY-b.top)*canvas.height/b.height];};
+function mapCanvasPoint(x,y,b,w,h,turned){
+ if(turned)return [(y-b.top)*w/b.height,(b.right-x)*h/b.width];
+ return [(x-b.left)*w/b.width,(y-b.top)*h/b.height];
+}
+const touchPoint=e=>mapCanvasPoint(e.clientX,e.clientY,canvas.getBoundingClientRect(),canvas.width,canvas.height,document.body.classList.contains('virtual-landscape'));
 function homeWalkTo(x,y){housePose='stand';houseMessage='';homeTY=Math.max(345,Math.min(417,y));const pad=Math.max(24,80-(homeTY-345)*.68);homeTX=Math.max(pad,Math.min(800-pad,x));}
 function homeStep(){if(housePose!=='stand')return;const dx=homeTX-homeX,dy=homeTY-homeY,d=Math.hypot(dx,dy);if(d>1.5){const speed=Math.min(d,4.5);homeX+=dx/d*speed;homeY+=dy/d*speed;}else{homeX=homeTX;homeY=homeTY;}}
 function cabinTap(x,y){if(plazaTap(x,y))return true;if(foodTap(x,y))return true;if(hotelTap(x,y))return true;if(dressTap(x,y))return true;if(mazeAction(x+cam,y))return true;if(fireTap(x,y)||roofTap(x,y)||springTap(x,y)||classTap(x,y)||stageTap(x,y)||crowdTap(x,y))return true;if(inside){if(x>=585&&x<=655&&y>=236&&y<=365)toggleCabin();else if(x>=675&&x<=743&&y>=300&&y<=369)openChest();else if(x>=65&&x<=200&&y>=269&&y<=361)houseDo('bed');else if(x>=205&&x<=233&&y>=295&&y<=356)houseDo('chair');else if(x>=246&&x<=270&&y>=272&&y<=306)houseDo('cocoa');else if(x>270&&x<=292&&y>=272&&y<=306)houseDo('cookie');else if(x>=473&&x<=564&&y>=200&&y<=364){if(!wardrobeOpen||y<231)toggleWardrobe();else houseDo(y<300?(x<521?'winter':'classic'):(x<521?'green':'party'));}else if(x>=243&&x<=547&&y>=370&&y<=408)houseDo('rug');else if(y>=335)homeWalkTo(x,y);return true;}if(nearCabin()&&Math.abs(x+cam-L.cabin)<30&&y>=337){toggleCabin();return true;}if(nearPicnic()&&!picnicEaten&&Math.abs(x+cam-L.picnic)<33&&y>=361){eatPicnic();return true;}if((nearCamel()||mounted)&&Math.abs(x+cam-camelX)<32&&y>=345){toggleCamel();return true;}return false;}
@@ -929,12 +949,25 @@ rect(L.flag,298,5,102,'#fef4dd');rect(L.flag-7,394,20,6,'#fef4dd');g.fillStyle='
  hud.textContent='第 '+(i+1)+' / '+levels.length+' 关 · '+L.name+'　🪙 '+(total+run);
 }
 const full=document.getElementById('fullscreen');let nativeWas=false;
-function showFull(on){clearControls();document.body.classList.toggle('expanded',on);full.textContent=on?'退出全屏':'全屏';full.setAttribute('aria-pressed',String(on));}
+const phoneFull=()=>window.matchMedia('(pointer: coarse)').matches && Math.min(window.innerWidth,window.innerHeight)<=640;
+function syncFullLayout(){
+ const mobile=document.body.classList.contains('expanded')&&phoneFull();
+ const turned=mobile&&window.innerHeight>window.innerWidth;
+ if(document.body.classList.contains('virtual-landscape')!==turned)clearControls();
+ document.body.classList.toggle('mobile-full',mobile);
+ document.body.classList.toggle('virtual-landscape',turned);
+}
+function showFull(on){
+ clearControls();document.body.classList.toggle('expanded',on);syncFullLayout();
+ full.textContent=on?'退出全屏':'全屏';full.setAttribute('aria-pressed',String(on));
+}
+window.addEventListener('resize',syncFullLayout);
 full.addEventListener('click',()=>{
  if(document.body.classList.contains('expanded')){
    showFull(false);if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});return;
  }
  showFull(true);
+ // CSS rotates the game immediately even when an OS orientation lock is unavailable.
  if(document.documentElement.requestFullscreen){try{const f=document.documentElement.requestFullscreen();f?.catch(()=>{});}catch{}}
 });
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){nativeWas=true;showFull(true);}else if(nativeWas){nativeWas=false;showFull(false);}});
