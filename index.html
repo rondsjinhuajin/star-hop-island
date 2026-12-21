@@ -89,6 +89,18 @@ p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular
 .expanded.mobile-full main > .control-stack label{white-space:nowrap;font-size:12px}
 .expanded.mobile-full main > .control-stack select{max-width:110px;min-height:35px;font-size:12px}
 .expanded.mobile-full main #study-book article{max-height:calc(var(--screen-h) - 22px);touch-action:pan-x pan-y}
+
+.expanded.mobile-full main > .control-stack{overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+.expanded.mobile-full main > .control-stack nav > div:first-child{position:static;padding-right:0}
+.expanded.mobile-full .control-stack > #action-strip:not([hidden]){
+ display:flex;align-items:center;gap:4px;min-width:0;min-height:0;height:100%;
+ overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;touch-action:pan-x pan-y;overscroll-behavior-x:contain
+}
+.expanded.mobile-full .control-stack > #jump-pocket:not([hidden]){display:flex;justify-content:flex-end}
+.expanded.mobile-full .control-stack #action-strip > div:not([hidden]){
+ display:flex;flex:none;align-items:center;gap:4px;margin:0;width:auto;flex-wrap:nowrap
+}
+.expanded.mobile-full .control-stack #jump-pocket #jump{min-width:66px;background:#ffdb82}
 </style>
 <main><header><div><small>离线跳台小游戏</small><h1>⭐ 星星跳跳岛</h1></div><div class="tools"><strong id="hud"></strong><label class="level-pick">选关 <select id="level-select" aria-label="选关"></select></label><button id="fullscreen" aria-pressed="false">全屏</button></div></header>
 <div class="play-area-view"><div class="game-row"><canvas id="game" width="800" height="450" aria-label="星星跳跳岛游戏画面"></canvas><aside id="level-rail" class="level-rail" aria-label="直接选关"><div id="rail-first"></div><div id="rail-scroll" aria-label="其他关卡"></div></aside></div>
@@ -97,7 +109,7 @@ p{margin:10px 0 0;color:#d9d0ec;font-size:14px}#hud{font-variant-numeric:tabular
  <section><h2>衣服</h2><div id="outfit-list" class="closet-items"></div></section>
  <section><h2>头发</h2><div id="wig-list" class="closet-items"></div></section>
 </aside></div>
-<div class="control-stack"><nav aria-label="游戏按钮"><div><button id="left" aria-label="向左">←</button><button id="right" aria-label="向右">→</button><button id="jump">跳跃 ↑</button></div><div><button id="cabin" hidden>进小屋</button><button id="wardrobe" hidden aria-expanded="false">衣柜</button><button id="chest" hidden>开宝箱</button><button id="camel" hidden>骑骆驼</button><button id="picnic" hidden>吃点心</button><button id="extra" hidden>互动</button><button id="default-look" type="button">穿西装</button><button id="hotel-dive" hidden>向下飞 ↓</button><button id="reset">重玩</button></div></nav>
+<div class="control-stack"><nav aria-label="游戏按钮"><div><button id="left" aria-label="向左">←</button><button id="right" aria-label="向右">→</button><button id="jump">跳跃 ↑</button></div><div><button id="cabin" hidden>进小屋</button><button id="wardrobe" hidden aria-expanded="false">衣柜</button><button id="chest" hidden>开宝箱</button><button id="camel" hidden>骑骆驼</button><button id="picnic" hidden>吃点心</button><button id="extra" hidden>互动</button><button id="default-look" type="button">穿西装</button><button id="hotel-dive" hidden>向下飞 ↓</button><button id="reset">重玩</button></div></nav><div id="action-strip" aria-label="其他游戏按钮" hidden></div><div id="jump-pocket" hidden></div>
 <div id="fashion-menu" hidden><button id="dress-up">上楼</button><button id="dress-down">下楼</button><label id="dress-outfit-label">衣服 <select id="dress-picker" aria-label="演出服"></select></label><label id="dress-shoe-label">鞋子 <select id="shoe-picker" aria-label="演出鞋"></select></label><button id="dress-bed" aria-pressed="false">躺床上</button><button id="dress-sing" hidden>唱歌</button></div>
 <div id="hotel-menu" hidden><button id="hotel-up">上楼</button><button id="hotel-down">下楼</button><button id="hotel-furn">坐沙发</button><button id="hotel-lip">口红</button><button id="hotel-eye">眼影</button><button id="hotel-base">粉底</button><button id="hotel-wordbook" hidden>英语小书</button><button id="hotel-storybook" hidden>云朵故事</button><label id="hotel-partner-label" hidden>选搭档 <select id="hotel-partner" aria-label="红毯搭档"></select></label><label id="hotel-treat-label" hidden>零食柜 <select id="hotel-treat" aria-label="拿七楼零食"></select></label><button id="hotel-treat-eat" hidden>吃零食</button></div>
 <div id="food-menu" hidden><button id="food-eat" hidden>吃饭</button><button id="food-carry" hidden>抱起店员</button><label id="food-ask-label" hidden>问店员 <select id="food-ask" aria-label="找零食"></select></label></div>
@@ -950,10 +962,23 @@ rect(L.flag,298,5,102,'#fef4dd');rect(L.flag-7,394,20,6,'#fef4dd');g.fillStyle='
 }
 const full=document.getElementById('fullscreen');let nativeWas=false;
 const phoneFull=()=>window.matchMedia('(pointer: coarse)').matches && Math.min(window.innerWidth,window.innerHeight)<=640;
+const controlStack=document.querySelector('.control-stack'),controlNav=controlStack.querySelector('nav');
+const directionRow=controlNav.firstElementChild, actionRow=controlNav.lastElementChild;
+const middleActions=document.getElementById('action-strip'),jumpPocket=document.getElementById('jump-pocket'),jumpControl=document.getElementById('jump');
+const otherMenus=['fashion-menu','hotel-menu','food-menu'].map(id=>document.getElementById(id));
+function layoutMobileButtons(mobile){
+ if(mobile&&jumpControl.parentNode!==jumpPocket){
+  jumpPocket.append(jumpControl);middleActions.append(actionRow,...otherMenus);
+ }else if(!mobile&&jumpControl.parentNode===jumpPocket){
+  directionRow.append(jumpControl);controlNav.append(actionRow);controlStack.append(...otherMenus);
+ }
+ middleActions.hidden=jumpPocket.hidden=!mobile;
+}
 function syncFullLayout(){
  const mobile=document.body.classList.contains('expanded')&&phoneFull();
  const turned=mobile&&window.innerHeight>window.innerWidth;
  if(document.body.classList.contains('virtual-landscape')!==turned)clearControls();
+ layoutMobileButtons(mobile);
  document.body.classList.toggle('mobile-full',mobile);
  document.body.classList.toggle('virtual-landscape',turned);
 }
